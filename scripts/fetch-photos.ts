@@ -14,6 +14,7 @@ import {
   commonsLicense,
   openverseLicense,
   parsePicks,
+  pickSettings,
   picksToFetch,
   stripHtml,
   type PhotoCreditRecord,
@@ -107,8 +108,8 @@ async function download(urls: string[]): Promise<Buffer> {
 
 async function toJpeg(input: Buffer, pick: PhotoPick): Promise<Buffer> {
   const pad = pick.pad ?? PAD;
-  return sharp(input)
-    .rotate()
+  const oriented = await sharp(input).rotate().toBuffer();
+  return sharp(pick.trim ? await sharp(oriented).trim({ threshold: 30 }).toBuffer() : oriented)
     .flatten({ background: pad })
     .resize(960, 720, { fit: pick.fit ?? 'cover', position: pick.position ?? 'attention', background: pad })
     .jpeg({ quality: 80, mozjpeg: true })
@@ -129,7 +130,10 @@ async function main() {
       summary(`- removed ${key}`);
     }
   }
-  for (const key of Object.keys(credits)) if (!picks[key]) delete credits[key];
+  for (const key of Object.keys(credits)) {
+    if (!picks[key]) delete credits[key];
+    else credits[key].creator = cleanCreator(credits[key].creator);
+  }
 
   const only = process.argv.slice(2);
   const todo = picksToFetch(picks, credits, (key) => existsSync(fileOf(key))).filter((k) => !only.length || only.includes(k));
@@ -142,7 +146,7 @@ async function main() {
       const found = pick.source === 'openverse' ? await fromOpenverse(pick.id) : await fromCommons(pick.id);
       const jpeg = await toJpeg(await download(found.imageUrls), pick);
       writeFileSync(fileOf(key), jpeg);
-      credits[key] = { source: pick.source, id: pick.id, ...found.credit };
+      credits[key] = { source: pick.source, id: pick.id, settings: pickSettings(pick), ...found.credit };
       summary(`- ✅ ${key}: ${found.credit.creator} · ${found.credit.license} (${Math.round(jpeg.length / 1024)} KB)`);
     } catch (e) {
       failed.push(key);

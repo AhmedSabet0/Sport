@@ -6,6 +6,7 @@ import {
   commonsLicense,
   openverseLicense,
   parsePicks,
+  pickSettings,
   picksToFetch,
   stripHtml,
   type PhotoCreditRecord,
@@ -87,6 +88,10 @@ describe('web photo licenses and credits', () => {
   it('turns Commons HTML into a short credit', () => {
     expect(stripHtml('<a href="//commons.wikimedia.org/wiki/User:X" title="User:X">X&amp;Y</a>')).toBe('X&Y');
     expect(cleanCreator('<span>Photo by Jane Doe</span>')).toBe('Jane Doe');
+    expect(cleanCreator('photo taken by KMJ')).toBe('KMJ');
+    expect(cleanCreator('No machine-readable author provided. GeorgeStepanek assumed (based on copyright claims).')).toBe('GeorgeStepanek');
+    expect(cleanCreator('Kiet Le ( photos · photo sets )')).toBe('Kiet Le');
+    expect(cleanCreator(cleanCreator('Kiet Le ( photos · photo sets )'))).toBe('Kiet Le');
     expect(cleanCreator('')).toBe('Unknown author');
     expect(cleanCreator('a'.repeat(80))).toHaveLength(48);
   });
@@ -106,10 +111,22 @@ describe('web photo licenses and credits', () => {
     expect(() => parsePicks({}, isKey)).toThrow(/picks/);
 
     const credits: Record<string, PhotoCreditRecord> = {
-      kettlebells: { source: 'commons', id: 'File:Kettlebells.jpg', creator: 'A', license: 'CC0 1.0', sourceUrl: 'https://x' },
-      sled: { source: 'openverse', id: 'old', creator: 'B', license: 'CC BY 2.0', sourceUrl: 'https://y' },
+      kettlebells: {
+        source: 'commons',
+        id: 'File:Kettlebells.jpg',
+        settings: pickSettings(picks.kettlebells),
+        creator: 'A',
+        license: 'CC0 1.0',
+        sourceUrl: 'https://x',
+      },
+      sled: { source: 'openverse', id: 'old', settings: pickSettings(picks.sled), creator: 'B', license: 'CC BY 2.0', sourceUrl: 'https://y' },
     };
     expect(picksToFetch(picks, credits, () => true)).toEqual(['sled']);
     expect(picksToFetch(picks, credits, (k) => k !== 'kettlebells')).toEqual(['kettlebells', 'sled']);
+    // Changing only the crop settings downloads the photo again.
+    expect(picksToFetch({ ...picks, kettlebells: { ...picks.kettlebells, fit: 'contain' } }, credits, () => true)).toEqual([
+      'kettlebells',
+      'sled',
+    ]);
   });
 });

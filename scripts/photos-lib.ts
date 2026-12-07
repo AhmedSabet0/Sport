@@ -12,11 +12,15 @@ export type PhotoPick = {
   position?: string;
   /** Padding colour for contain, e.g. #FFFFFF for product shots on white. */
   pad?: string;
+  /** Cut away plain borders (e.g. black bars) before resizing. */
+  trim?: boolean;
 };
 
 export type PhotoCreditRecord = {
   source: PhotoSource;
   id: string;
+  /** The pick's crop settings when it was downloaded (see pickSettings). */
+  settings?: string;
   title?: string;
   creator: string;
   license: string;
@@ -63,7 +67,13 @@ export function stripHtml(html: string): string {
 
 /** Short, single-line creator name for the on-picture credit. */
 export function cleanCreator(raw: string | null | undefined): string {
-  const text = stripHtml(raw ?? '').replace(/^(photo|image)\s*(by|:)\s*/i, '');
+  const text = stripHtml(raw ?? '')
+    // Commons: "No machine-readable author provided. Name assumed (based on copyright claims)."
+    .replace(/^No machine-readable author provided\.\s*(.+?)\s+assumed\b.*$/i, '$1')
+    // Flickr: "Name ( photos · photo sets )"
+    .replace(/\s*\(\s*photos?\b[^)]*\)\s*$/i, '')
+    .replace(/^(photo|image|picture)\s*(taken\s*)?(by|:)\s*/i, '')
+    .trim();
   if (!text) return 'Unknown author';
   return text.length > 48 ? `${text.slice(0, 47)}…` : text;
 }
@@ -88,12 +98,18 @@ export function parsePicks(raw: unknown, isKey: (key: string) => boolean): Recor
       ...(p.fit ? { fit: p.fit } : {}),
       ...(p.position ? { position: String(p.position) } : {}),
       ...(p.pad ? { pad: String(p.pad) } : {}),
+      ...(p.trim === true ? { trim: true } : {}),
     };
   }
   return out;
 }
 
-/** Picks that still need downloading: new, changed, or with the file missing. */
+/** Stable text of a pick's crop settings, to notice when they change. */
+export function pickSettings(pick: PhotoPick): string {
+  return JSON.stringify([pick.fit ?? 'cover', pick.position ?? 'attention', pick.pad ?? '', pick.trim === true]);
+}
+
+/** Picks that still need downloading: new, changed (photo or crop settings), or with the file missing. */
 export function picksToFetch(
   picks: Record<string, PhotoPick>,
   credits: Record<string, PhotoCreditRecord>,
@@ -101,6 +117,7 @@ export function picksToFetch(
 ): string[] {
   return Object.keys(picks).filter((key) => {
     const c = credits[key];
-    return !hasFile(key) || !c || c.source !== picks[key].source || c.id !== picks[key].id;
+    const p = picks[key];
+    return !hasFile(key) || !c || c.source !== p.source || c.id !== p.id || c.settings !== pickSettings(p);
   });
 }

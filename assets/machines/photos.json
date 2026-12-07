@@ -11,6 +11,10 @@
       "source": "commons",
       "id": "File:Assault Bike Spartan Games 2.jpg"
     },
+    "back_extension_machine": {
+      "source": "commons",
+      "id": "File:Athlete blonde girl doing leg and body exercise on machine.jpg"
+    },
     "battle_ropes": {
       "source": "commons",
       "id": "File:170331-N-ZY039-015 (33869515046).jpg"
@@ -51,7 +55,8 @@
     },
     "horizontal_leg_press": {
       "source": "openverse",
-      "id": "9f9809cb-5f73-4eda-9da1-d8474b7a043e"
+      "id": "9f9809cb-5f73-4eda-9da1-d8474b7a043e",
+      "trim": true
     },
     "iso_incline_press": {
       "source": "commons",
@@ -81,6 +86,11 @@
       "id": "File:Lat pulldown machine 20180112.jpg",
       "fit": "contain"
     },
+    "lateral_raise_machine": {
+      "source": "commons",
+      "id": "File:Shoulder Fly Machine.jpg",
+      "fit": "contain"
+    },
     "medicine_ball": {
       "source": "commons",
       "id": "File:Ballistic training medicine ball throw.jpg"
@@ -88,6 +98,11 @@
     "multi_gym": {
       "source": "commons",
       "id": "File:Louis XV pour se lover, Louis XX pour se muscler (5832692461).jpg",
+      "fit": "contain"
+    },
+    "pendulum_squat": {
+      "source": "commons",
+      "id": "File:Carlon Colker Squat Machine.jpg",
       "fit": "contain"
     },
     "plyo_box": {
@@ -120,6 +135,10 @@
       "source": "commons",
       "id": "File:Powerrack.jpg",
       "fit": "contain"
+    },
+    "stair_climber": {
+      "source": "commons",
+      "id": "File:Stair climber 140106-A-GJ352-170.jpg"
     },
     "suspension_trainer": {
       "source": "commons",
