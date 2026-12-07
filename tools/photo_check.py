@@ -1,8 +1,8 @@
-"""Temporary: compare Openverse and Wikimedia Commons image search for machines without pictures."""
+"""Temporary, round 2: more candidate photos (Openverse, Commons search + categories, wger) per machine."""
 import io
 import json
 import os
-import sys
+import re
 import time
 import urllib.parse
 import urllib.request
@@ -11,100 +11,159 @@ from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageDraw
 
 UA = "SportAI/0.5 (https://github.com/AhmedSabet0/Sport; machine photo search)"
-ITEMS = json.load(open("tools/photo-check-items.json"))
-OUT = "photo-check"
-N = 5
+QUERIES = json.load(open("tools/queries.json"))
+OUT = "photo-check2"
+MAX = 14
 os.makedirs(OUT, exist_ok=True)
 
 
-def get(url: str, timeout: int = 25) -> bytes:
+def get(url, timeout=30):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
 
 
-def openverse(q: str):
-    params = {"q": q, "page_size": 20, "mature": "false", "license": "by,by-sa,cc0,pdm"}
-    data = json.loads(get("https://api.openverse.org/v1/images/?" + urllib.parse.urlencode(params), 60))
+def get_json(url, timeout=45, tries=3):
+    last = None
+    for i in range(tries):
+        try:
+            return json.loads(get(url, timeout))
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(4 * (i + 1))
+    raise last
+
+
+def openverse(q):
+    params = {"q": q, "page_size": 8, "mature": "false", "license": "by,by-sa,cc0,pdm"}
+    data = get_json("https://api.openverse.org/v1/images/?" + urllib.parse.urlencode(params))
     return [
-        {
-            "id": r.get("id"), "thumb": r.get("thumbnail"), "url": r.get("url"), "title": r.get("title"),
-            "creator": r.get("creator"), "license": r.get("license"), "license_version": r.get("license_version"),
-            "landing": r.get("foreign_landing_url"), "source": r.get("source"), "w": r.get("width"), "h": r.get("height"),
-        }
+        {"src": "openverse", "id": r["id"], "thumb": r.get("thumbnail"), "url": r.get("url"), "title": r.get("title"),
+         "creator": r.get("creator"), "license": f"{r.get('license')} {r.get('license_version')}", "landing": r.get("foreign_landing_url")}
         for r in data.get("results", [])
-    ][:N]
+    ]
 
 
-def commons(q: str):
-    params = {
-        "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": N,
-        "gsrsearch": f"filetype:bitmap {q}", "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 300,
-    }
-    data = json.loads(get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(params)))
+def commons_files(params):
+    base = {"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": 320}
+    base.update(params)
+    data = get_json("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(base))
     pages = sorted(data.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
     out = []
     for p in pages:
         info = (p.get("imageinfo") or [{}])[0]
         meta = info.get("extmetadata", {})
-        out.append({
-            "id": p.get("title"), "thumb": info.get("thumburl"), "url": info.get("url"), "title": p.get("title"),
-            "creator": meta.get("Artist", {}).get("value"), "license": meta.get("LicenseShortName", {}).get("value"),
-            "landing": info.get("descriptionurl"), "w": info.get("width"), "h": info.get("height"),
-        })
+        if not info.get("thumburl"):
+            continue
+        out.append({"src": "commons", "id": p.get("title"), "thumb": info.get("thumburl"), "url": info.get("url"), "title": p.get("title"),
+                    "creator": re.sub("<[^>]+>", "", meta.get("Artist", {}).get("value", ""))[:60],
+                    "license": meta.get("LicenseShortName", {}).get("value"), "landing": info.get("descriptionurl")})
     return out
 
 
-def thumb(r):
-    for u in (r.get("thumb"), r.get("url")):
+def commons_search(q):
+    return commons_files({"generator": "search", "gsrnamespace": 6, "gsrlimit": 6, "gsrsearch": f"filetype:bitmap {q}"})
+
+
+def commons_categories(q):
+    data = get_json("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(
+        {"action": "query", "format": "json", "list": "search", "srnamespace": 14, "srlimit": 3, "srsearch": q}))
+    return [s["title"] for s in data.get("query", {}).get("search", [])]
+
+
+def commons_category_files(cat):
+    return commons_files({"generator": "categorymembers", "gcmtitle": cat, "gcmtype": "file", "gcmlimit": 8})
+
+
+# wger: every exercise with its English names and images.
+wger = []
+try:
+    url = "https://wger.de/api/v2/exerciseinfo/?limit=100&offset=0"
+    while url:
+        data = get_json(url, 60)
+        for ex in data.get("results", []):
+            names = [t.get("name", "") for t in (ex.get("translations") or ex.get("exercises") or []) if t.get("language") == 2]
+            for im in ex.get("images", []):
+                wger.append({"src": "wger", "id": str(im.get("id")), "thumb": im.get("image"), "url": im.get("image"),
+                             "title": " / ".join(names), "creator": im.get("license_author") or "",
+                             "license": str(im.get("license_title") or im.get("license_short_name") or im.get("license")), "landing": f"https://wger.de/exercise/{ex.get('id')}/view-base"})
+        url = data.get("next")
+    print("wger images", len(wger), flush=True)
+except Exception as e:  # noqa: BLE001
+    print("wger failed", e, flush=True)
+json.dump(wger, open(f"{OUT}/wger.json", "w"), indent=1)
+
+
+def wger_match(q):
+    words = [w for w in re.split(r"[^a-z0-9]+", q.lower()) if len(w) > 2]
+    return [w8 for w8 in wger if words and all(w in w8["title"].lower() for w in words)][:4]
+
+
+results = {}
+t0 = time.time()
+for key, queries in QUERIES.items():
+    cands, seen, errors = [], set(), []
+
+    def add(items):
+        for it in items:
+            k = (it["src"], it["id"])
+            if k not in seen and it.get("thumb"):
+                seen.add(k)
+                cands.append(it)
+
+    for q in queries[:2]:
+        try:
+            add(openverse(q)[:4])
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"ov {q}: {e}")
+        time.sleep(2)
+    for q in queries:
+        try:
+            add(commons_search(q)[:4])
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"wm {q}: {e}")
+        add(wger_match(q))
+    try:
+        for cat in commons_categories(queries[0])[:2]:
+            add(commons_category_files(cat)[:5])
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"cat: {e}")
+    results[key] = {"queries": queries, "candidates": cands[:MAX], "errors": errors}
+    json.dump(results, open(f"{OUT}/results.json", "w"), indent=1)
+    print(f"{time.time() - t0:5.0f}s {key}: {len(cands)} candidates {errors[:1]}", flush=True)
+
+
+def thumb(c):
+    for u in (c.get("thumb"), c.get("url")):
         if not u:
             continue
         try:
-            im = Image.open(io.BytesIO(get(u, 20))).convert("RGB")
-            im.thumbnail((200, 150))
+            im = Image.open(io.BytesIO(get(u, 25))).convert("RGB")
+            im.thumbnail((180, 135))
             return im
-        except Exception:
+        except Exception:  # noqa: BLE001
             continue
     return None
 
 
-results = {}
-pool = ThreadPoolExecutor(8)
-rows = []
-t0 = time.time()
-for key, q in ITEMS.items():
-    entry = {"query": q}
-    for name, fn in (("openverse", openverse), ("commons", commons)):
-        try:
-            entry[name] = fn(q)
-        except Exception as e:
-            entry[name] = []
-            entry[name + "_error"] = str(e)
-    results[key] = entry
-    json.dump(results, open(f"{OUT}/results.json", "w"), indent=1)
-    rows.append((key, q, pool.map(thumb, entry["openverse"]), pool.map(thumb, entry["commons"])))
-    print(f"{time.time() - t0:5.0f}s {key}: ov={len(entry['openverse'])} wm={len(entry['commons'])} {entry.get('openverse_error', '')}", flush=True)
-    time.sleep(1.5)
-
-CW, CH, LW = 204, 156, 190
-per = 10
-for s in range(0, len(rows), per):
-    chunk = rows[s : s + per]
-    sheet = Image.new("RGB", (LW + 2 * N * CW + 16, len(chunk) * CH), (255, 255, 255))
+pool = ThreadPoolExecutor(10)
+CW, CH, LW = 184, 160, 170
+keys = list(results)
+per = 8
+for s in range(0, len(keys), per):
+    chunk = keys[s : s + per]
+    sheet = Image.new("RGB", (LW + MAX * CW, len(chunk) * CH), (255, 255, 255))
     d = ImageDraw.Draw(sheet)
-    for i, (key, q, ov, wm) in enumerate(chunk):
+    for i, key in enumerate(chunk):
         y = i * CH
         d.text((6, y + 10), key, fill=(200, 0, 0))
-        d.text((6, y + 30), q[:28], fill=(60, 60, 60))
-        for j, im in enumerate(list(ov)):
-            d.text((LW + j * CW + 2, y + 140), f"o{j}", fill=(0, 0, 200))
+        cands = results[key]["candidates"]
+        for j, im in enumerate(pool.map(thumb, cands)):
+            x = LW + j * CW
+            tag = {"openverse": "o", "commons": "c", "wger": "g"}[cands[j]["src"]]
+            d.text((x + 2, y + 140), f"{j}{tag}", fill=(0, 0, 200))
             if im:
-                sheet.paste(im, (LW + j * CW, y + 2))
-        for j, im in enumerate(list(wm)):
-            d.text((LW + 16 + (N + j) * CW + 2, y + 140), f"w{j}", fill=(0, 120, 0))
-            if im:
-                sheet.paste(im, (LW + 16 + (N + j) * CW, y + 2))
-        d.line([(0, y + CH - 1), (sheet.width, y + CH - 1)], fill=(200, 200, 200))
-        d.line([(LW + N * CW + 7, y), (LW + N * CW + 7, y + CH)], fill=(255, 0, 0), width=3)
+                sheet.paste(im, (x, y + 2))
+        d.line([(0, y + CH - 1), (sheet.width, y + CH - 1)], fill=(190, 190, 190))
     sheet.save(f"{OUT}/sheet-{s // per + 1}.jpg", quality=82)
 print("done", time.time() - t0)
