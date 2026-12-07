@@ -1,0 +1,1590 @@
+{
+ "hip_thrust_bench": [
+  {
+   "id": "File:Pelvic thrust.gif",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Pelvic_thrust.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "license": "Public domain",
+   "creator": "Tkgd2007"
+  },
+  {
+   "id": "File:Burpee 4 Hips High.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Burpee_4_Hips_High.jpg/330px-Burpee_4_Hips_High.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "Taco fleur"
+  },
+  {
+   "id": "File:Dessa December 2010.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Dessa_December_2010.jpg/330px-Dessa_December_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 2.0",
+   "creator": "Nic McPhee from Morris, MN, USA"
+  },
+  {
+   "id": "File:Bonobo sexual behavior 1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Bonobo_sexual_behavior_1.jpg/330px-Bonobo_sexual_behavior_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 2.0",
+   "creator": "Rob Bixby"
+  },
+  {
+   "id": "File:Chacma Baboons (Papio ursinus) mating (31969339340).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Chacma_Baboons_%28Papio_ursinus%29_mating_%2831969339340%29.jpg/330px-Chacma_Baboons_%28Papio_ursinus%29_mating_%2831969339340%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 2.0",
+   "creator": "Bernard DUPONT from FRANCE"
+  },
+  {
+   "id": "File:Dancing the Time Warp with Sister Sound choral group at Lexington Pride Festival 2015.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Dancing_the_Time_Warp_with_Sister_Sound_choral_group_at_Lexington_Pride_Festival_2015.jpg/330px-Dancing_the_Time_Warp_with_Sister_Sound_choral_group_at_Lexington_Pride_Festival_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "FloNight (Sydney Poore)"
+  },
+  {
+   "id": "File:Barbell pad.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Barbell_pad.jpg/330px-Barbell_pad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": "RickyBennison"
+  },
+  {
+   "id": "File:Barbell pad (cropped).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Barbell_pad_%28cropped%29.jpg/330px-Barbell_pad_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": "RickyBennison"
+  },
+  {
+   "id": "File:PostureFoundationGarments04fig1.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/PostureFoundationGarments04fig1.png/330px-PostureFoundationGarments04fig1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "AnonymousUnknown author"
+  },
+  {
+   "id": "File:Simplified diagram of the neurobiological circuits of female mammals sexual behavior.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Simplified_diagram_of_the_neurobiological_circuits_of_female_mammals_sexual_behavior.png/330px-Simplified_diagram_of_the_neurobiological_circuits_of_female_mammals_sexual_behavior.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "Yohan Castel"
+  },
+  {
+   "id": "File:Medieval buckle plate (FindID 384214-275355).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Medieval_buckle_plate_%28FindID_384214-275355%29.jpg/330px-Medieval_buckle_plate_%28FindID_384214-275355%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 2.0",
+   "creator": "\nNorfolk Museum Service, Hazel White, 2009-11-24 16:00:08"
+  },
+  {
+   "id": "File:Medieval buckle plate (FindID 384214).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Medieval_buckle_plate_%28FindID_384214%29.jpg/330px-Medieval_buckle_plate_%28FindID_384214%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 2.0",
+   "creator": "\nNorfolk Museum Service, Hazel White, 2009-11-24 16:00:08"
+  },
+  {
+   "id": "File:Slab of the Amazonomachy frieze from the Mausoleum at Halikarnassos, Mausoleum at Halicarnassus, British Museum (17333851139).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Slab_of_the_Amazonomachy_frieze_from_the_Mausoleum_at_Halikarnassos%2C_Mausoleum_at_Halicarnassus%2C_British_Museum_%2817333851139%29.jpg/330px-Slab_of_the_Amazonomachy_frieze_from_the_Mausoleum_at_Halikarnassos%2C_Mausoleum_at_Halicarnassus%2C_British_Museum_%2817333851139%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 2.0",
+   "creator": "Carole Raddato from FRANKFURT, Germany"
+  },
+  {
+   "id": "File:Operative surgery illustrated - containing more than nineteen hundred engravings - including two hundred original, and fifty colored drawings- with explanatory text (1852) (14785447863).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Operative_surgery_illustrated_-_containing_more_than_nineteen_hundred_engravings_-_including_two_hundred_original%2C_and_fifty_colored_drawings-_with_explanatory_text_%281852%29_%2814785447863%29.jpg/330px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "No restrictions",
+   "creator": "Piper, Richard Upton, 1816-1897;\n\nBigelow, Henry Jacob, 1818"
+  },
+  {
+   "id": "File:Physical culture (1908) (14779596581).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Physical_culture_%281908%29_%2814779596581%29.jpg/330px-Physical_culture_%281908%29_%2814779596581%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "No restrictions",
+   "creator": "Internet Archive Book Images"
+  }
+ ],
+ "assisted_pullup": [
+  {
+   "id": "File:Zero to Twenty-plus, Marine develops program to improve pull-ups 160219-M-GG952-002.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Zero_to_Twenty-plus%2C_Marine_develops_program_to_improve_pull-ups_160219-M-GG952-002.jpg/330px-Zero_to_Twenty-plus%2C_Marine_develops_program_to_improve_pull-ups_160219-M-GG952-002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Sgt. Dylan Bowyer"
+  },
+  {
+   "id": "File:BR, Vietnam, 1975, Operation Eagle Pull & Operation Frequent Wind (evacuation of Saigon), file 19.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/BR%2C_Vietnam%2C_1975%2C_Operation_Eagle_Pull_%26_Operation_Frequent_Wind_%28evacuation_of_Saigon%29%2C_file_19.jpg/330px-BR%2C_Vietnam%2C_1975%2C_Operation_Eagle_Pull_%26_Operation_Frequent_Wind_%28evacuation_of_Saigon%29%2C_file_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Blue Ridge cruise book for 1975"
+  },
+  {
+   "id": "File:Zero to Twenty-plus, Marine develops program to improve pull-ups 160219-M-GG952-003.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Zero_to_Twenty-plus%2C_Marine_develops_program_to_improve_pull-ups_160219-M-GG952-003.jpg/330px-Zero_to_Twenty-plus%2C_Marine_develops_program_to_improve_pull-ups_160219-M-GG952-003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Sgt. Dylan Bowyer"
+  },
+  {
+   "id": "File:'Dragon' Battalion soldiers tighten up on tourniquet proficiency DVIDS424767.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/%27Dragon%27_Battalion_soldiers_tighten_up_on_tourniquet_proficiency_DVIDS424767.jpg/330px-%27Dragon%27_Battalion_soldiers_tighten_up_on_tourniquet_proficiency_DVIDS424767.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "U.S. Army photo by Staff Sgt. Justin Phemister"
+  },
+  {
+   "id": "File:2-2 Cavalry Regiment observes and assists an Afghan National Security Forces clearance mission in Kandahar 131118-A-KP730-094.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/2-2_Cavalry_Regiment_observes_and_assists_an_Afghan_National_Security_Forces_clearance_mission_in_Kandahar_131118-A-KP730-094.jpg/330px-2-2_Cavalry_Regiment_observes_and_assists_an_Afghan_National_Security_Forces_clearance_mission_in_Kandahar_131118-A-KP730-094.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Spc. Alexander Naylor"
+  },
+  {
+   "id": "File:TheFamilyDoctorNov9 1889page170.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/TheFamilyDoctorNov9_1889page170.png/330px-TheFamilyDoctorNov9_1889page170.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:Blunt hook and fillet, Europe, 1871-1930 Wellcome L0065344.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Blunt_hook_and_fillet%2C_Europe%2C_1871-1930_Wellcome_L0065344.jpg/330px-Blunt_hook_and_fillet%2C_Europe%2C_1871-1930_Wellcome_L0065344.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 4.0",
+   "creator": ""
+  },
+  {
+   "id": "File:DIVARTY Molly Pitcher Day 141118-A-JK968-333.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/DIVARTY_Molly_Pitcher_Day_141118-A-JK968-333.jpg/330px-DIVARTY_Molly_Pitcher_Day_141118-A-JK968-333.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Sgt. Brooks Fletcher"
+  },
+  {
+   "id": "File:HITT prepares females for PFT season 131121-M-SR938-077.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/HITT_prepares_females_for_PFT_season_131121-M-SR938-077.jpg/330px-HITT_prepares_females_for_PFT_season_131121-M-SR938-077.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Pfc. Grace L. Waladkewics"
+  },
+  {
+   "id": "File:Dover's Dirt Boys 140326-F-VV898-023.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Dover%27s_Dirt_Boys_140326-F-VV898-023.jpg/330px-Dover%27s_Dirt_Boys_140326-F-VV898-023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Greg Davis"
+  },
+  {
+   "id": "File:Dover's Dirt Boys 140326-F-VV898-064.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Dover%27s_Dirt_Boys_140326-F-VV898-064.jpg/330px-Dover%27s_Dirt_Boys_140326-F-VV898-064.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Greg Davis"
+  },
+  {
+   "id": "File:Marine Corps Large Scale Exercise 140727-M-RY644-087.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Marine_Corps_Large_Scale_Exercise_140727-M-RY644-087.jpg/330px-Marine_Corps_Large_Scale_Exercise_140727-M-RY644-087.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Cpl. Cansin Hardyegritag"
+  },
+  {
+   "id": "File:Large Scale Exercise 2014 140727-M-RY644-076.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Large_Scale_Exercise_2014_140727-M-RY644-076.jpg/330px-Large_Scale_Exercise_2014_140727-M-RY644-076.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Cpl. Cansin Hardyegritag"
+  },
+  {
+   "id": "File:Mending a Wounded Wing DVIDS120990.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Mending_a_Wounded_Wing_DVIDS120990.jpg/330px-Mending_a_Wounded_Wing_DVIDS120990.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Tech. Sgt. Michael Boquette"
+  },
+  {
+   "id": "File:Proven Army Strong DVIDS235294.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Proven_Army_Strong_DVIDS235294.jpg/330px-Proven_Army_Strong_DVIDS235294.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Sgt. Mark Miranda"
+  },
+  {
+   "id": "File:Gravitronmadisvonville.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Gravitronmadisvonville.jpg/330px-Gravitronmadisvonville.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 3.0",
+   "creator": "Lzcracker"
+  },
+  {
+   "id": "File:Gravitron 1980s.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Gravitron_1980s.jpg/330px-Gravitron_1980s.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "Jud McCranie"
+  },
+  {
+   "id": "File:Western Fair Starship 4000.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Western_Fair_Starship_4000.jpg/330px-Western_Fair_Starship_4000.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": "Bloxzge 025"
+  },
+  {
+   "id": "File:Gravitron At Night.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Gravitron_At_Night.jpg/330px-Gravitron_At_Night.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 3.0",
+   "creator": "Minshullj at English Wikipedia"
+  },
+  {
+   "id": "File:Gravitron, starting to spin, 1980s.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Gravitron%2C_starting_to_spin%2C_1980s.jpg/330px-Gravitron%2C_starting_to_spin%2C_1980s.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "Jud McCranie"
+  }
+ ],
+ "power_tower": [
+  {
+   "id": "File:Rostock Power Station, SW view.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Rostock_Power_Station%2C_SW_view.jpg/330px-Rostock_Power_Station%2C_SW_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "Radomianin"
+  },
+  {
+   "id": "File:De Molen (windmill) and the nuclear power plant cooling tower in Doel, Belgium (DSCF3859).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/De_Molen_%28windmill%29_and_the_nuclear_power_plant_cooling_tower_in_Doel%2C_Belgium_%28DSCF3859%29.jpg/330px-De_Molen_%28windmill%29_and_the_nuclear_power_plant_cooling_tower_in_Doel%2C_Belgium_%28DSCF3859%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 4.0",
+   "creator": "Trougnouf"
+  },
+  {
+   "id": "File:Power Tower Linz Fassade unten.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Power_Tower_Linz_Fassade_unten.jpg/330px-Power_Tower_Linz_Fassade_unten.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 3.0",
+   "creator": "Petrolli"
+  },
+  {
+   "id": "File:Tower of Power 2018.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Tower_of_Power_2018.jpg/330px-Tower_of_Power_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 4.0",
+   "creator": "PaulHamaker"
+  },
+  {
+   "id": "File:Colenso Power Station.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Colenso_Power_Station.jpg/330px-Colenso_Power_Station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 3.0",
+   "creator": "Martinvl"
+  },
+  {
+   "id": "File:Power Tower Linz.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Power_Tower_Linz.jpg/330px-Power_Tower_Linz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 3.0",
+   "creator": "Petrolli"
+  },
+  {
+   "id": "File:Power Tower ganz.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Power_Tower_ganz.jpg/330px-Power_Tower_ganz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 3.0",
+   "creator": "Petrolli"
+  },
+  {
+   "id": "File:Linz Towers Bahnhofsviertel.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Linz_Towers_Bahnhofsviertel.jpg/330px-Linz_Towers_Bahnhofsviertel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "Lemur1000"
+  },
+  {
+   "id": "File:Power tower Linz Fassade.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Power_tower_Linz_Fassade.jpg/330px-Power_tower_Linz_Fassade.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 3.0",
+   "creator": "Petrolli"
+  },
+  {
+   "id": "File:Power Tower Linz Lamellen.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Power_Tower_Linz_Lamellen.jpg/330px-Power_Tower_Linz_Lamellen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 3.0",
+   "creator": "Petrolli"
+  },
+  {
+   "id": "File:Power Tower Linz GehsteigBau.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Power_Tower_Linz_GehsteigBau.jpg/330px-Power_Tower_Linz_GehsteigBau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 3.0",
+   "creator": "Petrolli"
+  },
+  {
+   "id": "File:Linz Power Tower 1.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Linz_Power_Tower_1.jpg/330px-Linz_Power_Tower_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "Andrzej Otr\u0119bski"
+  },
+  {
+   "id": "File:Linz Power Tower 4.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Linz_Power_Tower_4.jpg/330px-Linz_Power_Tower_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "Andrzej Otr\u0119bski"
+  },
+  {
+   "id": "File:Linz Power Tower 3.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Linz_Power_Tower_3.jpg/330px-Linz_Power_Tower_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "Andrzej Otr\u0119bski"
+  },
+  {
+   "id": "File:Power Tower 057.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Power_Tower_057.jpg/330px-Power_Tower_057.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "Chris Light"
+  },
+  {
+   "id": "File:Captains chair.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Captains_chair.jpg/330px-Captains_chair.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "Tpikonen"
+  },
+  {
+   "id": "File:Power Tower (1).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Power_Tower_%281%29.jpg/330px-Power_Tower_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 2.0",
+   "creator": "Michael Gil from Toronto, ON, Canada"
+  },
+  {
+   "id": "File:Power Tower with Corkscrew loop and another ride tower nearby, Power Tower, July 2003 - ThrillZing.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Power_Tower_with_Corkscrew_loop_and_another_ride_tower_nearby%2C_Power_Tower%2C_July_2003_-_ThrillZing.jpg/330px-Power_Tower_with_Corkscrew_loop_and_another_ride_tower_nearby%2C_Power_Tower%2C_July_2003_-_ThrillZing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 4.0",
+   "creator": "ThrillZing"
+  },
+  {
+   "id": "File:Power Tower at Valleyfair 2007.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Power_Tower_at_Valleyfair_2007.JPG/330px-Power_Tower_at_Valleyfair_2007.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Drbcoaster at en.wikipedia"
+  },
+  {
+   "id": "File:Power Tower (Valleyfair) 3.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Power_Tower_%28Valleyfair%29_3.jpg/330px-Power_Tower_%28Valleyfair%29_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "Wacky Windjammer"
+  }
+ ],
+ "pullover_machine": [
+  {
+   "id": "File:Pullover (AM 1982.276-7).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Pullover_%28AM_1982.276-7%29.jpg/330px-Pullover_%28AM_1982.276-7%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 4.0",
+   "creator": ""
+  },
+  {
+   "id": "File:Pullover (AM 1982.276-3).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Pullover_%28AM_1982.276-3%29.jpg/330px-Pullover_%28AM_1982.276-3%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 4.0",
+   "creator": ""
+  },
+  {
+   "id": "File:Pullover (AM 1982.276-4).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Pullover_%28AM_1982.276-4%29.jpg/330px-Pullover_%28AM_1982.276-4%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 4.0",
+   "creator": ""
+  },
+  {
+   "id": "File:Pullover (AM 1982.276-1).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Pullover_%28AM_1982.276-1%29.jpg/330px-Pullover_%28AM_1982.276-1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 4.0",
+   "creator": ""
+  },
+  {
+   "id": "File:Pullover (AM 1982.276-6).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Pullover_%28AM_1982.276-6%29.jpg/330px-Pullover_%28AM_1982.276-6%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 4.0",
+   "creator": ""
+  },
+  {
+   "id": "File:Pullover (AM 1982.276-8).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Pullover_%28AM_1982.276-8%29.jpg/330px-Pullover_%28AM_1982.276-8%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 4.0",
+   "creator": ""
+  },
+  {
+   "id": "File:Pullover (AM 1982.276-9).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Pullover_%28AM_1982.276-9%29.jpg/330px-Pullover_%28AM_1982.276-9%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 4.0",
+   "creator": ""
+  },
+  {
+   "id": "File:Pullover (AM 1982.276-5).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Pullover_%28AM_1982.276-5%29.jpg/330px-Pullover_%28AM_1982.276-5%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 4.0",
+   "creator": ""
+  },
+  {
+   "id": "File:Pullover (AM 1982.276-2).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Pullover_%28AM_1982.276-2%29.jpg/330px-Pullover_%28AM_1982.276-2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 4.0",
+   "creator": ""
+  },
+  {
+   "id": "File:Pullover de Boneca, Acervo do Museu Paulista da USP (1).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Pullover_de_Boneca%2C_Acervo_do_Museu_Paulista_da_USP_%281%29.jpg/330px-Pullover_de_Boneca%2C_Acervo_do_Museu_Paulista_da_USP_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": ""
+  },
+  {
+   "id": "File:Pullover de Boneca, Acervo do Museu Paulista da USP (2).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Pullover_de_Boneca%2C_Acervo_do_Museu_Paulista_da_USP_%282%29.jpg/330px-Pullover_de_Boneca%2C_Acervo_do_Museu_Paulista_da_USP_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": ""
+  },
+  {
+   "id": "File:Pullover (AM 1984.142).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Pullover_%28AM_1984.142%29.jpg/330px-Pullover_%28AM_1984.142%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 4.0",
+   "creator": ""
+  },
+  {
+   "id": "File:Bord und gefechtsanzug marine schiffchen dunkelblau halbschuhe schwarz glatt pullover blau.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Bord_und_gefechtsanzug_marine_schiffchen_dunkelblau_halbschuhe_schwarz_glatt_pullover_blau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:WW2 Soviet Russian Red Army summer uniform Senior lieutenant gymnastiorka steel helmet PP sh 41 machine gun Lofoten Krigsminnemuseum Norway banner 2019 0229.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/WW2_Soviet_Russian_Red_Army_summer_uniform_Senior_lieutenant_gymnastiorka_steel_helmet_PP_sh_41_machine_gun_Lofoten_Krigsminnemuseum_Norway_banner_2019_0229.jpg/330px-WW2_Soviet_Russian_Red_Army_summer_uniform_Senior_lieutenant_gymnastiorka_steel_helmet_PP_sh_41_machine_gun_Lofoten_Krigsminnemuseum_Norway_banner_2019_0229.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "Wolfmann"
+  },
+  {
+   "id": "File:Chapter II, Clothing for the New-Born Baby Wellcome L0075024.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Chapter_II%2C_Clothing_for_the_New-Born_Baby_Wellcome_L0075024.jpg/330px-Chapter_II%2C_Clothing_for_the_New-Born_Baby_Wellcome_L0075024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 4.0",
+   "creator": ""
+  }
+ ],
+ "shrug_machine": [
+  {
+   "id": "File:Smith-machine-shrugs-2.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Smith-machine-shrugs-2.png/330px-Smith-machine-shrugs-2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 3.0",
+   "creator": "Everkinetic"
+  },
+  {
+   "id": "File:Smith-machine-shrugs-1.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Smith-machine-shrugs-1.png/330px-Smith-machine-shrugs-1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 3.0",
+   "creator": "Everkinetic"
+  },
+  {
+   "id": "File:Pride and shrugging in Darwin's Expression of the Emotions... Wellcome L0049536.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Pride_and_shrugging_in_Darwin%27s_Expression_of_the_Emotions..._Wellcome_L0049536.jpg/330px-Pride_and_shrugging_in_Darwin%27s_Expression_of_the_Emotions..._Wellcome_L0049536.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 4.0",
+   "creator": ""
+  },
+  {
+   "id": "File:Shrugging eagle.jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Shrugging_eagle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "license": "CC BY-SA 3.0",
+   "creator": "No machine-readable author provided. NorteXiv14 assumed (bas"
+  },
+  {
+   "id": "File:Riccarda und Babs.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Riccarda_und_Babs.jpg/330px-Riccarda_und_Babs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:Filipiniana Bolero Pi\u00f1a AklanD.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Filipiniana_Bolero_Pi%C3%B1a_AklanD.jpg/330px-Filipiniana_Bolero_Pi%C3%B1a_AklanD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": ""
+  },
+  {
+   "id": "File:Filipiniana Bolero Pi\u00f1a Aklan brownC.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Filipiniana_Bolero_Pi%C3%B1a_Aklan_brownC.jpg/330px-Filipiniana_Bolero_Pi%C3%B1a_Aklan_brownC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": ""
+  },
+  {
+   "id": "File:C. Darwin, On the Expression of the Emotions Wellcome L0031428.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/C._Darwin%2C_On_the_Expression_of_the_Emotions_Wellcome_L0031428.jpg/330px-C._Darwin%2C_On_the_Expression_of_the_Emotions_Wellcome_L0031428.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 4.0",
+   "creator": ""
+  },
+  {
+   "id": "File:Hanging scroll, painting (BM 1913,0501,0.283 2).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Hanging_scroll%2C_painting_%28BM_1913%2C0501%2C0.283_2%29.jpg/330px-Hanging_scroll%2C_painting_%28BM_1913%2C0501%2C0.283_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:Hanging scroll, painting (BM 1913,0501,0.283 6).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Hanging_scroll%2C_painting_%28BM_1913%2C0501%2C0.283_6%29.jpg/330px-Hanging_scroll%2C_painting_%28BM_1913%2C0501%2C0.283_6%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:Hanging scroll, painting (BM 1913,0501,0.283 5).jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/73/Hanging_scroll%2C_painting_%28BM_1913%2C0501%2C0.283_5%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:Hanging scroll, painting (BM 1913,0501,0.283).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Hanging_scroll%2C_painting_%28BM_1913%2C0501%2C0.283%29.jpg/330px-Hanging_scroll%2C_painting_%28BM_1913%2C0501%2C0.283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:Hanging scroll, painting (BM 1913,0501,0.283 1).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Hanging_scroll%2C_painting_%28BM_1913%2C0501%2C0.283_1%29.jpg/330px-Hanging_scroll%2C_painting_%28BM_1913%2C0501%2C0.283_1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:Hanging scroll, painting (BM 1913,0501,0.283 3).jpg",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Hanging_scroll%2C_painting_%28BM_1913%2C0501%2C0.283_3%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:Hanging scroll, painting (BM 1913,0501,0.283 7).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Hanging_scroll%2C_painting_%28BM_1913%2C0501%2C0.283_7%29.jpg/330px-Hanging_scroll%2C_painting_%28BM_1913%2C0501%2C0.283_7%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:Gymnasium manual - and prescription of exercise (1905) (14596107658).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Gymnasium_manual_-_and_prescription_of_exercise_%281905%29_%2814596107658%29.jpg/330px-Gymnasium_manual_-_and_prescription_of_exercise_%281905%29_%2814596107658%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "No restrictions",
+   "creator": "Bolster, William W"
+  },
+  {
+   "id": "File:Carlotta's intended (1909) (14595041460).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Carlotta%27s_intended_%281909%29_%2814595041460%29.jpg/330px-Carlotta%27s_intended_%281909%29_%2814595041460%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "No restrictions",
+   "creator": "Internet Archive Book Images"
+  }
+ ],
+ "ab_crunch_machine": [
+  {
+   "id": "File:Cherry Point Marines execute crunches with medballs, Feb. 2.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Cherry_Point_Marines_execute_crunches_with_medballs%2C_Feb._2.jpg/330px-Cherry_Point_Marines_execute_crunches_with_medballs%2C_Feb._2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:USMC-10513.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/USMC-10513.jpg/330px-USMC-10513.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:JTF Pumping Iron DVIDS204608.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/JTF_Pumping_Iron_DVIDS204608.jpg/330px-JTF_Pumping_Iron_DVIDS204608.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Sgt. Carmen Steinbach"
+  },
+  {
+   "id": "File:BSRF-14 Marines compete to secure the title 'Super Squad' 140113-M-PY808-085.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/BSRF-14_Marines_compete_to_secure_the_title_%27Super_Squad%27_140113-M-PY808-085.jpg/330px-BSRF-14_Marines_compete_to_secure_the_title_%27Super_Squad%27_140113-M-PY808-085.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Lance Cpl. Krista James"
+  },
+  {
+   "id": "File:BSRF-14 Marines compete to secure the title 'Super Squad' 140113-M-PY808-199.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/BSRF-14_Marines_compete_to_secure_the_title_%27Super_Squad%27_140113-M-PY808-199.jpg/330px-BSRF-14_Marines_compete_to_secure_the_title_%27Super_Squad%27_140113-M-PY808-199.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Lance Cpl. Krista James"
+  },
+  {
+   "id": "File:Amrumer Windm\u00fchle (2018).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Amrumer_Windm%C3%BChle_%282018%29.jpg/330px-Amrumer_Windm%C3%BChle_%282018%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "Frank Schulenburg"
+  },
+  {
+   "id": "File:Windmill of the Redounel in La Couvertoirade (10).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Windmill_of_the_Redounel_in_La_Couvertoirade_%2810%29.jpg/330px-Windmill_of_the_Redounel_in_La_Couvertoirade_%2810%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "Krzysztof Golik"
+  },
+  {
+   "id": "File:Former windmill, Salasc 01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Former_windmill%2C_Salasc_01.jpg/330px-Former_windmill%2C_Salasc_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 4.0",
+   "creator": "Christian Ferrer"
+  },
+  {
+   "id": "File:De Molen (windmill) and the nuclear power plant cooling tower in Doel, Belgium (DSCF3859).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/De_Molen_%28windmill%29_and_the_nuclear_power_plant_cooling_tower_in_Doel%2C_Belgium_%28DSCF3859%29.jpg/330px-De_Molen_%28windmill%29_and_the_nuclear_power_plant_cooling_tower_in_Doel%2C_Belgium_%28DSCF3859%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 4.0",
+   "creator": "Trougnouf"
+  },
+  {
+   "id": "File:Lindos Windmill.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Lindos_Windmill.jpg/330px-Lindos_Windmill.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 3.0",
+   "creator": "Saffron Blaze"
+  },
+  {
+   "id": "File:Aaspere m\u00f5isa tuuleveski 2013.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Aaspere_m%C3%B5isa_tuuleveski_2013.jpg/330px-Aaspere_m%C3%B5isa_tuuleveski_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "Ivar Leidus"
+  },
+  {
+   "id": "File:DK Fanoe Windmill01.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/DK_Fanoe_Windmill01.JPG/330px-DK_Fanoe_Windmill01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 3.0",
+   "creator": "Cnyborg"
+  },
+  {
+   "id": "File:Angla tuulikud Saaremaal.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Angla_tuulikud_Saaremaal.jpg/330px-Angla_tuulikud_Saaremaal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 3.0 ee",
+   "creator": "Abrget47j"
+  },
+  {
+   "id": "File:Greetsieler Zwillingsm\u00fchlen 2010.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Greetsieler_Zwillingsm%C3%BChlen_2010.jpg/330px-Greetsieler_Zwillingsm%C3%BChlen_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 3.0 de",
+   "creator": "ka\u0281stn Disk/Cat"
+  },
+  {
+   "id": "File:De Lelie - Aalten - Winter - 2009.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/De_Lelie_-_Aalten_-_Winter_-_2009.JPG/330px-De_Lelie_-_Aalten_-_Winter_-_2009.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 3.0",
+   "creator": "Walter Vaags"
+  },
+  {
+   "id": "File:Moulin Moidrey.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Moulin_Moidrey.jpg/330px-Moulin_Moidrey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 3.0",
+   "creator": "Benh LIEU SONG"
+  },
+  {
+   "id": "File:Goingarijp. (actm) 02.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Goingarijp._%28actm%29_02.jpg/330px-Goingarijp._%28actm%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "Agnes Monkelbaan"
+  },
+  {
+   "id": "File:Natuurgebied Petgatten De Feanhoop. 19-10-2020. (actm.) 29a.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Natuurgebied_Petgatten_De_Feanhoop._19-10-2020._%28actm.%29_29a.jpg/330px-Natuurgebied_Petgatten_De_Feanhoop._19-10-2020._%28actm.%29_29a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "Agnes Monkelbaan"
+  },
+  {
+   "id": "File:Brill windmill April 2017.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Brill_windmill_April_2017.jpg/330px-Brill_windmill_April_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "DeFacto"
+  },
+  {
+   "id": "File:Chesterton Windmill, Chesterton - 2016.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Chesterton_Windmill%2C_Chesterton_-_2016.jpg/330px-Chesterton_Windmill%2C_Chesterton_-_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "DeFacto"
+  }
+ ],
+ "rotary_torso": [],
+ "back_extension_machine": [
+  {
+   "id": "File:TabbedData extension example.png",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/0c/TabbedData_extension_example.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "license": "CC BY-SA 3.0",
+   "creator": ""
+  },
+  {
+   "id": "File:AbcMusic extension example1.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/AbcMusic_extension_example1.png/330px-AbcMusic_extension_example1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 3.0",
+   "creator": ""
+  },
+  {
+   "id": "File:G. Back - btv1b10500899t.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/G._Back_-_btv1b10500899t.jpg/330px-G._Back_-_btv1b10500899t.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:Firebug extension screenshot.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Firebug_extension_screenshot.png/330px-Firebug_extension_screenshot.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "Article: Wikipedia contributors\nFirebug: Firebug contributor"
+  },
+  {
+   "id": "File:Phalanx MediaWiki extension UI.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Phalanx_MediaWiki_extension_UI.png/330px-Phalanx_MediaWiki_extension_UI.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "GPLv3",
+   "creator": "Jack Phoenix"
+  },
+  {
+   "id": "File:Roman chair (hyperextension) animation.gif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Roman_chair_%28hyperextension%29_animation.gif/330px-Roman_chair_%28hyperextension%29_animation.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "O'Dea"
+  },
+  {
+   "id": "File:LegExtensionMachineExercise.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/LegExtensionMachineExercise.JPG/330px-LegExtensionMachineExercise.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 3.0",
+   "creator": "No machine-readable author provided. GeorgeStepanek assumed "
+  },
+  {
+   "id": "File:RomanChairBackExtension.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/RomanChairBackExtension.JPG/330px-RomanChairBackExtension.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 3.0",
+   "creator": "No machine-readable author provided. GeorgeStepanek assumed "
+  },
+  {
+   "id": "File:BM; Archives - Impression of the proposed extension.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/BM%3B_Archives_-_Impression_of_the_proposed_extension.jpg/330px-BM%3B_Archives_-_Impression_of_the_proposed_extension.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 3.0",
+   "creator": ""
+  },
+  {
+   "id": "File:Athlete blonde girl doing leg and body exercise on machine.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Athlete_blonde_girl_doing_leg_and_body_exercise_on_machine.jpg/330px-Athlete_blonde_girl_doing_leg_and_body_exercise_on_machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 2.0",
+   "creator": "Nenad Stojkovic"
+  },
+  {
+   "id": "File:Self service coffee machine and drink vending machine installed in the lobby of a business building.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Self_service_coffee_machine_and_drink_vending_machine_installed_in_the_lobby_of_a_business_building.jpg/330px-Self_service_coffee_machine_and_drink_vending_machine_installed_in_the_lobby_of_a_business_building.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "ThomasYehYeh"
+  },
+  {
+   "id": "File:Liverpool Street station Platform Extensions.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Liverpool_Street_station_Platform_Extensions.jpg/330px-Liverpool_Street_station_Platform_Extensions.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 3.0",
+   "creator": ""
+  },
+  {
+   "id": "File:Indian man whose front scalp is shaved, with long hair in back. - DPLA - 257f62f5e35f63ef32d8dd6b26c58d0d.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Indian_man_whose_front_scalp_is_shaved%2C_with_long_hair_in_back._-_DPLA_-_257f62f5e35f63ef32d8dd6b26c58d0d.jpg/330px-Indian_man_whose_front_scalp_is_shaved%2C_with_long_hair_in_back._-_DPLA_-_257f62f5e35f63ef32d8dd6b26c58d0d.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:Construction for runway extension underway 121005-F-EJ686-007.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Construction_for_runway_extension_underway_121005-F-EJ686-007.jpg/330px-Construction_for_runway_extension_underway_121005-F-EJ686-007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Karen Abeyasekere"
+  },
+  {
+   "id": "File:Brooch back (FindID 497508).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Brooch_back_%28FindID_497508%29.jpg/330px-Brooch_back_%28FindID_497508%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "\nNorthamptonshire County Council, Julie Cassidy, 2012-04-10 "
+  },
+  {
+   "id": "File:The muscles of the back of the lower left leg. Engraving aft Wellcome V0007766.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/The_muscles_of_the_back_of_the_lower_left_leg._Engraving_aft_Wellcome_V0007766.jpg/330px-The_muscles_of_the_back_of_the_lower_left_leg._Engraving_aft_Wellcome_V0007766.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 4.0",
+   "creator": ""
+  },
+  {
+   "id": "File:Daoyin technique to cure lower back disorders, C19 Chinese MS Wellcome L0039793.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Daoyin_technique_to_cure_lower_back_disorders%2C_C19_Chinese_MS_Wellcome_L0039793.jpg/330px-Daoyin_technique_to_cure_lower_back_disorders%2C_C19_Chinese_MS_Wellcome_L0039793.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 4.0",
+   "creator": ""
+  },
+  {
+   "id": "File:Qigong exercise to treat pain in the lower and upper back Wellcome L0038906.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Qigong_exercise_to_treat_pain_in_the_lower_and_upper_back_Wellcome_L0038906.jpg/330px-Qigong_exercise_to_treat_pain_in_the_lower_and_upper_back_Wellcome_L0038906.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 4.0",
+   "creator": ""
+  },
+  {
+   "id": "File:Horn, Lower Austria.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Horn%2C_Lower_Austria.jpg/330px-Horn%2C_Lower_Austria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 3.0",
+   "creator": "User Plp on de.wikipedia"
+  },
+  {
+   "id": "File:Josse Block-Cutting Machine \u2013 Longitudinal Section of the Machine.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Josse_Block-Cutting_Machine_%E2%80%93_Longitudinal_Section_of_the_Machine.jpg/330px-Josse_Block-Cutting_Machine_%E2%80%93_Longitudinal_Section_of_the_Machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Jaques Boyer, Scientific American, 18 April 1908, p. 273-274"
+  }
+ ],
+ "iso_chest_press": [],
+ "iso_decline_press": [],
+ "iso_front_pulldown": [],
+ "iso_high_row": [
+  {
+   "id": "File:The redemption of Africa; a story of civilization, with maps, statistical tables and select bibliography of the literature of African missions (1899) (14589556539).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/The_redemption_of_Africa%3B_a_story_of_civilization%2C_with_maps%2C_statistical_tables_and_select_bibliography_of_the_literature_of_African_missions_%281899%29_%2814589556539%29.jpg/330px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "No restrictions",
+   "creator": "Internet Archive Book Images"
+  },
+  {
+   "id": "File:Toledo Central High School - Machine Shop, Toledo, Ohio, 1909 - DPLA - de8965958ae48161be07640b839fd71b.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Toledo_Central_High_School_-_Machine_Shop%2C_Toledo%2C_Ohio%2C_1909_-_DPLA_-_de8965958ae48161be07640b839fd71b.jpg/330px-Toledo_Central_High_School_-_Machine_Shop%2C_Toledo%2C_Ohio%2C_1909_-_DPLA_-_de8965958ae48161be07640b839fd71b.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:David May's Row, 217-223 High Street, Petersburg, Petersburg, VA HABS VA,27-PET,32-2.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/David_May%27s_Row%2C_217-223_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C32-2.tif/lossy-page1-330px-David_May%27s_Row%2C_217-223_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C32-2.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:David May's Row, 217-223 High Street, Petersburg, Petersburg, VA HABS VA,27-PET,32-1.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/David_May%27s_Row%2C_217-223_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C32-1.tif/lossy-page1-330px-David_May%27s_Row%2C_217-223_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C32-1.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:David May's Row, 217-223 High Street, Petersburg, Petersburg, VA HABS VA,27-PET,32-3.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/David_May%27s_Row%2C_217-223_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C32-3.tif/lossy-page1-330px-David_May%27s_Row%2C_217-223_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C32-3.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:David May's Row, 217-223 High Street, Petersburg, Petersburg, VA HABS VA,27-PET,32-4.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/David_May%27s_Row%2C_217-223_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C32-4.tif/lossy-page1-330px-David_May%27s_Row%2C_217-223_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C32-4.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:John H. Smith's Row, 209-215 High Street, Petersburg, Petersburg, VA HABS VA,27-PET,24-1.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/John_H._Smith%27s_Row%2C_209-215_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C24-1.tif/lossy-page1-330px-John_H._Smith%27s_Row%2C_209-215_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C24-1.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:John H. Smith's Row, 209-215 High Street, Petersburg, Petersburg, VA HABS VA,27-PET,24-4.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/John_H._Smith%27s_Row%2C_209-215_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C24-4.tif/lossy-page1-330px-John_H._Smith%27s_Row%2C_209-215_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C24-4.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:John H. Smith's Row, 209-215 High Street, Petersburg, Petersburg, VA HABS VA,27-PET,24-3.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/John_H._Smith%27s_Row%2C_209-215_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C24-3.tif/lossy-page1-330px-John_H._Smith%27s_Row%2C_209-215_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C24-3.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:John H. Smith's Row, 209-215 High Street, Petersburg, Petersburg, VA HABS VA,27-PET,24-8.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/John_H._Smith%27s_Row%2C_209-215_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C24-8.tif/lossy-page1-330px-John_H._Smith%27s_Row%2C_209-215_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C24-8.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:John H. Smith's Row, 209-215 High Street, Petersburg, Petersburg, VA HABS VA,27-PET,24-2.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/John_H._Smith%27s_Row%2C_209-215_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C24-2.tif/lossy-page1-330px-John_H._Smith%27s_Row%2C_209-215_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C24-2.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:John H. Smith's Row, 209-215 High Street, Petersburg, Petersburg, VA HABS VA,27-PET,24-6.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/John_H._Smith%27s_Row%2C_209-215_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C24-6.tif/lossy-page1-330px-John_H._Smith%27s_Row%2C_209-215_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C24-6.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:John H. Smith's Row, 209-215 High Street, Petersburg, Petersburg, VA HABS VA,27-PET,24-7.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/John_H._Smith%27s_Row%2C_209-215_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C24-7.tif/lossy-page1-330px-John_H._Smith%27s_Row%2C_209-215_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C24-7.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:John H. Smith's Row, 209-215 High Street, Petersburg, Petersburg, VA HABS VA,27-PET,24-5.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/John_H._Smith%27s_Row%2C_209-215_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C24-5.tif/lossy-page1-330px-John_H._Smith%27s_Row%2C_209-215_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C24-5.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:John H. Smith's Row, 209-215 High Street, Petersburg, Petersburg, VA HABS VA,27-PET,24- (sheet 9 of 9).png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/John_H._Smith%27s_Row%2C_209-215_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C24-_%28sheet_9_of_9%29.png/330px-John_H._Smith%27s_Row%2C_209-215_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C24-_%28sheet_9_of_9%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:John H. Smith's Row, 209-215 High Street, Petersburg, Petersburg, VA HABS VA,27-PET,24- (sheet 5 of 9).tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/John_H._Smith%27s_Row%2C_209-215_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C24-_%28sheet_5_of_9%29.tif/lossy-page1-330px-John_H._Smith%27s_Row%2C_209-215_High_Street%2C_Petersburg%2C_Petersburg%2C_VA_HABS_VA%2C27-PET%2C24-_%28sheet_5_of_9%29.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  }
+ ],
+ "iso_low_row": [
+  {
+   "id": "File:Harvesting seaweed in Jambiani.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Harvesting_seaweed_in_Jambiani.jpg/330px-Harvesting_seaweed_in_Jambiani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "Yann Macherez"
+  },
+  {
+   "id": "File:A side-view of the rear face of a typical pile, in this case the F Reactor in February 1945. The low railing and walkway are part of the discharge elevator. Notice the vertical row of HAER WA-164-22.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/A_side-view_of_the_rear_face_of_a_typical_pile%2C_in_this_case_the_F_Reactor_in_February_1945._The_low_railing_and_walkway_are_part_of_the_discharge_elevator._Notice_the_vertical_row_of_HAER_WA-164-22.tif/lossy-page1-330px-thumbnail.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:The Funeral of the Low Church or the Whig's last Will and Testament (BM 1868,0808.3435).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/The_Funeral_of_the_Low_Church_or_the_Whig%27s_last_Will_and_Testament_%28BM_1868%2C0808.3435%29.jpg/330px-The_Funeral_of_the_Low_Church_or_the_Whig%27s_last_Will_and_Testament_%28BM_1868%2C0808.3435%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:Microburins; bottom row are simple snaps (FindID 505016).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Microburins%3B_bottom_row_are_simple_snaps_%28FindID_505016%29.jpg/330px-Microburins%3B_bottom_row_are_simple_snaps_%28FindID_505016%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "\nCopyright retained by illustrator, Graham Hill, 2012-05-29 "
+  },
+  {
+   "id": "File:KITCHEN - Brick Block, Dutton Street, Lowell, Middlesex County, MA HABS MASS,9-LOW,18-8.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/KITCHEN_-_Brick_Block%2C_Dutton_Street%2C_Lowell%2C_Middlesex_County%2C_MA_HABS_MASS%2C9-LOW%2C18-8.tif/lossy-page1-330px-KITCHEN_-_Brick_Block%2C_Dutton_Street%2C_Lowell%2C_Middlesex_County%2C_MA_HABS_MASS%2C9-LOW%2C18-8.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:Early Bronze Age Low Flanged Axe (FindID 258101).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Early_Bronze_Age_Low_Flanged_Axe_%28FindID_258101%29.jpg/330px-Early_Bronze_Age_Low_Flanged_Axe_%28FindID_258101%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 2.0",
+   "creator": "\nSuffolk County Council Archaeology Service, Andrew Brown, 2"
+  },
+  {
+   "id": "File:BEDROOM - Brick Block, Dutton Street, Lowell, Middlesex County, MA HABS MASS,9-LOW,18-10.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/BEDROOM_-_Brick_Block%2C_Dutton_Street%2C_Lowell%2C_Middlesex_County%2C_MA_HABS_MASS%2C9-LOW%2C18-10.tif/lossy-page1-330px-BEDROOM_-_Brick_Block%2C_Dutton_Street%2C_Lowell%2C_Middlesex_County%2C_MA_HABS_MASS%2C9-LOW%2C18-10.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:LIVING ROOM - Brick Block, Dutton Street, Lowell, Middlesex County, MA HABS MASS,9-LOW,18-9.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/LIVING_ROOM_-_Brick_Block%2C_Dutton_Street%2C_Lowell%2C_Middlesex_County%2C_MA_HABS_MASS%2C9-LOW%2C18-9.tif/lossy-page1-330px-LIVING_ROOM_-_Brick_Block%2C_Dutton_Street%2C_Lowell%2C_Middlesex_County%2C_MA_HABS_MASS%2C9-LOW%2C18-9.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:REAR (NORTHWEST) ELEVATION - Brick Block, Dutton Street, Lowell, Middlesex County, MA HABS MASS,9-LOW,18-5.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/REAR_%28NORTHWEST%29_ELEVATION_-_Brick_Block%2C_Dutton_Street%2C_Lowell%2C_Middlesex_County%2C_MA_HABS_MASS%2C9-LOW%2C18-5.tif/lossy-page1-330px-REAR_%28NORTHWEST%29_ELEVATION_-_Brick_Block%2C_Dutton_Street%2C_Lowell%2C_Middlesex_County%2C_MA_HABS_MASS%2C9-LOW%2C18-5.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:REAR ELEVATION, CLOSER - Brick Block, Dutton Street, Lowell, Middlesex County, MA HABS MASS,9-LOW,18-6.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/REAR_ELEVATION%2C_CLOSER_-_Brick_Block%2C_Dutton_Street%2C_Lowell%2C_Middlesex_County%2C_MA_HABS_MASS%2C9-LOW%2C18-6.tif/lossy-page1-330px-REAR_ELEVATION%2C_CLOSER_-_Brick_Block%2C_Dutton_Street%2C_Lowell%2C_Middlesex_County%2C_MA_HABS_MASS%2C9-LOW%2C18-6.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:FRONT (SOUTHEAST) ELEVATION - Brick Block, Dutton Street, Lowell, Middlesex County, MA HABS MASS,9-LOW,18-3.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/FRONT_%28SOUTHEAST%29_ELEVATION_-_Brick_Block%2C_Dutton_Street%2C_Lowell%2C_Middlesex_County%2C_MA_HABS_MASS%2C9-LOW%2C18-3.tif/lossy-page1-330px-FRONT_%28SOUTHEAST%29_ELEVATION_-_Brick_Block%2C_Dutton_Street%2C_Lowell%2C_Middlesex_County%2C_MA_HABS_MASS%2C9-LOW%2C18-3.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:SIDE ELEVATION, FROM SOUTH - Brick Block, Dutton Street, Lowell, Middlesex County, MA HABS MASS,9-LOW,18-2.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/SIDE_ELEVATION%2C_FROM_SOUTH_-_Brick_Block%2C_Dutton_Street%2C_Lowell%2C_Middlesex_County%2C_MA_HABS_MASS%2C9-LOW%2C18-2.tif/lossy-page1-330px-SIDE_ELEVATION%2C_FROM_SOUTH_-_Brick_Block%2C_Dutton_Street%2C_Lowell%2C_Middlesex_County%2C_MA_HABS_MASS%2C9-LOW%2C18-2.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:DETAIL OF FRONT ENTRANCES - Brick Block, Dutton Street, Lowell, Middlesex County, MA HABS MASS,9-LOW,18-7.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/DETAIL_OF_FRONT_ENTRANCES_-_Brick_Block%2C_Dutton_Street%2C_Lowell%2C_Middlesex_County%2C_MA_HABS_MASS%2C9-LOW%2C18-7.tif/lossy-page1-330px-DETAIL_OF_FRONT_ENTRANCES_-_Brick_Block%2C_Dutton_Street%2C_Lowell%2C_Middlesex_County%2C_MA_HABS_MASS%2C9-LOW%2C18-7.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:REAR ELEVATION BEING GUTTED, FROM WEST - Brick Block, Dutton Street, Lowell, Middlesex County, MA HABS MASS,9-LOW,18-4.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/REAR_ELEVATION_BEING_GUTTED%2C_FROM_WEST_-_Brick_Block%2C_Dutton_Street%2C_Lowell%2C_Middlesex_County%2C_MA_HABS_MASS%2C9-LOW%2C18-4.tif/lossy-page1-330px-REAR_ELEVATION_BEING_GUTTED%2C_FROM_WEST_-_Brick_Block%2C_Dutton_Street%2C_Lowell%2C_Middlesex_County%2C_MA_HABS_MASS%2C9-LOW%2C18-4.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:GENERAL VIEW OF BOARDINGHOUSE, FROM SOUTH - Brick Block, Dutton Street, Lowell, Middlesex County, MA HABS MASS,9-LOW,18-1.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/GENERAL_VIEW_OF_BOARDINGHOUSE%2C_FROM_SOUTH_-_Brick_Block%2C_Dutton_Street%2C_Lowell%2C_Middlesex_County%2C_MA_HABS_MASS%2C9-LOW%2C18-1.tif/lossy-page1-330px-GENERAL_VIEW_OF_BOARDINGHOUSE%2C_FROM_SOUTH_-_Brick_Block%2C_Dutton_Street%2C_Lowell%2C_Middlesex_County%2C_MA_HABS_MASS%2C9-LOW%2C18-1.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  }
+ ],
+ "chest_supported_tbar": [
+  {
+   "id": "File:A descriptive and historical account of hydraulic and other machines for raising water, ancient and modern - with observations on various subjects connected with the mechanic arts- including the (14777701712).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/A_descriptive_and_historical_account_of_hydraulic_and_other_machines_for_raising_water%2C_ancient_and_modern_-_with_observations_on_various_subjects_connected_with_the_mechanic_arts-_including_the_%2814777701712%29.jpg/330px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "No restrictions",
+   "creator": "Internet Archive Book Images"
+  }
+ ],
+ "pendulum_squat": [
+  {
+   "id": "File:Interior, St Mary the Virgin, Rye. (48670165271).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Interior%2C_St_Mary_the_Virgin%2C_Rye._%2848670165271%29.jpg/330px-Interior%2C_St_Mary_the_Virgin%2C_Rye._%2848670165271%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 2.0",
+   "creator": "Jules &amp; Jenny from Lincoln, UK"
+  },
+  {
+   "id": "File:Squat lekythos MET sf41162216r.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Squat_lekythos_MET_sf41162216r.jpg/330px-Squat_lekythos_MET_sf41162216r.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": ""
+  },
+  {
+   "id": "File:Squat lekythos MET sf41162216l.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Squat_lekythos_MET_sf41162216l.jpg/330px-Squat_lekythos_MET_sf41162216l.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": ""
+  },
+  {
+   "id": "File:Squat lekythos MET sf266021f.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Squat_lekythos_MET_sf266021f.jpg/330px-Squat_lekythos_MET_sf266021f.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": ""
+  },
+  {
+   "id": "File:Squat lekythos MET sf266021p.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Squat_lekythos_MET_sf266021p.jpg/330px-Squat_lekythos_MET_sf266021p.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": ""
+  },
+  {
+   "id": "File:Squat bed.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Squat_bed.jpg/330px-Squat_bed.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 2.5",
+   "creator": ""
+  },
+  {
+   "id": "File:Squat lekythos MET sf41162221.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Squat_lekythos_MET_sf41162221.jpg/330px-Squat_lekythos_MET_sf41162221.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": ""
+  },
+  {
+   "id": "File:Squat lekythos MET DP1675.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Squat_lekythos_MET_DP1675.jpg/330px-Squat_lekythos_MET_DP1675.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": ""
+  },
+  {
+   "id": "File:Squat lekythos MET DP1475.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Squat_lekythos_MET_DP1475.jpg/330px-Squat_lekythos_MET_DP1475.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": ""
+  },
+  {
+   "id": "File:Carlon Colker Squat Machine.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Carlon_Colker_Squat_Machine.jpg/330px-Carlon_Colker_Squat_Machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "Jenfit001"
+  },
+  {
+   "id": "File:Squat lekythos MET sf6269r.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Squat_lekythos_MET_sf6269r.jpg/330px-Squat_lekythos_MET_sf6269r.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": ""
+  },
+  {
+   "id": "File:Squat lekythos, miniature MET sf41162205r.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Squat_lekythos%2C_miniature_MET_sf41162205r.jpg/330px-Squat_lekythos%2C_miniature_MET_sf41162205r.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": ""
+  },
+  {
+   "id": "File:Squat lekythos MET sf6269.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Squat_lekythos_MET_sf6269.jpg/330px-Squat_lekythos_MET_sf6269.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": ""
+  },
+  {
+   "id": "File:Squat lekythos, miniature MET sf41162205.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Squat_lekythos%2C_miniature_MET_sf41162205.jpg/330px-Squat_lekythos%2C_miniature_MET_sf41162205.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": ""
+  },
+  {
+   "id": "File:Squat lekythos MET DP1475 76.12.4.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Squat_lekythos_MET_DP1475_76.12.4.jpg/330px-Squat_lekythos_MET_DP1475_76.12.4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": ""
+  },
+  {
+   "id": "File:Squat home.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Squat_home.jpg/330px-Squat_home.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 2.5",
+   "creator": "William Rafti of the William Rafti Institute (talk)"
+  }
+ ],
+ "belt_squat": [
+  {
+   "id": "File:Late roman belt fitting (FindID 1021913).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Late_roman_belt_fitting_%28FindID_1021913%29.jpg/330px-Late_roman_belt_fitting_%28FindID_1021913%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 2.0",
+   "creator": "\nThe Portable Antiquities Scheme, George Whatley, 2021-02-10"
+  },
+  {
+   "id": "File:Late Roman belt stiffener- DUR-C91300 (FindID 437483).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Late_Roman_belt_stiffener-_DUR-C91300_%28FindID_437483%29.jpg/330px-Late_Roman_belt_stiffener-_DUR-C91300_%28FindID_437483%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 2.0",
+   "creator": "\nDurham County Council, Frances McIntosh, 2011-04-06 17:14:5"
+  },
+  {
+   "id": "File:DorothyKnapp1922.png",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/3f/DorothyKnapp1922.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "license": "Public domain",
+   "creator": "No photographer credited."
+  },
+  {
+   "id": "File:Public urination.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Public_urination.jpg/330px-Public_urination.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 2.0",
+   "creator": "Modified Enzyme (Ivan Oyarzun)"
+  },
+  {
+   "id": "File:Keating slip, barge Metis, 2013 10 05 (1) (10131887476).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Keating_slip%2C_barge_Metis%2C_2013_10_05_%281%29_%2810131887476%29.jpg/330px-Keating_slip%2C_barge_Metis%2C_2013_10_05_%281%29_%2810131887476%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "booledozer"
+  },
+  {
+   "id": "File:Atyecharak troupe dancing in the stadium at SK Fest 2024 11.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Atyecharak_troupe_dancing_in_the_stadium_at_SK_Fest_2024_11.jpg/330px-Atyecharak_troupe_dancing_in_the_stadium_at_SK_Fest_2024_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "Kambai Akau"
+  },
+  {
+   "id": "File:Keating slip, barge Metis, 2013 10 05 (5) (10131871645).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Keating_slip%2C_barge_Metis%2C_2013_10_05_%285%29_%2810131871645%29.jpg/330px-Keating_slip%2C_barge_Metis%2C_2013_10_05_%285%29_%2810131871645%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "booledozer"
+  },
+  {
+   "id": "File:Group of miners using conveyor and rockers, ca 1899 (MOHAI 7250).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Group_of_miners_using_conveyor_and_rockers%2C_ca_1899_%28MOHAI_7250%29.jpg/330px-Group_of_miners_using_conveyor_and_rockers%2C_ca_1899_%28MOHAI_7250%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Eric A. Hegg"
+  },
+  {
+   "id": "File:Frantz Charlet - Une partie de dama.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Frantz_Charlet_-_Une_partie_de_dama.jpg/330px-Frantz_Charlet_-_Une_partie_de_dama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Frantz Charlet (1862-1928)"
+  },
+  {
+   "id": "File:Oedipus Sphinx BM Vase E696.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Oedipus_Sphinx_BM_Vase_E696.jpg/330px-Oedipus_Sphinx_BM_Vase_E696.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 3.0",
+   "creator": ""
+  },
+  {
+   "id": "File:173rd ABCT Soldiers react to contact during a squad exercise during Rapid Trident 2011 (5988241570).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/173rd_ABCT_Soldiers_react_to_contact_during_a_squad_exercise_during_Rapid_Trident_2011_%285988241570%29.jpg/330px-173rd_ABCT_Soldiers_react_to_contact_during_a_squad_exercise_during_Rapid_Trident_2011_%285988241570%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 2.0",
+   "creator": "U.S. Army Europe Images from Heidelberg, Germany"
+  },
+  {
+   "id": "File:Post-medieval strap fitting, Strap fitting (FindID 802101).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Post-medieval_strap_fitting%2C_Strap_fitting_%28FindID_802101%29.jpg/330px-Post-medieval_strap_fitting%2C_Strap_fitting_%28FindID_802101%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 2.0",
+   "creator": "\nOxfordshire County Council, Anni Byard, 2016-09-01 17:41:01"
+  },
+  {
+   "id": "File:Medieval, Crossbow draw hook (FindID 863528).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Medieval%2C_Crossbow_draw_hook_%28FindID_863528%29.jpg/330px-Medieval%2C_Crossbow_draw_hook_%28FindID_863528%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 2.0",
+   "creator": "\nSurrey County Council, David Williams, 2017-09-07 14:04:29"
+  },
+  {
+   "id": "File:Medieval, Two crossbow draw hooks in Nationalmuseet, Copenhagen (not to scale) (FindID 863528).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Medieval%2C_Two_crossbow_draw_hooks_in_Nationalmuseet%2C_Copenhagen_%28not_to_scale%29_%28FindID_863528%29.jpg/330px-Medieval%2C_Two_crossbow_draw_hooks_in_Nationalmuseet%2C_Copenhagen_%28not_to_scale%29_%28FindID_863528%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 2.0",
+   "creator": "\nSurrey County Council, David Williams, 2017-09-07 14:37:00"
+  },
+  {
+   "id": "File:Der Satyr Silenus (BM 1850,1014.326).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Der_Satyr_Silenus_%28BM_1850%2C1014.326%29.jpg/330px-Der_Satyr_Silenus_%28BM_1850%2C1014.326%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  }
+ ],
+ "v_squat": [
+  {
+   "id": "File:Capture d'\u00e9cran de raz404 pendant un Squat Philo en 2021.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Capture_d%27%C3%A9cran_de_raz404_pendant_un_Squat_Philo_en_2021.png/330px-Capture_d%27%C3%A9cran_de_raz404_pendant_un_Squat_Philo_en_2021.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 3.0",
+   "creator": ""
+  },
+  {
+   "id": "File:The fleet from within. Being the impressions of a R. N. V. R. officer (1919) (14765605111).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/The_fleet_from_within._Being_the_impressions_of_a_R._N._V._R._officer_%281919%29_%2814765605111%29.jpg/330px-The_fleet_from_within._Being_the_impressions_of_a_R._N._V._R._officer_%281919%29_%2814765605111%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "No restrictions",
+   "creator": "Internet Archive Book Images"
+  },
+  {
+   "id": "File:A petitioning, remonstrating, reforming, Republican (BM 1868,0808.4678).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/A_petitioning%2C_remonstrating%2C_reforming%2C_Republican_%28BM_1868%2C0808.4678%29.jpg/330px-A_petitioning%2C_remonstrating%2C_reforming%2C_Republican_%28BM_1868%2C0808.4678%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:East India reformers or new ways & means. (BM 1868,0808.5062).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/East_India_reformers_or_new_ways_%26_means._%28BM_1868%2C0808.5062%29.jpg/330px-East_India_reformers_or_new_ways_%26_means._%28BM_1868%2C0808.5062%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:The state jugglers 1773 (BM 1855,0609.1961).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/The_state_jugglers_1773_%28BM_1855%2C0609.1961%29.jpg/330px-The_state_jugglers_1773_%28BM_1855%2C0609.1961%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:A curious collection of wild beasts. (BM 1868,0808.5048).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/A_curious_collection_of_wild_beasts._%28BM_1868%2C0808.5048%29.jpg/330px-A_curious_collection_of_wild_beasts._%28BM_1868%2C0808.5048%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:Struensee's ghost, or Lord B-te and M-n-d in the horrors (BM 1868,0808.10005).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Struensee%27s_ghost%2C_or_Lord_B-te_and_M-n-d_in_the_horrors_%28BM_1868%2C0808.10005%29.jpg/330px-Struensee%27s_ghost%2C_or_Lord_B-te_and_M-n-d_in_the_horrors_%28BM_1868%2C0808.10005%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:Retaliation or state of nations. (BM 1868,0808.4910).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Retaliation_or_state_of_nations._%28BM_1868%2C0808.4910%29.jpg/330px-Retaliation_or_state_of_nations._%28BM_1868%2C0808.4910%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:Britain's state pilot foundering on taxation rock to the great amusement of Lewis Baboon, Don Strut & Nic. Frog (BM J,1.78).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Britain%27s_state_pilot_foundering_on_taxation_rock_to_the_great_amusement_of_Lewis_Baboon%2C_Don_Strut_%26_Nic._Frog_%28BM_J%2C1.78%29.jpg/330px-Britain%27s_state_pilot_foundering_on_taxation_rock_to_the_great_amusement_of_Lewis_Baboon%2C_Don_Strut_%26_Nic._Frog_%28BM_J%2C1.78%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:Britain's state pilot foundering on taxation rock to the great amusement of Lewis Baboon, Don Strut & Nic. Frog (BM J,1.78 1).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Britain%27s_state_pilot_foundering_on_taxation_rock_to_the_great_amusement_of_Lewis_Baboon%2C_Don_Strut_%26_Nic._Frog_%28BM_J%2C1.78_1%29.jpg/330px-Britain%27s_state_pilot_foundering_on_taxation_rock_to_the_great_amusement_of_Lewis_Baboon%2C_Don_Strut_%26_Nic._Frog_%28BM_J%2C1.78_1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:Statuetta zoomorfa di babbuino, bronze - Museo Egizio, Turin P 6440 p01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Statuetta_zoomorfa_di_babbuino%2C_bronze_-_Museo_Egizio%2C_Turin_P_6440_p01.jpg/330px-Statuetta_zoomorfa_di_babbuino%2C_bronze_-_Museo_Egizio%2C_Turin_P_6440_p01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": ""
+  },
+  {
+   "id": "File:Anglo-Saxon copper alloy strap end (FindID 599369).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Anglo-Saxon_copper_alloy_strap_end_%28FindID_599369%29.jpg/330px-Anglo-Saxon_copper_alloy_strap_end_%28FindID_599369%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 2.0",
+   "creator": "\nLincolnshire County Council, Adam Daubney, 2014-02-10 13:02"
+  },
+  {
+   "id": "File:Medieval Seal Matrix (FindID 586069).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Medieval_Seal_Matrix_%28FindID_586069%29.jpg/330px-Medieval_Seal_Matrix_%28FindID_586069%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 2.0",
+   "creator": "\nNorfolk County Council, Mary Chester-Kadwell, 2014-01-08 09"
+  },
+  {
+   "id": "File:Iron Age button and loop fastener, toggle (FindID 551138).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Iron_Age_button_and_loop_fastener%2C_toggle_%28FindID_551138%29.jpg/330px-Iron_Age_button_and_loop_fastener%2C_toggle_%28FindID_551138%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 2.0",
+   "creator": "\nOxfordshire County Council, Anni Byard, 2013-03-21 14:57:06"
+  },
+  {
+   "id": "File:COIN (FindID 431549).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/COIN_%28FindID_431549%29.jpg/330px-COIN_%28FindID_431549%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "\nKent County Council, Jessica Bryan, 2011-03-02 12:12:47"
+  },
+  {
+   "id": "File:Graffiti con simbolo okupa malaga.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Graffiti_con_simbolo_okupa_malaga.jpg/330px-Graffiti_con_simbolo_okupa_malaga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "GPL",
+   "creator": ""
+  },
+  {
+   "id": "File:China, Western Han dynasty - Mat Weight in the Form of a Bear - 1994.203 - Cleveland Museum of Art.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/China%2C_Western_Han_dynasty_-_Mat_Weight_in_the_Form_of_a_Bear_-_1994.203_-_Cleveland_Museum_of_Art.tif/lossy-page1-330px-China%2C_Western_Han_dynasty_-_Mat_Weight_in_the_Form_of_a_Bear_-_1994.203_-_Cleveland_Museum_of_Art.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": ""
+  },
+  {
+   "id": "File:Clevelandart 1994.203.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Clevelandart_1994.203.jpg/330px-Clevelandart_1994.203.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": ""
+  },
+  {
+   "id": "File:Powerlifting 140927-A-EG775-585.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Powerlifting_140927-A-EG775-585.jpg/330px-Powerlifting_140927-A-EG775-585.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Sgt. Spencer Rhodes"
+  },
+  {
+   "id": "File:2015 Special Olympics Washington 150530-A-ZT122-142.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/2015_Special_Olympics_Washington_150530-A-ZT122-142.jpg/330px-2015_Special_Olympics_Washington_150530-A-ZT122-142.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Sgt. Sinthia Rosario"
+  }
+ ],
+ "glute_machine": [
+  {
+   "id": "File:Northwestern India, Rajasthan, Sikar, Harshagiri, 10th century - Female Tree Deity with Attendant - 1967.202 - Cleveland Museum of Art.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Northwestern_India%2C_Rajasthan%2C_Sikar%2C_Harshagiri%2C_10th_century_-_Female_Tree_Deity_with_Attendant_-_1967.202_-_Cleveland_Museum_of_Art.tif/lossy-page1-330px-Northwestern_India%2C_Rajasthan%2C_Sikar%2C_Harshagiri%2C_10th_century_-_Female_Tree_Deity_with_Attendant_-_1967.202_-_Cleveland_Museum_of_Art.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": ""
+  },
+  {
+   "id": "File:Clevelandart 1967.202.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Clevelandart_1967.202.jpg/330px-Clevelandart_1967.202.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": ""
+  },
+  {
+   "id": "File:Medieval buckle plate (FindID 384214-275355).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Medieval_buckle_plate_%28FindID_384214-275355%29.jpg/330px-Medieval_buckle_plate_%28FindID_384214-275355%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 2.0",
+   "creator": "\nNorfolk Museum Service, Hazel White, 2009-11-24 16:00:08"
+  },
+  {
+   "id": "File:Medieval buckle plate (FindID 384214).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Medieval_buckle_plate_%28FindID_384214%29.jpg/330px-Medieval_buckle_plate_%28FindID_384214%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 2.0",
+   "creator": "\nNorfolk Museum Service, Hazel White, 2009-11-24 16:00:08"
+  }
+ ],
+ "glute_kickback_machine": [],
+ "stair_climber": [
+  {
+   "id": "File:Stair climber 140106-A-GJ352-170.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Stair_climber_140106-A-GJ352-170.jpg/330px-Stair_climber_140106-A-GJ352-170.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Sgt. Samuel Northrup"
+  },
+  {
+   "id": "File:Machine servant \u00e0 soulever un fauteuil roulant.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Machine_servant_%C3%A0_soulever_un_fauteuil_roulant.jpg/330px-Machine_servant_%C3%A0_soulever_un_fauteuil_roulant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "Celeda"
+  },
+  {
+   "id": "File:0667-vector-orange-man-stair-climber.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/0667-vector-orange-man-stair-climber.jpg/330px-0667-vector-orange-man-stair-climber.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": "LeoBlanchette"
+  },
+  {
+   "id": "File:Molico Sweden AB Liftkar FOLD.png",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/64/Molico_Sweden_AB_Liftkar_FOLD.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "license": "CC BY-SA 4.0",
+   "creator": "Molico Sweden AB"
+  },
+  {
+   "id": "File:Molico Sweden AB Liftkar HD FOLD.png",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Molico_Sweden_AB_Liftkar_HD_FOLD.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "license": "CC BY-SA 4.0",
+   "creator": "Molico Sweden AB"
+  },
+  {
+   "id": "File:Molico Sweden AB Liftkar SAL Ergo.png",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Molico_Sweden_AB_Liftkar_SAL_Ergo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "license": "CC BY-SA 4.0",
+   "creator": "Molico Sweden AB"
+  },
+  {
+   "id": "File:Molico Sweden AB Liftkar SAL Fold-L.png",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/06/Molico_Sweden_AB_Liftkar_SAL_Fold-L.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "license": "CC BY-SA 4.0",
+   "creator": "Molico Sweden AB"
+  },
+  {
+   "id": "File:Molico Sweden AB Liftkar HD Fold Dolly.png",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Molico_Sweden_AB_Liftkar_HD_Fold_Dolly.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "license": "CC BY-SA 4.0",
+   "creator": "Molico Sweden AB"
+  },
+  {
+   "id": "File:Molico Sweden ABLiftkar HD Uni Dolly.png",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/42/Molico_Sweden_ABLiftkar_HD_Uni_Dolly.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "license": "CC BY-SA 4.0",
+   "creator": "Molico Sweden AB"
+  },
+  {
+   "id": "File:\u98f2\u6599\u6c34\u306e\u8f38\u9001 (208264545).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/%E9%A3%B2%E6%96%99%E6%B0%B4%E3%81%AE%E8%BC%B8%E9%80%81_%28208264545%29.jpg/330px-%E9%A3%B2%E6%96%99%E6%B0%B4%E3%81%AE%E8%BC%B8%E9%80%81_%28208264545%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 2.0",
+   "creator": "Ville Hyv\u00f6nen"
+  },
+  {
+   "id": "File:Stair stepper.webp",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Stair_stepper.webp/330px-Stair_stepper.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": "Wikideas1"
+  },
+  {
+   "id": "File:Yokota celebrates fitness annex and TLF re-opening (9727036).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Yokota_celebrates_fitness_annex_and_TLF_re-opening_%289727036%29.jpg/330px-Yokota_celebrates_fitness_annex_and_TLF_re-opening_%289727036%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "U.S. Air Force photo by Airman 1st Class Kayla Karelas"
+  },
+  {
+   "id": "File:Army firefighters commemorate Sept 11 sacrifices with 110-story climb (7417943).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Army_firefighters_commemorate_Sept_11_sacrifices_with_110-story_climb_%287417943%29.jpg/330px-Army_firefighters_commemorate_Sept_11_sacrifices_with_110-story_climb_%287417943%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "U.S. National Guard photo by Maj. Avery Schneider"
+  },
+  {
+   "id": "File:Army firefighters commemorate Sept 11 sacrifices with 110-story climb (7417925).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Army_firefighters_commemorate_Sept_11_sacrifices_with_110-story_climb_%287417925%29.jpg/330px-Army_firefighters_commemorate_Sept_11_sacrifices_with_110-story_climb_%287417925%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "U.S. National Guard photo by Maj. Avery Schneider"
+  },
+  {
+   "id": "File:Army firefighters commemorate Sept 11 sacrifices with 110-story climb (7417931).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Army_firefighters_commemorate_Sept_11_sacrifices_with_110-story_climb_%287417931%29.jpg/330px-Army_firefighters_commemorate_Sept_11_sacrifices_with_110-story_climb_%287417931%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "U.S. National Guard photo by Maj. Avery Schneider"
+  },
+  {
+   "id": "File:Cover--The Master of Stair.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Cover--The_Master_of_Stair.jpg/330px-Cover--The_Master_of_Stair.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Unknown authorUnknown author"
+  },
+  {
+   "id": "File:Stairmaster (245172163).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Stairmaster_%28245172163%29.jpg/330px-Stairmaster_%28245172163%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 2.0",
+   "creator": "jimcchou"
+  },
+  {
+   "id": "File:Redneck Stairmaster -) (4236299424).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Redneck_Stairmaster_-%29_%284236299424%29.jpg/330px-Redneck_Stairmaster_-%29_%284236299424%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 2.0",
+   "creator": "Heidi G from Edmonton/Alberta, Canada"
+  },
+  {
+   "id": "File:Stair detail, U.S. Courthouse, Toledo, Ohio LCCN2010718811.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Stair_detail%2C_U.S._Courthouse%2C_Toledo%2C_Ohio_LCCN2010718811.tif/lossy-page1-330px-Stair_detail%2C_U.S._Courthouse%2C_Toledo%2C_Ohio_LCCN2010718811.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Carol M. Highsmith"
+  },
+  {
+   "id": "File:Second floor stair landing from south. - Wharf House, 510 Chesterfield Avenue, Centreville, Queen Anne's County, MD HABS MD-1406-12.tif",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Second_floor_stair_landing_from_south._-_Wharf_House%2C_510_Chesterfield_Avenue%2C_Centreville%2C_Queen_Anne%27s_County%2C_MD_HABS_MD-1406-12.tif/lossy-page1-330px-Second_floor_stair_landing_from_south._-_Wharf_House%2C_510_Chesterfield_Avenue%2C_Centreville%2C_Queen_Anne%27s_County%2C_MD_HABS_MD-1406-12.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  }
+ ],
+ "recumbent_bike": [],
+ "lateral_raise_machine": [
+  {
+   "id": "File:DumbbellLateralRaise.JPG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/DumbbellLateralRaise.JPG/330px-DumbbellLateralRaise.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 3.0",
+   "creator": "No machine-readable author provided. GeorgeStepanek assumed "
+  },
+  {
+   "id": "File:A descriptive and historical account of hydraulic and other machines for raising water, ancient and modern - with observations on various subjects connected with the mechanic arts- including the (14777701712).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/A_descriptive_and_historical_account_of_hydraulic_and_other_machines_for_raising_water%2C_ancient_and_modern_-_with_observations_on_various_subjects_connected_with_the_mechanic_arts-_including_the_%2814777701712%29.jpg/330px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "No restrictions",
+   "creator": "Internet Archive Book Images"
+  },
+  {
+   "id": "File:Early-Medieval Strap-end , Copper-alloy tongue shaped strap-end with lateral linear decoration (FindID 739004).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Early-Medieval_Strap-end_%2C_Copper-alloy_tongue_shaped_strap-end_with_lateral_linear_decoration_%28FindID_739004%29.jpg/330px-Early-Medieval_Strap-end_%2C_Copper-alloy_tongue_shaped_strap-end_with_lateral_linear_decoration_%28FindID_739004%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 2.0",
+   "creator": "\nCambridgeshire County Council, Helen Fowler, 2015-09-03 16:"
+  },
+  {
+   "id": "File:Buoy arrival DVIDS1089541.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Buoy_arrival_DVIDS1089541.jpg/330px-Buoy_arrival_DVIDS1089541.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": "Petty Officer 2nd Class George Degener"
+  },
+  {
+   "id": "File:Machinery and processes of the industrial arts, and apparatus of the exact sciences (1869) (14761004976).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Machinery_and_processes_of_the_industrial_arts%2C_and_apparatus_of_the_exact_sciences_%281869%29_%2814761004976%29.jpg/330px-Machinery_and_processes_of_the_industrial_arts%2C_and_apparatus_of_the_exact_sciences_%281869%29_%2814761004976%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "No restrictions",
+   "creator": "Internet Archive Book Images"
+  },
+  {
+   "id": "File:Drawing (BM 1895,0915.437 1).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Drawing_%28BM_1895%2C0915.437_1%29.jpg/330px-Drawing_%28BM_1895%2C0915.437_1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:Drawing (BM 1895,0915.437 2).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Drawing_%28BM_1895%2C0915.437_2%29.jpg/330px-Drawing_%28BM_1895%2C0915.437_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:USMC-07126.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/USMC-07126.jpg/330px-USMC-07126.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:USMC-09036.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/USMC-09036.jpg/330px-USMC-09036.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:Drawing (BM 1895,0915.437).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Drawing_%28BM_1895%2C0915.437%29.jpg/330px-Drawing_%28BM_1895%2C0915.437%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:USMC-08313.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/USMC-08313.jpg/330px-USMC-08313.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "Public domain",
+   "creator": ""
+  },
+  {
+   "id": "File:Handle of arched sistrum, bronze - Museo Egizio, Turin C 6253 p01.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Handle_of_arched_sistrum%2C_bronze_-_Museo_Egizio%2C_Turin_C_6253_p01.jpg/330px-Handle_of_arched_sistrum%2C_bronze_-_Museo_Egizio%2C_Turin_C_6253_p01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": ""
+  },
+  {
+   "id": "File:Ibis statuette, bronze - Museo Egizio, Turin C 1013 p03.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Ibis_statuette%2C_bronze_-_Museo_Egizio%2C_Turin_C_1013_p03.jpg/330px-Ibis_statuette%2C_bronze_-_Museo_Egizio%2C_Turin_C_1013_p03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": ""
+  },
+  {
+   "id": "File:Ibis statuette, bronze - Museo Egizio, Turin C 1013 p06.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Ibis_statuette%2C_bronze_-_Museo_Egizio%2C_Turin_C_1013_p06.jpg/330px-Ibis_statuette%2C_bronze_-_Museo_Egizio%2C_Turin_C_1013_p06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": ""
+  },
+  {
+   "id": "File:Ibis statuette, bronze - Museo Egizio, Turin C 1013 p04.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Ibis_statuette%2C_bronze_-_Museo_Egizio%2C_Turin_C_1013_p04.jpg/330px-Ibis_statuette%2C_bronze_-_Museo_Egizio%2C_Turin_C_1013_p04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "creator": ""
+  },
+  {
+   "id": "File:Smith-machine-rear-deltoid-row-2.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Smith-machine-rear-deltoid-row-2.png/330px-Smith-machine-rear-deltoid-row-2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 3.0",
+   "creator": "Everkinetic"
+  },
+  {
+   "id": "File:Smith-machine-rear-deltoid-row-1.png",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Smith-machine-rear-deltoid-row-1.png/330px-Smith-machine-rear-deltoid-row-1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 3.0",
+   "creator": "Everkinetic"
+  },
+  {
+   "id": "File:Hypocycloid-01.gif",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/86/Hypocycloid-01.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "license": "Public domain",
+   "creator": "No machine-readable author provided. Doctormatt assumed (bas"
+  },
+  {
+   "id": "File:Shoulder Fly Machine.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Shoulder_Fly_Machine.jpg/330px-Shoulder_Fly_Machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "Aliva Sahoo"
+  },
+  {
+   "id": "File:An \u00e9corch\u00e9 figure (life-size), lying prone on a table Wellcome L0020561.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/An_%C3%A9corch%C3%A9_figure_%28life-size%29%2C_lying_prone_on_a_table_Wellcome_L0020561.jpg/330px-An_%C3%A9corch%C3%A9_figure_%28life-size%29%2C_lying_prone_on_a_table_Wellcome_L0020561.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY 4.0",
+   "creator": ""
+  }
+ ],
+ "row_machine": [
+  {
+   "id": "File:Medieval Stone Carving (FindID 130816).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Medieval_Stone_Carving_%28FindID_130816%29.jpg/330px-Medieval_Stone_Carving_%28FindID_130816%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "\nWest Berkshire, Paula Levick, 2006-05-04 12:02:12"
+  },
+  {
+   "id": "File:Medieval padlock (FindID 504408).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Medieval_padlock_%28FindID_504408%29.jpg/330px-Medieval_padlock_%28FindID_504408%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 4.0",
+   "creator": "\nSuffolk County Council, Andrew Brown, 2012-05-30 17:12:46"
+  },
+  {
+   "id": "File:Herculanum et Pomp\u00e9i, recueil g\u00e9n\u00e9ral des peintures, bronzes, mosa\u00efques, etc., d\u00e9couverts jusqu'\u00e0 ce jour, et reproduits d'apre\u00e8s Le antichita di Ercolano, Il Museo borbonico, et tous les ouvrages (14780901414).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Herculanum_et_Pomp%C3%A9i%2C_recueil_g%C3%A9n%C3%A9ral_des_peintures%2C_bronzes%2C_mosa%C3%AFques%2C_etc.%2C_d%C3%A9couverts_jusqu%27%C3%A0_ce_jour%2C_et_reproduits_d%27apre%C3%A8s_Le_antichita_di_Ercolano%2C_Il_Museo_borbonico%2C_et_tous_les_ouvrages_%2814780901414%29.jpg/330px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "No restrictions",
+   "creator": "Internet Archive Book Images"
+  },
+  {
+   "id": "File:Methodist Church, Fulwood Road-Ashgate Road, Broomhill - geograph.org.uk - 1141785.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Methodist_Church%2C_Fulwood_Road-Ashgate_Road%2C_Broomhill_-_geograph.org.uk_-_1141785.jpg/330px-Methodist_Church%2C_Fulwood_Road-Ashgate_Road%2C_Broomhill_-_geograph.org.uk_-_1141785.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC BY-SA 2.0",
+   "creator": "Dave Hitchborne"
+  }
+ ]
+}
