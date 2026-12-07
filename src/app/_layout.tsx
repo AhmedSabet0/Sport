@@ -41,6 +41,7 @@ export default function RootLayout() {
           <Stack.Screen name="body" options={{ title: 'Body weight' }} />
           <Stack.Screen name="report" options={{ title: 'AI coach' }} />
           <Stack.Screen name="models" options={{ title: 'Choose model', presentation: 'modal' }} />
+          <Stack.Screen name="credits" options={{ title: 'Picture credits' }} />
         </Stack>
       </ThemeProvider>
     </SQLiteProvider>

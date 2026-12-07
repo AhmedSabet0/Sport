@@ -7,7 +7,7 @@ import { CATALOG_IN_ORDER, CATALOG_SECTIONS, EQUIPMENT_CATALOG, type CatalogItem
 import { labelize } from '../domain/types';
 import { useAction, useFocusQuery } from '../lib/hooks';
 import { deletePhoto } from '../lib/images';
-import { openImageSearch } from '../lib/links';
+import { machineImageQuery, openImageSearch } from '../lib/links';
 import { Button, Card, Chip, ErrorBox, Loading, Row, Screen, SectionTitle, Small, Title } from '../ui/components';
 import { MachinePicture } from '../ui/MachinePicture';
 import { colors, radius } from '../ui/theme';
@@ -21,11 +21,11 @@ function Details({ item }: { item: CatalogItem }) {
       <Small>Trains: {item.muscles.map(labelize).join(', ')}</Small>
       <Small color={colors.textFaint}>e.g. {item.exercises.slice(0, 3).map((e) => e.name).join(' · ')}</Small>
       <Button
-        title="See real photos"
+        title="More pictures (web)"
         icon="images-outline"
         variant="ghost"
         compact
-        onPress={() => openImageSearch(`${item.name} gym equipment`)}
+        onPress={() => openImageSearch(machineImageQuery(item.name))}
       />
     </>
   );
@@ -70,7 +70,7 @@ export default function CatalogScreen() {
       {current ? (
         <Card style={{ borderColor: colors.primary, gap: 10 }}>
           <Small color={colors.textFaint}>DO YOU HAVE THIS? · {current.section.toUpperCase()}</Small>
-          <MachinePicture catalogKey={current.key} category={current.category} height={240} />
+          <MachinePicture catalogKey={current.key} name={current.name} />
           <Text style={{ color: colors.text, fontSize: 24, fontWeight: '800' }}>{current.name}</Text>
           <Details item={current} />
           <Row>
@@ -99,9 +99,11 @@ export default function CatalogScreen() {
       )}
       {action.error ? <ErrorBox message={action.error} /> : null}
 
-      <Small color={colors.textFaint}>
-        Line drawings: Everkinetic (everkinetic.com) by Greg Priday, CC BY-SA 4.0, cropped and resized.
-      </Small>
+      <Pressable accessibilityRole="link" onPress={() => router.push('/credits')}>
+        <Small color={colors.textFaint}>
+          Drawings: Everkinetic, CC BY-SA 4.0 · Photos: openly licensed, credited on each picture. Tap for all picture credits.
+        </Small>
+      </Pressable>
 
       <Card>
         <Title>Machine not in the list?</Title>
@@ -124,7 +126,7 @@ export default function CatalogScreen() {
                     onPress={() => setExpanded(open ? null : item.key)}
                     style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10 }}
                   >
-                    <MachinePicture catalogKey={item.key} category={item.category} width={72} height={54} />
+                    <MachinePicture catalogKey={item.key} width={72} />
                     <Text style={{ color: s === 'no' ? colors.textFaint : colors.text, fontSize: 15, flex: 1 }}>
                       {s === 'unanswered' ? '? ' : ''}
                       {item.name}
@@ -136,7 +138,7 @@ export default function CatalogScreen() {
                 </Row>
                 {open ? (
                   <View style={{ gap: 8 }}>
-                    <MachinePicture catalogKey={item.key} category={item.category} height={220} />
+                    <MachinePicture catalogKey={item.key} name={item.name} />
                     <Details item={item} />
                   </View>
                 ) : null}

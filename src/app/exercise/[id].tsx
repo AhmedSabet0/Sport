@@ -7,7 +7,7 @@ import { analyzeExercise } from '../../domain/analysis';
 import { formatSet } from '../../domain/strength';
 import { labelize } from '../../domain/types';
 import { formatDate } from '../../lib/dates';
-import { openHowToVideo } from '../../lib/links';
+import { exerciseImageQuery, openHowToVideo, openImageSearch } from '../../lib/links';
 import { useFocusQuery } from '../../lib/hooks';
 import { Button, Card, ErrorBox, Loading, Row, Screen, SectionTitle, Small, Stat, StatusBadge, Title } from '../../ui/components';
 import { LineChart } from '../../ui/LineChart';
@@ -42,7 +42,17 @@ export default function ExerciseScreen() {
         <StatusBadge status={trend.status} />
       </Row>
 
-      <Button title="How to do it (video)" icon="logo-youtube" variant="secondary" compact onPress={() => openHowToVideo(exercise.name)} />
+      <Row>
+        <Button
+          title="Pictures"
+          icon="images-outline"
+          variant="secondary"
+          compact
+          style={{ flex: 1 }}
+          onPress={() => openImageSearch(exerciseImageQuery(exercise.name))}
+        />
+        <Button title="Video" icon="logo-youtube" variant="secondary" compact style={{ flex: 1 }} onPress={() => openHowToVideo(exercise.name)} />
+      </Row>
 
       <Row style={{ alignItems: 'stretch' }}>
         <Stat label="Best" value={analysis.best ? formatSet(analysis.best) : '—'} sub={analysis.kind === 'e1rm' ? `${analysis.bestValue.toFixed(1)} kg e1RM` : undefined} />

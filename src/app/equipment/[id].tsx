@@ -15,7 +15,7 @@ import {
 import { EQUIPMENT_CATEGORIES, MUSCLES, labelize, type EquipmentCategory, type Muscle } from '../../domain/types';
 import { useAction, useDb, useFocusQuery } from '../../lib/hooks';
 import { deletePhoto } from '../../lib/images';
-import { openHowToVideo, openImageSearch } from '../../lib/links';
+import { exerciseImageQuery, machineImageQuery, openHowToVideo, openImageSearch } from '../../lib/links';
 import { MachinePicture } from '../../ui/MachinePicture';
 import {
   Button,
@@ -158,14 +158,14 @@ function EquipmentDetail({ id }: { id: number }) {
       {equipment.photoUri ? (
         <Image source={{ uri: equipment.photoUri }} style={{ width: '100%', aspectRatio: 4 / 3, borderRadius: radius.lg }} />
       ) : (
-        <MachinePicture catalogKey={equipment.catalogKey} category={equipment.category} height={230} />
+        <MachinePicture catalogKey={equipment.catalogKey} name={equipment.name} />
       )}
       <Button
-        title="See real photos"
+        title="More pictures (web)"
         icon="images-outline"
         variant="ghost"
         compact
-        onPress={() => openImageSearch(`${equipment.name} gym equipment`)}
+        onPress={() => openImageSearch(machineImageQuery(equipment.name))}
       />
       {equipment.notes ? <Small>{equipment.notes}</Small> : null}
 
@@ -188,6 +188,7 @@ function EquipmentDetail({ id }: { id: number }) {
                 {e.isCompound ? ' · compound' : ''}
               </Small>
             </View>
+            <IconButton icon="images-outline" accessibilityLabel={`Pictures of ${e.name}`} onPress={() => openImageSearch(exerciseImageQuery(e.name))} />
             <IconButton icon="logo-youtube" accessibilityLabel={`How to do ${e.name}`} onPress={() => openHowToVideo(e.name)} />
             <IconButton icon="stats-chart" accessibilityLabel={`Progress for ${e.name}`} onPress={() => router.push(`/exercise/${e.id}`)} />
             <IconButton icon="trash-outline" color={colors.danger} accessibilityLabel={`Remove ${e.name}`} onPress={() => removeExercise(e.id, e.name)} />

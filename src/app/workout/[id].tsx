@@ -20,7 +20,7 @@ import { suggestNext, type Suggestion } from '../../domain/progression';
 import { estimate1RM, formatSet, metricKindFor, performanceValue, totalVolume } from '../../domain/strength';
 import { labelize } from '../../domain/types';
 import { formatClock, formatDate, formatDuration } from '../../lib/dates';
-import { openHowToVideo } from '../../lib/links';
+import { exerciseImageQuery, openHowToVideo, openImageSearch } from '../../lib/links';
 import { useAction, useFocusQuery } from '../../lib/hooks';
 import {
   Badge,
@@ -122,6 +122,11 @@ function ExerciseBlock({
           </Small>
         </Pressable>
         {done ? <Ionicons name="checkmark-circle" size={22} color={colors.primary} /> : null}
+        <IconButton
+          icon="images-outline"
+          accessibilityLabel={`Pictures of ${ex.exerciseName}`}
+          onPress={() => openImageSearch(exerciseImageQuery(ex.exerciseName))}
+        />
         <IconButton icon="logo-youtube" accessibilityLabel={`How to do ${ex.exerciseName}`} onPress={() => openHowToVideo(ex.exerciseName)} />
         <IconButton icon="ellipsis-vertical" accessibilityLabel={`Options for ${ex.exerciseName}`} onPress={onRemove} />
       </Row>
@@ -242,6 +247,7 @@ export default function WorkoutScreen() {
 
   const exerciseOptions = (ex: SessionExerciseDetail) =>
     Alert.alert(ex.exerciseName, undefined, [
+      { text: 'Pictures of the exercise', onPress: () => openImageSearch(exerciseImageQuery(ex.exerciseName)) },
       { text: 'How to do it (video)', onPress: () => openHowToVideo(ex.exerciseName) },
       { text: 'View progress', onPress: () => router.push(`/exercise/${ex.exerciseId}`) },
       {

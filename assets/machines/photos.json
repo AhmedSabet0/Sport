@@ -1,0 +1,137 @@
+{
+  "note": "Web photo for each machine that has no drawing. source: commons (Wikimedia Commons file title) or openverse (Openverse image id). Only CC0, public domain, CC BY and CC BY-SA photos are accepted. fit: cover (default, crops to 4:3) or contain (keeps the whole photo, padded with pad). Edit on main and the Machine photos workflow downloads the photos and starts an APK build.",
+  "picks": {
+    "ab_wheel": {
+      "source": "commons",
+      "id": "File:2026-05-13 AB Roller HS-W145AM schwarz-grau HOF8956 RAW-Export.png",
+      "fit": "contain",
+      "pad": "#FFFFFF"
+    },
+    "air_bike": {
+      "source": "commons",
+      "id": "File:Assault Bike Spartan Games 2.jpg"
+    },
+    "battle_ropes": {
+      "source": "commons",
+      "id": "File:170331-N-ZY039-015 (33869515046).jpg"
+    },
+    "bike": {
+      "source": "commons",
+      "id": "File:Fahrrad-Ergometer 01 KMJ.jpg",
+      "fit": "contain",
+      "pad": "#FFFFFF"
+    },
+    "cable_station": {
+      "source": "commons",
+      "id": "File:CableMachinePushdown.JPG",
+      "fit": "contain"
+    },
+    "elliptical": {
+      "source": "commons",
+      "id": "File:Elliptical machine.jpg"
+    },
+    "fixed_barbells": {
+      "source": "commons",
+      "id": "File:Barbells Used in Fitness Center, Feb 2013.jpg",
+      "fit": "contain"
+    },
+    "foam_roller": {
+      "source": "commons",
+      "id": "File:Wałek do masażu.jpg"
+    },
+    "functional_trainer": {
+      "source": "commons",
+      "id": "File:Functional Trainer Exercise Machine at Gym.jpg"
+    },
+    "ghd": {
+      "source": "commons",
+      "id": "File:Glute ham raise.jpg",
+      "fit": "contain",
+      "pad": "#FFFFFF"
+    },
+    "horizontal_leg_press": {
+      "source": "openverse",
+      "id": "9f9809cb-5f73-4eda-9da1-d8474b7a043e"
+    },
+    "iso_incline_press": {
+      "source": "commons",
+      "id": "File:Chest Incline.jpg",
+      "fit": "contain"
+    },
+    "iso_shoulder_press": {
+      "source": "commons",
+      "id": "File:Shoulder Press.jpg",
+      "fit": "contain"
+    },
+    "jump_rope": {
+      "source": "commons",
+      "id": "File:Ghanaian kid (skipping rope) 02.jpg",
+      "fit": "contain"
+    },
+    "kettlebells": {
+      "source": "commons",
+      "id": "File:Kettlebell truebalance romeike.jpg"
+    },
+    "landmine": {
+      "source": "commons",
+      "id": "File:Landmine Bent-Over Rows.jpg"
+    },
+    "lat_row_combo": {
+      "source": "commons",
+      "id": "File:Lat pulldown machine 20180112.jpg",
+      "fit": "contain"
+    },
+    "medicine_ball": {
+      "source": "commons",
+      "id": "File:Ballistic training medicine ball throw.jpg"
+    },
+    "multi_gym": {
+      "source": "commons",
+      "id": "File:Louis XV pour se lover, Louis XX pour se muscler (5832692461).jpg",
+      "fit": "contain"
+    },
+    "plyo_box": {
+      "source": "commons",
+      "id": "File:Capt. Jacob Lopez demonstrates a box jump at Joint Base Balad.jpg",
+      "fit": "contain"
+    },
+    "punching_bag": {
+      "source": "openverse",
+      "id": "c9bc73c9-35d6-4e83-9f74-5fb9fbe6ec72",
+      "fit": "contain"
+    },
+    "rower": {
+      "source": "commons",
+      "id": "File:Concept 2 Indoor Rowers.JPG"
+    },
+    "ski_erg": {
+      "source": "commons",
+      "id": "File:CrossFit workout on SkiErg DSC1807.jpg"
+    },
+    "sled": {
+      "source": "commons",
+      "id": "File:Marine sled push.jpg"
+    },
+    "spin_bike": {
+      "source": "commons",
+      "id": "File:Indoor Cycling Group ICG Shop und Showroom Nürnberg 8.jpg"
+    },
+    "squat_rack": {
+      "source": "commons",
+      "id": "File:Powerrack.jpg",
+      "fit": "contain"
+    },
+    "suspension_trainer": {
+      "source": "commons",
+      "id": "File:Man performing inverted row with suspension trainer.jpg"
+    },
+    "trap_bar": {
+      "source": "commons",
+      "id": "File:Deadlift event Army Combat Fitness Test.jpg"
+    },
+    "treadmill": {
+      "source": "commons",
+      "id": "File:Exercise Treadmill Convey Motion.jpg"
+    }
+  }
+}

@@ -3,7 +3,7 @@ name: Android APK
 on:
   push:
     branches: [main]
-    paths-ignore: ['assets/machines/request.json']
+    paths-ignore: ['assets/machines/request.json', 'assets/machines/photos.json']
   pull_request:
   workflow_dispatch:
 

@@ -11,11 +11,11 @@ API key, so you can pick any model.
 
 | Feature | How |
 | --- | --- |
-| **Gym checklist** | No photos needed: 90 common machines shown one by one with a picture of someone using it (line drawing or AI picture bundled in the app), a short “how to recognize it” and a *See real photos* link. Answer “I have it” / “Don’t have”; answers can be changed any time. |
+| **Gym checklist** | No photos needed: 90 common machines shown one by one with a picture bundled in the app (a line drawing of someone using it, or a real, openly licensed photo from the web with its credit), a short “how to recognize it” and a *More pictures (web)* button that opens Google Images inside the app. Answer “I have it” / “Don’t have”; answers can be changed any time. |
 | **Label scan** | A machine that is not in the checklist? Photograph its sticker, brand plate or instruction placard; a vision model reads it and adds the machine with its exercises. Matches to checklist items are merged, not duplicated. You can also photograph the whole machine. |
 | **Workout of the day** | Press Start, pick a focus (Push, Pull, Legs, Chest/bench day, Back, Shoulders, Full arm, Upper, Lower, Full body, Core, or describe it), your time and energy. The AI builds today's session from your equipment and what you trained in the last days; *Quick build* does it offline without AI. Preview, remove anything, then start. |
 | **Weekly AI plan (optional)** | A fixed weekly split from your goal, level, days per week, session length, notes (injuries) and **only your equipment**. |
-| **Workout logger** | A ▶ button on every exercise opens technique videos. Big +/- steppers for kg and reps, last session shown under each exercise, a progression tip (double progression), automatic rest timer with vibration, live PR badges, screen stays awake. |
+| **Workout logger** | Every exercise has a 🖼 button (pictures of the exercise, inside the app) and a ▶ button (technique videos). Big +/- steppers for kg and reps, last session shown under each exercise, a progression tip (double progression), automatic rest timer with vibration, live PR badges, screen stays awake. |
 | **Progress tracking** | Estimated 1RM trend per exercise (Epley), weekly hard sets per muscle vs the 10-20 range, adherence to your plan, body weight with a 7-day average. |
 | **AI coach review** | The app computes the numbers on-device; the AI reads them and tells you if you are progressing, on a plateau or regressing, and what to change next week. English or Egyptian Arabic. |
 | **Your data stays local** | SQLite on the phone. Export/restore a JSON backup from Settings. |
@@ -81,14 +81,29 @@ Schema changes: append a new entry to `MIGRATIONS` in `src/db/schema.ts`; never 
 
 ## Machine pictures
 
-Pictures live in `assets/machines` and are bundled into the app (nothing is generated on the phone):
+Pictures live in `assets/machines` and are bundled into the app, so they work offline (nothing is generated
+on the phone). One picture per machine, by priority:
 
-- `<key>.line.png` — line drawings from [Everkinetic](https://github.com/everkinetic/data) (see Credits), imported with `scripts/import-everkinetic.py`.
-- `<key>.ai.jpg` — AI pictures made once by the **Machine pictures** GitHub workflow (`scripts/generate-pictures.ts`), using the `OPENROUTER_API_KEY` repository secret. An AI picture wins over a drawing.
+1. `<key>.ai.jpg` — optional AI pictures (below).
+2. `<key>.photo.jpg` — real photos from the web. Only openly licensed photos (CC0, public domain, CC BY, CC BY-SA)
+   from Wikimedia Commons and Openverse, so they can ship in the app with a credit. The photo chosen for each
+   machine is listed in `assets/machines/photos.json`; the **Machine photos** workflow (`scripts/fetch-photos.ts`)
+   downloads it, crops it to 4:3 and records its author, license and source in `assets/machines/photo-credits.json`.
+   The credit is shown on the picture and in Settings → Picture credits. To change a photo, edit its entry in
+   `photos.json` on `main`; the workflow commits the new photo and starts an APK build.
+3. `<key>.line.png` — line drawings from [Everkinetic](https://github.com/everkinetic/data) (see Credits), imported
+   with `scripts/import-everkinetic.py`.
 
-To make pictures: add the secret (Settings → Secrets and variables → Actions → `OPENROUTER_API_KEY`), then run **Actions → Machine pictures → Run workflow** (scope `missing`, `replace-drawings`, `all`, or `keys` with a comma-separated list), or push a change to `assets/machines/request.json`. The workflow commits the pictures, rebuilds `src/ui/machineImages.ts` and starts a new APK build.
+A machine without any of these shows a “See photos on the web” box instead of a look-alike. Every machine and
+every exercise also has a *More pictures* button that opens Google Images inside the app.
+
+Optional AI pictures: add the `OPENROUTER_API_KEY` repository secret (Settings → Secrets and variables → Actions),
+then run **Actions → Machine pictures → Run workflow** (scope `missing`, `replace-drawings`, `all`, or `keys` with a
+comma-separated list), or push a change to `assets/machines/request.json`. The workflow commits the pictures,
+rebuilds `src/ui/machineImages.ts` and starts a new APK build.
 
 ## Credits
 
 - Machine line drawings: **Everkinetic** (everkinetic.com) by Greg Priday, from [everkinetic/data](https://github.com/everkinetic/data), licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes: cropped, padded to 4:3, resized and converted to greyscale. The adapted drawings in `assets/machines/*.line.png` are shared under the same license.
-- Other machine pictures were generated for this project with an AI image model.
+- Machine photos: openly licensed photos from [Wikimedia Commons](https://commons.wikimedia.org) and [Openverse](https://openverse.org). Each photo's title, author, license and source page are listed in `assets/machines/photo-credits.json` and in the app (Settings → Picture credits). Changes: cropped or padded to 4:3 and resized. Photos under CC BY-SA are shared under the same license.
+- AI pictures, if any (`*.ai.jpg`), were generated for this project with an AI image model.

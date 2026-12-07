@@ -64,9 +64,9 @@ export default function GymScreen() {
         <Card key={e.id} onPress={() => router.push(`/equipment/${e.id}`)} style={{ paddingVertical: 12 }}>
           <Row style={{ alignItems: 'flex-start' }}>
             {e.photoUri ? (
-              <Image source={{ uri: e.photoUri }} style={{ width: 72, height: 54, borderRadius: radius.md }} />
+              <Image source={{ uri: e.photoUri }} style={{ width: 72, height: 54, borderRadius: radius.sm }} />
             ) : (
-              <MachinePicture catalogKey={e.catalogKey} category={e.category} width={72} height={54} />
+              <MachinePicture catalogKey={e.catalogKey} width={72} />
             )}
             <View style={{ flex: 1, gap: 4 }}>
               <Title>{e.name}</Title>

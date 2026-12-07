@@ -1,40 +1,23 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { selectPictureTargets } from '../scripts/pictures-lib';
-import { EQUIPMENT_CATALOG } from '../src/domain/catalog';
-import { EQUIPMENT_CATEGORIES } from '../src/domain/types';
-import { howToVideoUrl, imageSearchUrl } from '../src/lib/links';
-import { PICTURE_KEYS, equipmentPicture, hasPicture } from '../src/ui/illustrations/equipment';
+import {
+  cleanCreator,
+  commonsLicense,
+  openverseLicense,
+  parsePicks,
+  picksToFetch,
+  stripHtml,
+  type PhotoCreditRecord,
+} from '../scripts/photos-lib';
+import { EQUIPMENT_CATALOG, isCatalogKey } from '../src/domain/catalog';
+import { exerciseImageQuery, howToVideoUrl, imageSearchUrl, machineImageQuery } from '../src/lib/links';
 import { MACHINE_IMAGES } from '../src/ui/machineImages';
 
 jest.mock('react-native', () => ({ Linking: { openURL: jest.fn() } }));
+jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn() }));
 
-describe('equipment pictures', () => {
-  it('only draws machines that exist, and every machine has at least a category picture', () => {
-    const keys = new Set(EQUIPMENT_CATALOG.map((i) => i.key));
-    expect(PICTURE_KEYS.filter((k) => !keys.has(k))).toEqual([]);
-    expect(PICTURE_KEYS.length).toBeGreaterThanOrEqual(46);
-    for (const item of EQUIPMENT_CATALOG) {
-      expect(hasPicture(item.key) || equipmentPicture(null, item.category) !== null).toBe(true);
-    }
-  });
-
-  it('produces clean, self-contained SVG markup', () => {
-    for (const key of PICTURE_KEYS) {
-      const xml = equipmentPicture(key)!;
-      expect(xml.startsWith('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150">')).toBe(true);
-      expect(xml.endsWith('</svg>')).toBe(true);
-      expect(xml).not.toMatch(/NaN|undefined|Infinity/);
-      const opened = (xml.match(/<(line|path|rect|circle)\b/g) ?? []).length;
-      const closed = (xml.match(/\/>/g) ?? []).length;
-      expect(closed).toBe(opened);
-    }
-  });
-
-  it('falls back to a picture by category for equipment outside the checklist', () => {
-    for (const category of EQUIPMENT_CATEGORIES) expect(equipmentPicture(null, category)).toContain('<svg');
-    expect(equipmentPicture('not_a_key')).toBeNull();
-    expect(equipmentPicture('leg_press', 'cardio')).toBe(equipmentPicture('leg_press'));
-  });
-});
+const MACHINES = join(__dirname, '..', 'assets', 'machines');
 
 describe('help links', () => {
   it('builds encoded search URLs', () => {
@@ -44,6 +27,8 @@ describe('help links', () => {
     expect(howToVideoUrl('Lat Pulldown')).toBe(
       'https://www.youtube.com/results?search_query=Lat%20Pulldown%20exercise%20proper%20form',
     );
+    expect(machineImageQuery('Leg Press')).toBe('Leg Press gym machine');
+    expect(exerciseImageQuery('Hip Thrust')).toBe('Hip Thrust exercise');
   });
 });
 
@@ -54,12 +39,77 @@ describe('bundled machine pictures', () => {
     expect(Object.keys(MACHINE_IMAGES).length).toBeGreaterThanOrEqual(38);
   });
 
+  it('credits every web photo, and every picked photo is in the app', () => {
+    for (const [key, image] of Object.entries(MACHINE_IMAGES)) {
+      if (image.kind !== 'photo') continue;
+      expect(image.credit?.creator).toBeTruthy();
+      expect(image.credit?.license).toMatch(/^(CC0 1\.0|Public domain|CC BY(-SA)?( \d\.\d)?)$/);
+      expect(image.credit?.sourceUrl).toMatch(/^https:\/\//);
+      expect(existsSync(join(MACHINES, `${key}.photo.jpg`))).toBe(true);
+    }
+    const picksFile = join(MACHINES, 'photos.json');
+    if (existsSync(picksFile)) {
+      const picks = parsePicks(JSON.parse(readFileSync(picksFile, 'utf8')), isCatalogKey);
+      for (const key of Object.keys(picks)) {
+        if (existsSync(join(MACHINES, `${key}.photo.jpg`))) expect(MACHINE_IMAGES[key]).toBeDefined();
+      }
+    }
+  });
+
   it('picks which machines still need an AI picture', () => {
-    const items = [{ key: 'a' }, { key: 'b' }, { key: 'c' }, { key: 'd' }];
-    const files = ['a.line.png', 'b.ai.jpg', 'c.line.png', 'c.ai.jpg', 'request.json'];
+    const items = [{ key: 'a' }, { key: 'b' }, { key: 'c' }, { key: 'd' }, { key: 'e' }];
+    const files = ['a.line.png', 'b.ai.jpg', 'c.line.png', 'c.ai.jpg', 'e.photo.jpg', 'request.json'];
     expect(selectPictureTargets(items, files, 'missing').map((i) => i.key)).toEqual(['d']);
-    expect(selectPictureTargets(items, files, 'replace-drawings').map((i) => i.key)).toEqual(['a', 'd']);
-    expect(selectPictureTargets(items, files, 'all')).toHaveLength(4);
+    expect(selectPictureTargets(items, files, 'replace-drawings').map((i) => i.key)).toEqual(['a', 'd', 'e']);
+    expect(selectPictureTargets(items, files, 'all')).toHaveLength(5);
     expect(selectPictureTargets(items, files, 'keys', ['c', 'zzz']).map((i) => i.key)).toEqual(['c']);
+  });
+});
+
+describe('web photo licenses and credits', () => {
+  it('accepts only licenses that allow shipping a cropped copy with credit', () => {
+    expect(openverseLicense('by', '2.0')).toBe('CC BY 2.0');
+    expect(openverseLicense('by-sa', '4.0')).toBe('CC BY-SA 4.0');
+    expect(openverseLicense('cc0', '1.0')).toBe('CC0 1.0');
+    expect(openverseLicense('pdm', '1.0')).toBe('Public domain');
+    for (const code of ['by-nc', 'by-nd', 'by-nc-sa', 'by-nc-nd', 'sampling+', '', null]) expect(openverseLicense(code, '2.0')).toBeNull();
+
+    expect(commonsLicense('CC BY-SA 4.0')).toBe('CC BY-SA 4.0');
+    expect(commonsLicense('CC BY 2.0')).toBe('CC BY 2.0');
+    expect(commonsLicense('CC-BY-SA-3.0')).toBe('CC BY-SA 3.0');
+    expect(commonsLicense('CC0')).toBe('CC0 1.0');
+    expect(commonsLicense('Public domain')).toBe('Public domain');
+    for (const name of ['CC BY-NC-SA 2.0', 'CC BY-ND 4.0', 'GFDL', 'Copyrighted free use', '', undefined]) {
+      expect(commonsLicense(name)).toBeNull();
+    }
+  });
+
+  it('turns Commons HTML into a short credit', () => {
+    expect(stripHtml('<a href="//commons.wikimedia.org/wiki/User:X" title="User:X">X&amp;Y</a>')).toBe('X&Y');
+    expect(cleanCreator('<span>Photo by Jane Doe</span>')).toBe('Jane Doe');
+    expect(cleanCreator('')).toBe('Unknown author');
+    expect(cleanCreator('a'.repeat(80))).toHaveLength(48);
+  });
+
+  it('validates picks and only refetches what changed', () => {
+    const isKey = (k: string) => ['kettlebells', 'sled'].includes(k);
+    const picks = parsePicks(
+      { picks: { kettlebells: { source: 'commons', id: 'File:Kettlebells.jpg' }, sled: { source: 'openverse', id: 'abc', fit: 'contain' } } },
+      isKey,
+    );
+    expect(picks.sled).toEqual({ source: 'openverse', id: 'abc', fit: 'contain' });
+    expect(() => parsePicks({ picks: { nope: { source: 'commons', id: 'File:x.jpg' } } }, isKey)).toThrow(/not a machine/);
+    expect(() => parsePicks({ picks: { sled: { source: 'google', id: 'x' } } }, isKey)).toThrow(/source/);
+    expect(() => parsePicks({ picks: { sled: { source: 'commons', id: 'x.jpg' } } }, isKey)).toThrow(/File:/);
+    expect(() => parsePicks({ picks: { sled: { source: 'openverse', id: 'x', pad: 'white' } } }, isKey)).toThrow(/pad/);
+    expect(parsePicks({ picks: { sled: { source: 'openverse', id: 'x', fit: 'contain', pad: '#ffffff' } } }, isKey).sled.pad).toBe('#ffffff');
+    expect(() => parsePicks({}, isKey)).toThrow(/picks/);
+
+    const credits: Record<string, PhotoCreditRecord> = {
+      kettlebells: { source: 'commons', id: 'File:Kettlebells.jpg', creator: 'A', license: 'CC0 1.0', sourceUrl: 'https://x' },
+      sled: { source: 'openverse', id: 'old', creator: 'B', license: 'CC BY 2.0', sourceUrl: 'https://y' },
+    };
+    expect(picksToFetch(picks, credits, () => true)).toEqual(['sled']);
+    expect(picksToFetch(picks, credits, (k) => k !== 'kettlebells')).toEqual(['kettlebells', 'sled']);
   });
 });

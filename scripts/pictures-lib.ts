@@ -4,7 +4,8 @@ export const PICTURE_SCOPES: PictureScope[] = ['missing', 'all', 'keys', 'replac
 
 /**
  * Which machines get a new AI picture.
- * missing: no picture at all · replace-drawings: everything without an AI picture · all: everything · keys: only those keys.
+ * missing: no picture at all (no drawing, photo or AI picture) · replace-drawings: everything without an AI picture
+ * · all: everything · keys: only those keys.
  */
 export function selectPictureTargets<T extends { key: string }>(
   items: T[],
@@ -15,6 +16,7 @@ export function selectPictureTargets<T extends { key: string }>(
   const stem = (suffix: string) => new Set(files.filter((f) => f.endsWith(suffix)).map((f) => f.slice(0, -suffix.length)));
   const ai = stem('.ai.jpg');
   const drawn = stem('.line.png');
+  const photo = stem('.photo.jpg');
   switch (scope) {
     case 'keys': {
       const wanted = new Set(keys);
@@ -25,6 +27,6 @@ export function selectPictureTargets<T extends { key: string }>(
     case 'replace-drawings':
       return items.filter((i) => !ai.has(i.key));
     default:
-      return items.filter((i) => !ai.has(i.key) && !drawn.has(i.key));
+      return items.filter((i) => !ai.has(i.key) && !drawn.has(i.key) && !photo.has(i.key));
   }
 }
