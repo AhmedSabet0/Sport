@@ -1,0 +1,231 @@
+{
+ "hip_thrust_bench": {
+  "name": "Hip Thrust Bench",
+  "hint": "A low padded bench for your upper back, often with a belt or a spot to rest a barbell over the hips.",
+  "exercise": "Barbell Hip Thrust",
+  "muscles": [
+   "glutes",
+   "hamstrings"
+  ],
+  "prompt": "Clean 3D anatomical fitness illustration for an exercise guide, on a plain pure-white background.\nSubject: a fit male athlete with smooth light-grey skin and short dark hair, wearing dark-grey shorts, using a Hip Thrust Bench in a commercial gym.\nWhat the equipment looks like: A low padded bench for your upper back, often with a belt or a spot to rest a barbell over the hips.\nHe is doing \"Barbell Hip Thrust\", caught in the middle of the movement with correct technique.\nSide or three-quarter side view, the whole body and the whole piece of equipment visible and centred, realistic proportions and mechanics.\nThe working muscles (glutes, hamstrings) are highlighted in red on the body; every other muscle stays neutral grey.\nThe equipment is rendered in light-grey and white metal with black pads, black weight plates or a black weight stack, and thin black cables where relevant.\nSoft studio lighting, crisp edges. No text, no labels, no arrows, no logos, no watermark, no background scenery."
+ },
+ "assisted_pullup": {
+  "name": "Assisted Pull-up / Dip Machine",
+  "hint": "A tower with a knee pad that pushes you up, using a weight stack as help.",
+  "exercise": "Assisted Pull-up",
+  "muscles": [
+   "back",
+   "biceps",
+   "triceps"
+  ],
+  "prompt": "Clean 3D anatomical fitness illustration for an exercise guide, on a plain pure-white background.\nSubject: a fit male athlete with smooth light-grey skin and short dark hair, wearing dark-grey shorts, using a Assisted Pull-up / Dip Machine in a commercial gym.\nWhat the equipment looks like: A tower with a knee pad that pushes you up, using a weight stack as help.\nHe is doing \"Assisted Pull-up\", caught in the middle of the movement with correct technique.\nSide or three-quarter side view, the whole body and the whole piece of equipment visible and centred, realistic proportions and mechanics.\nThe working muscles (back, biceps, triceps) are highlighted in red on the body; every other muscle stays neutral grey.\nThe equipment is rendered in light-grey and white metal with black pads, black weight plates or a black weight stack, and thin black cables where relevant.\nSoft studio lighting, crisp edges. No text, no labels, no arrows, no logos, no watermark, no background scenery."
+ },
+ "power_tower": {
+  "name": "Power Tower",
+  "hint": "A tall tower with a pull-up bar on top, dip handles and a padded back for leg raises.",
+  "exercise": "Pull-up",
+  "muscles": [
+   "back",
+   "biceps",
+   "triceps",
+   "chest",
+   "abs"
+  ],
+  "prompt": "Clean 3D anatomical fitness illustration for an exercise guide, on a plain pure-white background.\nSubject: a fit male athlete with smooth light-grey skin and short dark hair, wearing dark-grey shorts, using a Power Tower in a commercial gym.\nWhat the equipment looks like: A tall tower with a pull-up bar on top, dip handles and a padded back for leg raises.\nHe is doing \"Pull-up\", caught in the middle of the movement with correct technique.\nSide or three-quarter side view, the whole body and the whole piece of equipment visible and centred, realistic proportions and mechanics.\nThe working muscles (back, biceps, triceps, chest, abs) are highlighted in red on the body; every other muscle stays neutral grey.\nThe equipment is rendered in light-grey and white metal with black pads, black weight plates or a black weight stack, and thin black cables where relevant.\nSoft studio lighting, crisp edges. No text, no labels, no arrows, no logos, no watermark, no background scenery."
+ },
+ "lateral_raise_machine": {
+  "name": "Lateral Raise Machine",
+  "hint": "Seated with pads on the outside of your arms that lift sideways.",
+  "exercise": "Machine Lateral Raise",
+  "muscles": [
+   "shoulders"
+  ],
+  "prompt": "Clean 3D anatomical fitness illustration for an exercise guide, on a plain pure-white background.\nSubject: a fit male athlete with smooth light-grey skin and short dark hair, wearing dark-grey shorts, using a Lateral Raise Machine in a commercial gym.\nWhat the equipment looks like: Seated with pads on the outside of your arms that lift sideways.\nHe is doing \"Machine Lateral Raise\", caught in the middle of the movement with correct technique.\nSide or three-quarter side view, the whole body and the whole piece of equipment visible and centred, realistic proportions and mechanics.\nThe working muscles (shoulders) are highlighted in red on the body; every other muscle stays neutral grey.\nThe equipment is rendered in light-grey and white metal with black pads, black weight plates or a black weight stack, and thin black cables where relevant.\nSoft studio lighting, crisp edges. No text, no labels, no arrows, no logos, no watermark, no background scenery."
+ },
+ "row_machine": {
+  "name": "Seated Row Machine",
+  "hint": "Seated with a chest pad, pulling handles toward you (plate-loaded or stack).",
+  "exercise": "Machine Row",
+  "muscles": [
+   "back",
+   "biceps"
+  ],
+  "prompt": "Clean 3D anatomical fitness illustration for an exercise guide, on a plain pure-white background.\nSubject: a fit male athlete with smooth light-grey skin and short dark hair, wearing dark-grey shorts, using a Seated Row Machine in a commercial gym.\nWhat the equipment looks like: Seated with a chest pad, pulling handles toward you (plate-loaded or stack).\nHe is doing \"Machine Row\", caught in the middle of the movement with correct technique.\nSide or three-quarter side view, the whole body and the whole piece of equipment visible and centred, realistic proportions and mechanics.\nThe working muscles (back, biceps) are highlighted in red on the body; every other muscle stays neutral grey.\nThe equipment is rendered in light-grey and white metal with black pads, black weight plates or a black weight stack, and thin black cables where relevant.\nSoft studio lighting, crisp edges. No text, no labels, no arrows, no logos, no watermark, no background scenery."
+ },
+ "pullover_machine": {
+  "name": "Pullover Machine",
+  "hint": "Seated with pads behind your elbows that you sweep from overhead down to your belly.",
+  "exercise": "Machine Pullover",
+  "muscles": [
+   "back",
+   "chest"
+  ],
+  "prompt": "Clean 3D anatomical fitness illustration for an exercise guide, on a plain pure-white background.\nSubject: a fit male athlete with smooth light-grey skin and short dark hair, wearing dark-grey shorts, using a Pullover Machine in a commercial gym.\nWhat the equipment looks like: Seated with pads behind your elbows that you sweep from overhead down to your belly.\nHe is doing \"Machine Pullover\", caught in the middle of the movement with correct technique.\nSide or three-quarter side view, the whole body and the whole piece of equipment visible and centred, realistic proportions and mechanics.\nThe working muscles (back, chest) are highlighted in red on the body; every other muscle stays neutral grey.\nThe equipment is rendered in light-grey and white metal with black pads, black weight plates or a black weight stack, and thin black cables where relevant.\nSoft studio lighting, crisp edges. No text, no labels, no arrows, no logos, no watermark, no background scenery."
+ },
+ "shrug_machine": {
+  "name": "Shrug Machine",
+  "hint": "Standing or seated with handles or pads at your sides that you lift with your shoulders.",
+  "exercise": "Machine Shrug",
+  "muscles": [
+   "back"
+  ],
+  "prompt": "Clean 3D anatomical fitness illustration for an exercise guide, on a plain pure-white background.\nSubject: a fit male athlete with smooth light-grey skin and short dark hair, wearing dark-grey shorts, using a Shrug Machine in a commercial gym.\nWhat the equipment looks like: Standing or seated with handles or pads at your sides that you lift with your shoulders.\nHe is doing \"Machine Shrug\", caught in the middle of the movement with correct technique.\nSide or three-quarter side view, the whole body and the whole piece of equipment visible and centred, realistic proportions and mechanics.\nThe working muscles (back) are highlighted in red on the body; every other muscle stays neutral grey.\nThe equipment is rendered in light-grey and white metal with black pads, black weight plates or a black weight stack, and thin black cables where relevant.\nSoft studio lighting, crisp edges. No text, no labels, no arrows, no logos, no watermark, no background scenery."
+ },
+ "ab_crunch_machine": {
+  "name": "Ab Crunch Machine",
+  "hint": "Seated with pads on your chest or handles over your shoulders, curling forward.",
+  "exercise": "Machine Crunch",
+  "muscles": [
+   "abs"
+  ],
+  "prompt": "Clean 3D anatomical fitness illustration for an exercise guide, on a plain pure-white background.\nSubject: a fit male athlete with smooth light-grey skin and short dark hair, wearing dark-grey shorts, using a Ab Crunch Machine in a commercial gym.\nWhat the equipment looks like: Seated with pads on your chest or handles over your shoulders, curling forward.\nHe is doing \"Machine Crunch\", caught in the middle of the movement with correct technique.\nSide or three-quarter side view, the whole body and the whole piece of equipment visible and centred, realistic proportions and mechanics.\nThe working muscles (abs) are highlighted in red on the body; every other muscle stays neutral grey.\nThe equipment is rendered in light-grey and white metal with black pads, black weight plates or a black weight stack, and thin black cables where relevant.\nSoft studio lighting, crisp edges. No text, no labels, no arrows, no logos, no watermark, no background scenery."
+ },
+ "rotary_torso": {
+  "name": "Rotary Torso Machine",
+  "hint": "Seated with knees locked between pads, twisting your torso against a chest pad.",
+  "exercise": "Machine Torso Rotation",
+  "muscles": [
+   "abs"
+  ],
+  "prompt": "Clean 3D anatomical fitness illustration for an exercise guide, on a plain pure-white background.\nSubject: a fit male athlete with smooth light-grey skin and short dark hair, wearing dark-grey shorts, using a Rotary Torso Machine in a commercial gym.\nWhat the equipment looks like: Seated with knees locked between pads, twisting your torso against a chest pad.\nHe is doing \"Machine Torso Rotation\", caught in the middle of the movement with correct technique.\nSide or three-quarter side view, the whole body and the whole piece of equipment visible and centred, realistic proportions and mechanics.\nThe working muscles (abs) are highlighted in red on the body; every other muscle stays neutral grey.\nThe equipment is rendered in light-grey and white metal with black pads, black weight plates or a black weight stack, and thin black cables where relevant.\nSoft studio lighting, crisp edges. No text, no labels, no arrows, no logos, no watermark, no background scenery."
+ },
+ "back_extension_machine": {
+  "name": "Seated Back Extension Machine",
+  "hint": "Seated with a pad across your upper back that you push backward.",
+  "exercise": "Machine Back Extension",
+  "muscles": [
+   "back",
+   "glutes"
+  ],
+  "prompt": "Clean 3D anatomical fitness illustration for an exercise guide, on a plain pure-white background.\nSubject: a fit male athlete with smooth light-grey skin and short dark hair, wearing dark-grey shorts, using a Seated Back Extension Machine in a commercial gym.\nWhat the equipment looks like: Seated with a pad across your upper back that you push backward.\nHe is doing \"Machine Back Extension\", caught in the middle of the movement with correct technique.\nSide or three-quarter side view, the whole body and the whole piece of equipment visible and centred, realistic proportions and mechanics.\nThe working muscles (back, glutes) are highlighted in red on the body; every other muscle stays neutral grey.\nThe equipment is rendered in light-grey and white metal with black pads, black weight plates or a black weight stack, and thin black cables where relevant.\nSoft studio lighting, crisp edges. No text, no labels, no arrows, no logos, no watermark, no background scenery."
+ },
+ "iso_chest_press": {
+  "name": "Plate-Loaded Chest Press",
+  "hint": "Seated chest press with two separate arms and horns where you load weight plates.",
+  "exercise": "Plate-Loaded Chest Press",
+  "muscles": [
+   "chest",
+   "triceps",
+   "shoulders"
+  ],
+  "prompt": "Clean 3D anatomical fitness illustration for an exercise guide, on a plain pure-white background.\nSubject: a fit male athlete with smooth light-grey skin and short dark hair, wearing dark-grey shorts, using a Plate-Loaded Chest Press in a commercial gym.\nWhat the equipment looks like: Seated chest press with two separate arms and horns where you load weight plates.\nHe is doing \"Plate-Loaded Chest Press\", caught in the middle of the movement with correct technique.\nSide or three-quarter side view, the whole body and the whole piece of equipment visible and centred, realistic proportions and mechanics.\nThe working muscles (chest, triceps, shoulders) are highlighted in red on the body; every other muscle stays neutral grey.\nThe equipment is rendered in light-grey and white metal with black pads, black weight plates or a black weight stack, and thin black cables where relevant.\nSoft studio lighting, crisp edges. No text, no labels, no arrows, no logos, no watermark, no background scenery."
+ },
+ "iso_decline_press": {
+  "name": "Plate-Loaded Decline Press",
+  "hint": "Plate-loaded press arms that move forward and down from a seated position.",
+  "exercise": "Plate-Loaded Decline Press",
+  "muscles": [
+   "chest",
+   "triceps"
+  ],
+  "prompt": "Clean 3D anatomical fitness illustration for an exercise guide, on a plain pure-white background.\nSubject: a fit male athlete with smooth light-grey skin and short dark hair, wearing dark-grey shorts, using a Plate-Loaded Decline Press in a commercial gym.\nWhat the equipment looks like: Plate-loaded press arms that move forward and down from a seated position.\nHe is doing \"Plate-Loaded Decline Press\", caught in the middle of the movement with correct technique.\nSide or three-quarter side view, the whole body and the whole piece of equipment visible and centred, realistic proportions and mechanics.\nThe working muscles (chest, triceps) are highlighted in red on the body; every other muscle stays neutral grey.\nThe equipment is rendered in light-grey and white metal with black pads, black weight plates or a black weight stack, and thin black cables where relevant.\nSoft studio lighting, crisp edges. No text, no labels, no arrows, no logos, no watermark, no background scenery."
+ },
+ "iso_front_pulldown": {
+  "name": "Plate-Loaded Lat Pulldown",
+  "hint": "Seated under two lever arms with handles overhead and plates on horns behind.",
+  "exercise": "Plate-Loaded Lat Pulldown",
+  "muscles": [
+   "back",
+   "biceps"
+  ],
+  "prompt": "Clean 3D anatomical fitness illustration for an exercise guide, on a plain pure-white background.\nSubject: a fit male athlete with smooth light-grey skin and short dark hair, wearing dark-grey shorts, using a Plate-Loaded Lat Pulldown in a commercial gym.\nWhat the equipment looks like: Seated under two lever arms with handles overhead and plates on horns behind.\nHe is doing \"Plate-Loaded Lat Pulldown\", caught in the middle of the movement with correct technique.\nSide or three-quarter side view, the whole body and the whole piece of equipment visible and centred, realistic proportions and mechanics.\nThe working muscles (back, biceps) are highlighted in red on the body; every other muscle stays neutral grey.\nThe equipment is rendered in light-grey and white metal with black pads, black weight plates or a black weight stack, and thin black cables where relevant.\nSoft studio lighting, crisp edges. No text, no labels, no arrows, no logos, no watermark, no background scenery."
+ },
+ "iso_high_row": {
+  "name": "Plate-Loaded High Row",
+  "hint": "Seated with a thigh pad, pulling two lever handles from high in front down to your chest.",
+  "exercise": "Plate-Loaded High Row",
+  "muscles": [
+   "back",
+   "biceps"
+  ],
+  "prompt": "Clean 3D anatomical fitness illustration for an exercise guide, on a plain pure-white background.\nSubject: a fit male athlete with smooth light-grey skin and short dark hair, wearing dark-grey shorts, using a Plate-Loaded High Row in a commercial gym.\nWhat the equipment looks like: Seated with a thigh pad, pulling two lever handles from high in front down to your chest.\nHe is doing \"Plate-Loaded High Row\", caught in the middle of the movement with correct technique.\nSide or three-quarter side view, the whole body and the whole piece of equipment visible and centred, realistic proportions and mechanics.\nThe working muscles (back, biceps) are highlighted in red on the body; every other muscle stays neutral grey.\nThe equipment is rendered in light-grey and white metal with black pads, black weight plates or a black weight stack, and thin black cables where relevant.\nSoft studio lighting, crisp edges. No text, no labels, no arrows, no logos, no watermark, no background scenery."
+ },
+ "iso_low_row": {
+  "name": "Plate-Loaded Low Row",
+  "hint": "Seated with a chest pad, pulling two low lever handles back to your hips.",
+  "exercise": "Plate-Loaded Low Row",
+  "muscles": [
+   "back",
+   "biceps"
+  ],
+  "prompt": "Clean 3D anatomical fitness illustration for an exercise guide, on a plain pure-white background.\nSubject: a fit male athlete with smooth light-grey skin and short dark hair, wearing dark-grey shorts, using a Plate-Loaded Low Row in a commercial gym.\nWhat the equipment looks like: Seated with a chest pad, pulling two low lever handles back to your hips.\nHe is doing \"Plate-Loaded Low Row\", caught in the middle of the movement with correct technique.\nSide or three-quarter side view, the whole body and the whole piece of equipment visible and centred, realistic proportions and mechanics.\nThe working muscles (back, biceps) are highlighted in red on the body; every other muscle stays neutral grey.\nThe equipment is rendered in light-grey and white metal with black pads, black weight plates or a black weight stack, and thin black cables where relevant.\nSoft studio lighting, crisp edges. No text, no labels, no arrows, no logos, no watermark, no background scenery."
+ },
+ "chest_supported_tbar": {
+  "name": "Chest-Supported T-Bar Row",
+  "hint": "You stand on a foot plate and lie chest-down on an angled pad, pulling a loaded lever up.",
+  "exercise": "Chest-Supported T-Bar Row",
+  "muscles": [
+   "back",
+   "biceps"
+  ],
+  "prompt": "Clean 3D anatomical fitness illustration for an exercise guide, on a plain pure-white background.\nSubject: a fit male athlete with smooth light-grey skin and short dark hair, wearing dark-grey shorts, using a Chest-Supported T-Bar Row in a commercial gym.\nWhat the equipment looks like: You stand on a foot plate and lie chest-down on an angled pad, pulling a loaded lever up.\nHe is doing \"Chest-Supported T-Bar Row\", caught in the middle of the movement with correct technique.\nSide or three-quarter side view, the whole body and the whole piece of equipment visible and centred, realistic proportions and mechanics.\nThe working muscles (back, biceps) are highlighted in red on the body; every other muscle stays neutral grey.\nThe equipment is rendered in light-grey and white metal with black pads, black weight plates or a black weight stack, and thin black cables where relevant.\nSoft studio lighting, crisp edges. No text, no labels, no arrows, no logos, no watermark, no background scenery."
+ },
+ "pendulum_squat": {
+  "name": "Pendulum Squat",
+  "hint": "Shoulder pads and a back pad on a swinging arm; you squat on a platform as it swings in an arc.",
+  "exercise": "Pendulum Squat",
+  "muscles": [
+   "quads",
+   "glutes"
+  ],
+  "prompt": "Clean 3D anatomical fitness illustration for an exercise guide, on a plain pure-white background.\nSubject: a fit male athlete with smooth light-grey skin and short dark hair, wearing dark-grey shorts, using a Pendulum Squat in a commercial gym.\nWhat the equipment looks like: Shoulder pads and a back pad on a swinging arm; you squat on a platform as it swings in an arc.\nHe is doing \"Pendulum Squat\", caught in the middle of the movement with correct technique.\nSide or three-quarter side view, the whole body and the whole piece of equipment visible and centred, realistic proportions and mechanics.\nThe working muscles (quads, glutes) are highlighted in red on the body; every other muscle stays neutral grey.\nThe equipment is rendered in light-grey and white metal with black pads, black weight plates or a black weight stack, and thin black cables where relevant.\nSoft studio lighting, crisp edges. No text, no labels, no arrows, no logos, no watermark, no background scenery."
+ },
+ "belt_squat": {
+  "name": "Belt Squat Machine",
+  "hint": "You stand on a platform with a belt around your hips attached to a loaded lever or cable.",
+  "exercise": "Belt Squat",
+  "muscles": [
+   "quads",
+   "glutes"
+  ],
+  "prompt": "Clean 3D anatomical fitness illustration for an exercise guide, on a plain pure-white background.\nSubject: a fit male athlete with smooth light-grey skin and short dark hair, wearing dark-grey shorts, using a Belt Squat Machine in a commercial gym.\nWhat the equipment looks like: You stand on a platform with a belt around your hips attached to a loaded lever or cable.\nHe is doing \"Belt Squat\", caught in the middle of the movement with correct technique.\nSide or three-quarter side view, the whole body and the whole piece of equipment visible and centred, realistic proportions and mechanics.\nThe working muscles (quads, glutes) are highlighted in red on the body; every other muscle stays neutral grey.\nThe equipment is rendered in light-grey and white metal with black pads, black weight plates or a black weight stack, and thin black cables where relevant.\nSoft studio lighting, crisp edges. No text, no labels, no arrows, no logos, no watermark, no background scenery."
+ },
+ "v_squat": {
+  "name": "V-Squat / Power Squat",
+  "hint": "Shoulder pads on a lever that pivots in front of you; you squat on an angled foot plate.",
+  "exercise": "Machine V-Squat",
+  "muscles": [
+   "quads",
+   "glutes"
+  ],
+  "prompt": "Clean 3D anatomical fitness illustration for an exercise guide, on a plain pure-white background.\nSubject: a fit male athlete with smooth light-grey skin and short dark hair, wearing dark-grey shorts, using a V-Squat / Power Squat in a commercial gym.\nWhat the equipment looks like: Shoulder pads on a lever that pivots in front of you; you squat on an angled foot plate.\nHe is doing \"Machine V-Squat\", caught in the middle of the movement with correct technique.\nSide or three-quarter side view, the whole body and the whole piece of equipment visible and centred, realistic proportions and mechanics.\nThe working muscles (quads, glutes) are highlighted in red on the body; every other muscle stays neutral grey.\nThe equipment is rendered in light-grey and white metal with black pads, black weight plates or a black weight stack, and thin black cables where relevant.\nSoft studio lighting, crisp edges. No text, no labels, no arrows, no logos, no watermark, no background scenery."
+ },
+ "glute_machine": {
+  "name": "Hip Thrust / Glute Machine",
+  "hint": "A machine with a hip belt or pad for hip thrusts or kickbacks.",
+  "exercise": "Machine Hip Thrust",
+  "muscles": [
+   "glutes",
+   "hamstrings"
+  ],
+  "prompt": "Clean 3D anatomical fitness illustration for an exercise guide, on a plain pure-white background.\nSubject: a fit male athlete with smooth light-grey skin and short dark hair, wearing dark-grey shorts, using a Hip Thrust / Glute Machine in a commercial gym.\nWhat the equipment looks like: A machine with a hip belt or pad for hip thrusts or kickbacks.\nHe is doing \"Machine Hip Thrust\", caught in the middle of the movement with correct technique.\nSide or three-quarter side view, the whole body and the whole piece of equipment visible and centred, realistic proportions and mechanics.\nThe working muscles (glutes, hamstrings) are highlighted in red on the body; every other muscle stays neutral grey.\nThe equipment is rendered in light-grey and white metal with black pads, black weight plates or a black weight stack, and thin black cables where relevant.\nSoft studio lighting, crisp edges. No text, no labels, no arrows, no logos, no watermark, no background scenery."
+ },
+ "glute_kickback_machine": {
+  "name": "Glute Kickback Machine",
+  "hint": "You lean on a chest pad or kneel, pushing a foot plate back and up with one leg.",
+  "exercise": "Machine Glute Kickback",
+  "muscles": [
+   "glutes"
+  ],
+  "prompt": "Clean 3D anatomical fitness illustration for an exercise guide, on a plain pure-white background.\nSubject: a fit male athlete with smooth light-grey skin and short dark hair, wearing dark-grey shorts, using a Glute Kickback Machine in a commercial gym.\nWhat the equipment looks like: You lean on a chest pad or kneel, pushing a foot plate back and up with one leg.\nHe is doing \"Machine Glute Kickback\", caught in the middle of the movement with correct technique.\nSide or three-quarter side view, the whole body and the whole piece of equipment visible and centred, realistic proportions and mechanics.\nThe working muscles (glutes) are highlighted in red on the body; every other muscle stays neutral grey.\nThe equipment is rendered in light-grey and white metal with black pads, black weight plates or a black weight stack, and thin black cables where relevant.\nSoft studio lighting, crisp edges. No text, no labels, no arrows, no logos, no watermark, no background scenery."
+ },
+ "stair_climber": {
+  "name": "Stair Climber",
+  "hint": "A machine with a revolving staircase or two step pedals.",
+  "exercise": "Stair Climber Session",
+  "muscles": [
+   "cardio",
+   "glutes"
+  ],
+  "prompt": "Clean 3D anatomical fitness illustration for an exercise guide, on a plain pure-white background.\nSubject: a fit male athlete with smooth light-grey skin and short dark hair, wearing dark-grey shorts, using a Stair Climber in a commercial gym.\nWhat the equipment looks like: A machine with a revolving staircase or two step pedals.\nHe is doing \"Stair Climber Session\", caught in the middle of the movement with correct technique.\nSide or three-quarter side view, the whole body and the whole piece of equipment visible and centred, realistic proportions and mechanics.\nThe working muscles (glutes) are highlighted in red on the body; every other muscle stays neutral grey.\nThe equipment is rendered in light-grey and white metal with black pads, black weight plates or a black weight stack, and thin black cables where relevant.\nSoft studio lighting, crisp edges. No text, no labels, no arrows, no logos, no watermark, no background scenery."
+ },
+ "recumbent_bike": {
+  "name": "Recumbent Bike",
+  "hint": "A bike with a full seat and backrest; pedals are out in front of you.",
+  "exercise": "Recumbent Bike Session",
+  "muscles": [
+   "cardio"
+  ],
+  "prompt": "Clean 3D anatomical fitness illustration for an exercise guide, on a plain pure-white background.\nSubject: a fit male athlete with smooth light-grey skin and short dark hair, wearing dark-grey shorts, using a Recumbent Bike in a commercial gym.\nWhat the equipment looks like: A bike with a full seat and backrest; pedals are out in front of you.\nHe is doing \"Recumbent Bike Session\", caught in the middle of the movement with correct technique.\nSide or three-quarter side view, the whole body and the whole piece of equipment visible and centred, realistic proportions and mechanics.\nThe body is neutral grey with defined muscles.\nThe equipment is rendered in light-grey and white metal with black pads, black weight plates or a black weight stack, and thin black cables where relevant.\nSoft studio lighting, crisp edges. No text, no labels, no arrows, no logos, no watermark, no background scenery."
+ }
+}
