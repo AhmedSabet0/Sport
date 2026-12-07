@@ -1,0 +1,25 @@
+name: Web view check (temporary)
+on:
+  push:
+    branches: ['tmp/photo-check']
+    paths: ['tools/wv/**', '.github/workflows/wv-check.yml']
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm i --no-save --prefix tools/wv playwright@1 && npx --prefix tools/wv playwright install --with-deps chromium
+      - run: node tools/wv/check.mjs
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add wv-check
+          git commit -m "Web view check" || exit 0
+          git pull --rebase origin tmp/photo-check && git push origin HEAD:tmp/photo-check
