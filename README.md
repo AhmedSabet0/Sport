@@ -11,7 +11,7 @@ API key, so you can pick any model.
 
 | Feature | How |
 | --- | --- |
-| **Gym checklist** | No photos needed: 90 common machines shown one by one with a picture bundled in the app (a line drawing of someone using it, or a real, openly licensed photo from the web with its credit), a short “how to recognize it” and a *More pictures (web)* button that opens Google Images inside the app. Answer “I have it” / “Don’t have”; answers can be changed any time. |
+| **Gym checklist** | No photos needed: 90 common machines shown one by one with a picture bundled in the app (a line drawing of someone using it, or a real, openly licensed photo from the web with its credit; machines without one show the first web photos live), a short “how to recognize it” and a *More pictures (web)* button that opens Google Images inside the app. Answer “I have it” / “Don’t have”; answers can be changed any time. |
 | **Label scan** | A machine that is not in the checklist? Photograph its sticker, brand plate or instruction placard; a vision model reads it and adds the machine with its exercises. Matches to checklist items are merged, not duplicated. You can also photograph the whole machine. |
 | **Workout of the day** | Press Start, pick a focus (Push, Pull, Legs, Chest/bench day, Back, Shoulders, Full arm, Upper, Lower, Full body, Core, or describe it), your time and energy. The AI builds today's session from your equipment and what you trained in the last days; *Quick build* does it offline without AI. Preview, remove anything, then start. |
 | **Weekly AI plan (optional)** | A fixed weekly split from your goal, level, days per week, session length, notes (injuries) and **only your equipment**. |
@@ -94,8 +94,10 @@ on the phone). One picture per machine, by priority:
 3. `<key>.line.png` — line drawings from [Everkinetic](https://github.com/everkinetic/data) (see Credits), imported
    with `scripts/import-everkinetic.py`.
 
-A machine without any of these shows a “See photos on the web” box instead of a look-alike. Every machine and
-every exercise also has a *More pictures* button that opens Google Images inside the app.
+A machine without any of these never gets a look-alike: its card shows the first photos the web has for it
+(Google Images, live inside the card, scroll for more; needs internet). Equipment you add yourself (for example
+from a label scan) works the same way, by its name. Every machine and every exercise also has a *More pictures*
+button that opens Google Images full screen inside the app.
 
 Optional AI pictures: add the `OPENROUTER_API_KEY` repository secret (Settings → Secrets and variables → Actions),
 then run **Actions → Machine pictures → Run workflow** (scope `missing`, `replace-drawings`, `all`, or `keys` with a

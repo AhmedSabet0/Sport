@@ -11,7 +11,7 @@ export function howToVideoUrl(exercise: string): string {
 
 /** Google Images search words for a machine. */
 export function machineImageQuery(name: string): string {
-  return `${name} gym machine`;
+  return /machine/i.test(name) ? `${name} gym` : `${name} gym machine`;
 }
 
 /** Google Images search words for an exercise. */

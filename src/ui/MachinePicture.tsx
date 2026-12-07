@@ -1,8 +1,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image, Pressable, Text, View, type StyleProp, type ViewStyle } from 'react-native';
-import { machineImageQuery, openExternal, openImageSearch } from '../lib/links';
+import { machineImageQuery, openExternal } from '../lib/links';
 import { MACHINE_IMAGES, type MachineImage } from './machineImages';
 import { colors, radius } from './theme';
+import { WebImages } from './WebImages';
 
 export function machineImage(catalogKey: string | null | undefined): MachineImage | undefined {
   return catalogKey ? MACHINE_IMAGES[catalogKey] : undefined;
@@ -14,8 +15,8 @@ export function hasMachineImage(catalogKey: string | null | undefined): boolean 
 
 /**
  * Picture of a machine, bundled in the app: a web photo, an AI picture or a line drawing from
- * assets/machines. Machines without one get a plain box, never a look-alike; when `name` is given
- * the box opens photos of it on the web.
+ * assets/machines. Machines without one never get a look-alike: with `name`, the full-size box shows
+ * the first photos the web has for it (live, needs internet); thumbnails show a plain icon.
  * With `width` it is a fixed-size thumbnail; without it, it fills the width at 4:3.
  */
 export function MachinePicture({
@@ -42,20 +43,8 @@ export function MachinePicture({
   ];
 
   if (!image) {
-    if (name && !thumb) {
-      return (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={`See photos of ${name} on the web`}
-          onPress={() => openImageSearch(machineImageQuery(name))}
-          style={({ pressed }) => [box, { backgroundColor: colors.surfaceAlt, gap: 6, opacity: pressed ? 0.7 : 1 }]}
-        >
-          <Ionicons name="globe-outline" size={40} color={colors.info} />
-          <Text style={{ color: colors.info, fontSize: 15, fontWeight: '700' }}>See photos on the web</Text>
-          <Text style={{ color: colors.textFaint, fontSize: 12 }}>No picture in the app for this one yet</Text>
-        </Pressable>
-      );
-    }
+    // No picture bundled for this one: show the first photos the web has for it, live.
+    if (name && !thumb) return <WebImages query={machineImageQuery(name)} style={style} />;
     return (
       <View style={[box, { backgroundColor: colors.surfaceAlt, gap: 4 }]} accessibilityLabel="No picture yet">
         <Ionicons name="image-outline" size={thumb ? 20 : 40} color={colors.textFaint} />
@@ -68,6 +57,21 @@ export function MachinePicture({
   return (
     <View style={[box, { backgroundColor: image.kind === 'photo' ? colors.surfaceAlt : '#FFFFFF' }]}>
       <Image source={image.source} resizeMode="contain" style={{ width: '100%', height: '100%' }} />
+      {image.kind === 'ai' && !thumb ? (
+        <View
+          style={{
+            position: 'absolute',
+            right: 6,
+            bottom: 6,
+            backgroundColor: 'rgba(11,15,20,0.6)',
+            borderRadius: radius.sm,
+            paddingHorizontal: 6,
+            paddingVertical: 2,
+          }}
+        >
+          <Text style={{ color: '#E8EEF5', fontSize: 10 }}>AI illustration</Text>
+        </View>
+      ) : null}
       {credit && (showCredit ?? !thumb) ? (
         <Pressable
           accessibilityRole="link"

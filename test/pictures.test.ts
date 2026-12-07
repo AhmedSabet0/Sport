@@ -14,9 +14,12 @@ import {
 import { EQUIPMENT_CATALOG, isCatalogKey } from '../src/domain/catalog';
 import { exerciseImageQuery, howToVideoUrl, imageSearchUrl, machineImageQuery } from '../src/lib/links';
 import { MACHINE_IMAGES } from '../src/ui/machineImages';
+import { SCROLL_TO_FIRST_IMAGE, isImageSearchPage } from '../src/ui/WebImages';
 
 jest.mock('react-native', () => ({ Linking: { openURL: jest.fn() } }));
 jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn() }));
+jest.mock('react-native-webview', () => ({ WebView: () => null }));
+jest.mock('@expo/vector-icons/Ionicons', () => () => null);
 
 const MACHINES = join(__dirname, '..', 'assets', 'machines');
 
@@ -29,7 +32,27 @@ describe('help links', () => {
       'https://www.youtube.com/results?search_query=Lat%20Pulldown%20exercise%20proper%20form',
     );
     expect(machineImageQuery('Leg Press')).toBe('Leg Press gym machine');
+    expect(machineImageQuery('Ab Crunch Machine')).toBe('Ab Crunch Machine gym');
     expect(exerciseImageQuery('Hip Thrust')).toBe('Hip Thrust exercise');
+  });
+});
+
+describe('live web photos', () => {
+  it('keeps the image search inside the box and sends other pages to the browser', () => {
+    expect(isImageSearchPage('https://www.google.com/search?tbm=isch&q=x')).toBe(true);
+    expect(isImageSearchPage('https://www.google.com.eg/search?q=x&udm=2')).toBe(true);
+    expect(isImageSearchPage('https://consent.google.com/ml?continue=x')).toBe(true);
+    expect(isImageSearchPage('https://encrypted-tbn0.gstatic.com/images?q=tbn:x')).toBe(true);
+    expect(isImageSearchPage('about:blank')).toBe(true);
+    expect(isImageSearchPage('https://www.example-gym-shop.com/pendulum-squat')).toBe(false);
+    expect(isImageSearchPage('https://google.com.evil.example/phish')).toBe(false);
+    expect(isImageSearchPage('http://www.google.com/search?q=x')).toBe(false);
+  });
+
+  it('only scrolls the page', () => {
+    expect(SCROLL_TO_FIRST_IMAGE).toContain('window.scrollTo');
+    expect(SCROLL_TO_FIRST_IMAGE.trim().endsWith('true;')).toBe(true);
+    expect(SCROLL_TO_FIRST_IMAGE).not.toMatch(/innerHTML|remove\(|style\.|createElement|fetch\(|postMessage/);
   });
 });
 
