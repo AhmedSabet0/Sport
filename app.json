@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "Sport AI",
+    "slug": "sport",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "sport",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B0F14",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.ahmedsabet.sport"
+    },
+    "android": {
+      "package": "com.ahmedsabet.sport",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B0F14",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Sport AI uses the camera to photograph gym equipment so the AI can recognize it.",
+          "photosPermission": "Sport AI reads photos you pick so the AI can recognize gym equipment.",
+          "microphonePermission": false
+        }
+      ]
+    ]
+  }
+}
