@@ -19,16 +19,6 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Assault_Bike_Spartan_Games_2.jpg"
   },
-  "back_extension_machine": {
-    "source": "commons",
-    "id": "File:Athlete blonde girl doing leg and body exercise on machine.jpg",
-    "settings": "[\"cover\",\"attention\",\"\",false]",
-    "title": "Athlete blonde girl doing leg and body exercise on machine",
-    "creator": "Nenad Stojkovic",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Athlete_blonde_girl_doing_leg_and_body_exercise_on_machine.jpg"
-  },
   "battle_ropes": {
     "source": "commons",
     "id": "File:170331-N-ZY039-015 (33869515046).jpg",
@@ -178,16 +168,6 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lat_pulldown_machine_20180112.jpg"
   },
-  "lateral_raise_machine": {
-    "source": "commons",
-    "id": "File:Shoulder Fly Machine.jpg",
-    "settings": "[\"contain\",\"attention\",\"\",false]",
-    "title": "Shoulder Fly Machine",
-    "creator": "Aliva Sahoo",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shoulder_Fly_Machine.jpg"
-  },
   "medicine_ball": {
     "source": "commons",
     "id": "File:Ballistic training medicine ball throw.jpg",
@@ -207,16 +187,6 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Louis_XV_pour_se_lover,_Louis_XX_pour_se_muscler_(5832692461).jpg"
-  },
-  "pendulum_squat": {
-    "source": "commons",
-    "id": "File:Carlon Colker Squat Machine.jpg",
-    "settings": "[\"contain\",\"attention\",\"\",false]",
-    "title": "Carlon Colker Squat Machine",
-    "creator": "Jenfit001",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carlon_Colker_Squat_Machine.jpg"
   },
   "plyo_box": {
     "source": "commons",
@@ -284,15 +254,6 @@
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Powerrack.jpg"
-  },
-  "stair_climber": {
-    "source": "commons",
-    "id": "File:Stair climber 140106-A-GJ352-170.jpg",
-    "settings": "[\"cover\",\"attention\",\"\",false]",
-    "title": "Stair climber 140106-A-GJ352-170",
-    "creator": "Sgt. Samuel Northrup",
-    "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stair_climber_140106-A-GJ352-170.jpg"
   },
   "suspension_trainer": {
     "source": "commons",
