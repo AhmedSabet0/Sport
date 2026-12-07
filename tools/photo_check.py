@@ -1,76 +1,84 @@
-"""Temporary: render wger exercise images for chosen exercises, with their license details."""
+"""Temporary, round 3: deeper Wikimedia Commons search for the machines still without a photo."""
 import io
 import json
 import os
+import re
+import time
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 from PIL import Image, ImageDraw
 
 UA = "SportAI/0.5 (https://github.com/AhmedSabet0/Sport; machine photo search)"
-OUT = "photo-check4"
+QUERIES = json.load(open("tools/queries3.json"))
+OUT = "photo-check5"
+PER_KEY = 20
 os.makedirs(OUT, exist_ok=True)
-WANT = json.load(open("tools/wger-want.json"))
 
 
-def get(url, timeout=40):
+def get(url, timeout=30):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
 
 
-licenses = {}
-url = "https://wger.de/api/v2/license/?limit=100"
-while url:
-    data = json.loads(get(url))
-    for lic in data.get("results", []):
-        licenses[str(lic["id"])] = lic
-    url = data.get("next")
-json.dump(licenses, open(f"{OUT}/licenses.json", "w"), indent=1)
-
-images = []
-url = "https://wger.de/api/v2/exerciseimage/?limit=100"
-while url:
-    data = json.loads(get(url))
-    images.extend(data.get("results", []))
-    url = data.get("next")
-wger = json.load(open("photo-check2/wger.json"))
-by_id = {str(w["id"]): w for w in wger}
-full = []
-for im in images:
-    w = by_id.get(str(im.get("id")))
-    full.append({**im, "exercise_title": w["title"] if w else ""})
-json.dump(full, open(f"{OUT}/images.json", "w"), indent=1)
-
-rows = []
-for key, titles in WANT.items():
-    sel = [im for im in full if im["exercise_title"] in titles]
-    rows.append((key, sel[:10]))
+def search(q, limit=15):
+    params = {"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": 320,
+              "generator": "search", "gsrnamespace": 6, "gsrlimit": limit, "gsrsearch": f"filetype:bitmap {q}"}
+    data = json.loads(get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(params)))
+    pages = sorted(data.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
+    out = []
+    for p in pages:
+        info = (p.get("imageinfo") or [{}])[0]
+        meta = info.get("extmetadata", {})
+        if info.get("thumburl"):
+            out.append({"id": p.get("title"), "thumb": info.get("thumburl"), "license": meta.get("LicenseShortName", {}).get("value"),
+                        "creator": re.sub("<[^>]+>", "", meta.get("Artist", {}).get("value", ""))[:60]})
+    return out
 
 
-def thumb(im):
+results = {}
+for key, queries in QUERIES.items():
+    seen, cands = set(), []
+    for q in queries:
+        try:
+            for c in search(q):
+                if c["id"] not in seen:
+                    seen.add(c["id"])
+                    cands.append(c)
+        except Exception as e:  # noqa: BLE001
+            print(key, q, e, flush=True)
+    results[key] = cands[:PER_KEY]
+    print(key, len(cands), flush=True)
+json.dump(results, open(f"{OUT}/results.json", "w"), indent=1)
+
+
+def thumb(c):
     try:
-        pic = Image.open(io.BytesIO(get(im["image"]))).convert("RGB")
-        pic.thumbnail((200, 150))
-        return pic
+        im = Image.open(io.BytesIO(get(c["thumb"], 25))).convert("RGB")
+        im.thumbnail((180, 135))
+        return im
     except Exception:  # noqa: BLE001
         return None
 
 
 pool = ThreadPoolExecutor(10)
-CW, CH, LW = 204, 175, 170
-sheet = Image.new("RGB", (LW + 10 * CW, len(rows) * CH), (255, 255, 255))
-d = ImageDraw.Draw(sheet)
-for i, (key, sel) in enumerate(rows):
-    y = i * CH
-    d.text((6, y + 10), key, fill=(200, 0, 0))
-    for j, pic in enumerate(pool.map(thumb, sel)):
-        x = LW + j * CW
-        lic = licenses.get(str(sel[j].get("license")), {})
-        d.text((x + 2, y + 152), f"{sel[j]['id']} {lic.get('short_name', sel[j].get('license'))}", fill=(0, 0, 200))
-        d.text((x + 2, y + 163), sel[j]["exercise_title"][:30], fill=(90, 90, 90))
-        if pic:
-            sheet.paste(pic, (x, y + 2))
-    d.line([(0, y + CH - 1), (sheet.width, y + CH - 1)], fill=(190, 190, 190))
-sheet.save(f"{OUT}/wger-sheet.jpg", quality=85)
-print("done", len(full), "images")
+CW, CH, LW, COLS = 184, 150, 150, 10
+keys = list(results)
+per = 4
+for s in range(0, len(keys), per):
+    chunk = keys[s : s + per]
+    sheet = Image.new("RGB", (LW + COLS * CW, len(chunk) * 2 * CH), (255, 255, 255))
+    d = ImageDraw.Draw(sheet)
+    for i, key in enumerate(chunk):
+        y0 = i * 2 * CH
+        d.text((6, y0 + 10), key, fill=(200, 0, 0))
+        for j, im in enumerate(pool.map(thumb, results[key])):
+            x, y = LW + (j % COLS) * CW, y0 + (j // COLS) * CH
+            d.text((x + 2, y + 137), str(j), fill=(0, 0, 200))
+            if im:
+                sheet.paste(im, (x, y + 1))
+        d.line([(0, y0 + 2 * CH - 1), (sheet.width, y0 + 2 * CH - 1)], fill=(150, 150, 150), width=2)
+    sheet.save(f"{OUT}/sheet-{s // per + 1}.jpg", quality=82)
+print("done")

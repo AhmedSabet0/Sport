@@ -17,7 +17,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add photo-check photo-check2 photo-check3 photo-check4
+          git add photo-check photo-check2 photo-check3 photo-check4 photo-check5
           git commit -m "Photo search check results"
           git pull --rebase origin tmp/photo-check
           git push origin HEAD:tmp/photo-check
