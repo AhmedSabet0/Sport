@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw
 
 UA = "SportAI/0.5 (https://github.com/AhmedSabet0/Sport; machine photo search)"
 QUERIES = json.load(open("tools/queries.json"))
-OUT = "photo-check2"
+OUT = "photo-check3"
 MAX = 14
 os.makedirs(OUT, exist_ok=True)
 
@@ -111,12 +111,6 @@ for key, queries in QUERIES.items():
                 seen.add(k)
                 cands.append(it)
 
-    for q in queries[:2]:
-        try:
-            add(openverse(q)[:4])
-        except Exception as e:  # noqa: BLE001
-            errors.append(f"ov {q}: {e}")
-        time.sleep(2)
     for q in queries:
         try:
             add(commons_search(q)[:4])
