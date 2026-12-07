@@ -75,9 +75,10 @@ export default function TrainScreen() {
       ) : null}
       {action.error ? <ErrorBox message={action.error} /> : null}
 
+      <Button title="Start workout" icon="play" onPress={() => guardActive(() => router.push('/start'))} />
       <Row>
-        <Button title="New AI plan" icon="sparkles" style={{ flex: 1 }} onPress={() => router.push('/plan/generate')} />
-        <Button title="Free workout" icon="add" variant="secondary" style={{ flex: 1 }} onPress={startEmpty} />
+        <Button title="Weekly AI plan" icon="sparkles" variant="secondary" style={{ flex: 1 }} onPress={() => router.push('/plan/generate')} />
+        <Button title="Empty workout" icon="add" variant="ghost" style={{ flex: 1 }} onPress={startEmpty} />
       </Row>
 
       {plan ? (
@@ -114,9 +115,9 @@ export default function TrainScreen() {
         </>
       ) : (
         <EmptyState
-          icon="sparkles-outline"
-          title="No training plan yet"
-          body="Let the AI build a plan from the equipment in your gym, your goal and your schedule."
+          icon="calendar-outline"
+          title="No weekly plan (optional)"
+          body="You can pick a workout each time with Start, or let the AI build a fixed weekly plan from your gym, goal and schedule."
         />
       )}
 

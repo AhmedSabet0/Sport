@@ -1,14 +1,17 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Image, Pressable, Text, TextInput, View } from 'react-native';
+import type { ScanMode } from '../ai/prompts';
 import type { EquipmentScan } from '../ai/schemas';
 import { scanEquipmentPhoto } from '../ai/services';
+import { getCatalogState } from '../db/catalog';
 import { createManyEquipment } from '../db/equipment';
+import { getCatalogItem } from '../domain/catalog';
 import { labelize } from '../domain/types';
 import { loadAiContext } from '../lib/ai';
 import { errorMessage } from '../lib/errors';
-import { useDb } from '../lib/hooks';
+import { useDb, useFocusQuery } from '../lib/hooks';
 import {
   persistPhoto,
   pickPhoto,
@@ -23,8 +26,11 @@ import { colors, radius } from '../ui/theme';
 type Stage = 'idle' | 'analyzing' | 'review' | 'saving';
 
 export default function ScanScreen() {
-  const { source } = useLocalSearchParams<{ source?: string }>();
+  const params = useLocalSearchParams<{ source?: string; mode?: string }>();
+  const source = params.source;
+  const mode: ScanMode = params.mode === 'label' ? 'label' : 'machine';
   const db = useDb();
+  const catalogState = useFocusQuery(getCatalogState).data;
   const [photo, setPhoto] = useState<PreparedPhoto | null>(null);
   const [stage, setStage] = useState<Stage>('idle');
   const [error, setError] = useState<string | null>(null);
@@ -39,7 +45,7 @@ export default function ScanScreen() {
     setError(null);
     try {
       const ctx = await loadAiContext(db);
-      const result = await scanEquipmentPhoto(ctx, target.base64, hint);
+      const result = await scanEquipmentPhoto(ctx, target.base64, { hint, mode });
       setScan(result);
       setSelected(result.items.map((i) => i.confidence >= 0.35));
       setNames(result.items.map((i) => i.name));
@@ -101,6 +107,7 @@ export default function ScanScreen() {
           notes: item.description || null,
           photoUri,
           source: 'ai' as const,
+          catalogKey: item.catalog_key,
           exercises: item.exercises.map((e) => ({
             name: e.name,
             primaryMuscle: e.primary_muscle,
@@ -128,6 +135,16 @@ export default function ScanScreen() {
         ) : null
       }
     >
+      <Stack.Screen options={{ title: mode === 'label' ? 'Scan machine label' : 'Scan equipment' }} />
+      {!photo && stage === 'idle' ? (
+        <Card>
+          <Small>
+            {mode === 'label'
+              ? 'Photograph the sticker, brand plate or instruction placard on the machine. The AI reads it and adds the machine to your gym.'
+              : 'Photograph a machine or an area of the gym. The AI lists every piece of equipment it sees.'}
+          </Small>
+        </Card>
+      ) : null}
       {photo ? (
         <Image source={{ uri: photo.uri }} style={{ width: '100%', aspectRatio: 4 / 3, borderRadius: radius.lg }} resizeMode="cover" />
       ) : null}
@@ -146,7 +163,7 @@ export default function ScanScreen() {
         <Card>
           <Field
             label="Hint for the AI (optional)"
-            placeholder="e.g. it is a hack squat, not a leg press"
+            placeholder={mode === 'label' ? 'e.g. the machine is in the leg area' : 'e.g. it is a hack squat, not a leg press'}
             value={hint}
             onChangeText={setHint}
           />
@@ -179,6 +196,13 @@ export default function ScanScreen() {
                     onChangeText={(t) => setNames((n) => n.map((v, j) => (j === i ? t : v)))}
                     style={{ color: colors.text, fontSize: 17, fontWeight: '700', padding: 0 }}
                   />
+                  {item.catalog_key ? (
+                    <Small color={colors.info}>
+                      {catalogState?.have.has(item.catalog_key)
+                        ? `Already in your gym as “${getCatalogItem(item.catalog_key)?.name}” — new exercises will be added to it`
+                        : `Matches “${getCatalogItem(item.catalog_key)?.name}” in the checklist`}
+                    </Small>
+                  ) : null}
                   <Small>
                     {labelize(item.category)} · {Math.round(item.confidence * 100)}% sure
                     {item.primary_muscles.length ? ` · ${item.primary_muscles.map(labelize).join(', ')}` : ''}

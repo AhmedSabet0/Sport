@@ -5,6 +5,7 @@ import { SCHEMA_VERSION } from './schema';
 export const BACKUP_TABLES = [
   'settings',
   'equipment',
+  'catalog_declined',
   'exercises',
   'plans',
   'plan_days',

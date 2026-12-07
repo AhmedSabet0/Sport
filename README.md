@@ -1,7 +1,8 @@
 # Sport AI
 
-An AI gym coach for your phone. Photograph the equipment in your gym, get a training plan that only uses what
-you actually have, log every set, and see whether you are really progressing.
+An AI gym coach for your phone. Tell it what equipment your gym has, pick what you want to train today
+(Push, Pull, Legs, Chest, Shoulders, Full arm…) and get a workout built only from what you actually have,
+log every set, and see whether you are really progressing.
 
 Built with Expo (React Native + TypeScript). The AI runs through [OpenRouter](https://openrouter.ai) with your own
 API key, so you can pick any model.
@@ -10,8 +11,10 @@ API key, so you can pick any model.
 
 | Feature | How |
 | --- | --- |
-| **Gym scanner** | Take a photo; a vision model identifies each machine, the muscles it trains and the exercises you can do on it. Review, rename, save. Quick-add chips cover common basics (dumbbells, pull-up bar, …). |
-| **AI training plan** | Uses your goal, level, days per week, session length, notes (injuries) and **only your equipment**. Returns sets, rep ranges and rest per exercise. |
+| **Gym checklist** | No photos needed: the app shows ~45 common machines one by one (with how to recognize each) and you answer “I have it” / “Don’t have”. Answers can be changed any time. |
+| **Label scan** | A machine that is not in the checklist? Photograph its sticker, brand plate or instruction placard; a vision model reads it and adds the machine with its exercises. Matches to checklist items are merged, not duplicated. You can also photograph the whole machine. |
+| **Workout of the day** | Press Start, pick a focus (Push, Pull, Legs, Chest/bench day, Back, Shoulders, Full arm, Upper, Lower, Full body, Core, or describe it), your time and energy. The AI builds today's session from your equipment and what you trained in the last days; *Quick build* does it offline without AI. Preview, remove anything, then start. |
+| **Weekly AI plan (optional)** | A fixed weekly split from your goal, level, days per week, session length, notes (injuries) and **only your equipment**. |
 | **Workout logger** | Big +/- steppers for kg and reps, last session shown under each exercise, a progression tip (double progression), automatic rest timer with vibration, live PR badges, screen stays awake. |
 | **Progress tracking** | Estimated 1RM trend per exercise (Epley), weekly hard sets per muscle vs the 10-20 range, adherence to your plan, body weight with a 7-day average. |
 | **AI coach review** | The app computes the numbers on-device; the AI reads them and tells you if you are progressing, on a plateau or regressing, and what to change next week. English or Egyptian Arabic. |
@@ -47,8 +50,8 @@ Open the latest release on your phone and install the `.apk`.
 2. **Settings → AI**: paste your OpenRouter key (`sk-or-...`). It is stored in the Android Keystore / iOS Keychain
    via `expo-secure-store`; it is never written to the database, the backup file or the source code.
    Pick the vision and coach models (the model browser can filter to models that accept images).
-3. **My Gym**: scan your equipment.
-4. **Train → New AI plan**, then start your first workout.
+3. **My Gym → Gym checklist**: answer yes/no for the common machines; photograph the label of anything missing.
+4. **Start workout**: pick today's focus and go.
 
 > Personal use: the key lives only on your phone. If you ever share the app with other people, put a small
 > backend in front of OpenRouter that holds the key, and point **Settings → API base URL** at it

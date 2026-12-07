@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { isCatalogKey } from '../domain/catalog';
 import { EQUIPMENT_CATEGORIES, MUSCLES, normalizeCategory, normalizeMuscle, uniqueMuscles } from '../domain/types';
 
 /** Trimmed string; missing/blank values become `fallback`. */
@@ -71,8 +72,12 @@ export const ScannedExerciseSchema = z.object({
   is_compound: bool,
 });
 
+/** Only keys that exist in the built-in catalog survive; anything else becomes null. */
+const catalogKey = z.preprocess((v) => (isCatalogKey(v) ? v : null), z.string().nullable());
+
 export const ScannedItemSchema = z.object({
   name: requiredText,
+  catalog_key: catalogKey,
   category,
   primary_muscles: muscles,
   description: text(),
@@ -113,6 +118,14 @@ export const PlanSchema = z
   })
   .refine((p) => p.days.length > 0, { message: 'the plan has no days with exercises' });
 
+export const WorkoutSchema = z
+  .object({
+    name: text('Workout'),
+    notes: text(),
+    exercises: lenientArray(PlanExerciseSchema),
+  })
+  .refine((w) => w.exercises.length > 0, { message: 'the workout has no exercises' });
+
 export const REPORT_STATUSES = ['progressing', 'plateau', 'regressing', 'insufficient_data'] as const;
 
 export const CoachReportSchema = z.object({
@@ -133,4 +146,5 @@ export const CoachReportSchema = z.object({
 export type ScannedItem = z.output<typeof ScannedItemSchema>;
 export type EquipmentScan = z.output<typeof EquipmentScanSchema>;
 export type GeneratedPlan = z.output<typeof PlanSchema>;
+export type GeneratedWorkout = z.output<typeof WorkoutSchema>;
 export type CoachReport = z.output<typeof CoachReportSchema>;

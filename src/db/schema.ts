@@ -116,6 +116,31 @@ export const MIGRATIONS: string[] = [
     created_at INTEGER NOT NULL
   );
   `,
+  // v2: equipment checklist (catalog answers) and coaching notes on workout exercises.
+  `
+  ALTER TABLE equipment ADD COLUMN catalog_key TEXT;
+  CREATE INDEX idx_equipment_catalog_key ON equipment(catalog_key);
+
+  CREATE TABLE catalog_declined (
+    key TEXT PRIMARY KEY NOT NULL,
+    declined_at INTEGER NOT NULL
+  );
+
+  ALTER TABLE session_exercises ADD COLUMN notes TEXT;
+
+  UPDATE equipment SET catalog_key = CASE name
+      WHEN 'Dumbbells' THEN 'dumbbells'
+      WHEN 'Barbell & Plates' THEN 'barbell'
+      WHEN 'Adjustable Bench' THEN 'adjustable_bench'
+      WHEN 'Pull-up Bar' THEN 'pullup_bar'
+      WHEN 'Dip Station' THEN 'dip_station'
+      WHEN 'Bodyweight (floor)' THEN 'floor'
+      WHEN 'Cable Station' THEN 'cable_station'
+      WHEN 'Leg Press Machine' THEN 'leg_press'
+      WHEN 'Treadmill' THEN 'treadmill'
+    END
+  WHERE source = 'preset' AND catalog_key IS NULL;
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

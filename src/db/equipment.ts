@@ -18,6 +18,7 @@ interface EquipmentRow {
   notes: string | null;
   photo_uri: string | null;
   source: string;
+  catalog_key: string | null;
   created_at: number;
   exercise_count?: number;
 }
@@ -52,6 +53,7 @@ function mapEquipment(row: EquipmentRow): EquipmentWithCount {
     notes: row.notes,
     photoUri: row.photo_uri,
     source,
+    catalogKey: row.catalog_key ?? null,
     createdAt: row.created_at,
     exerciseCount: row.exercise_count ?? 0,
   };
@@ -85,6 +87,7 @@ export interface NewEquipment {
   notes?: string | null;
   photoUri?: string | null;
   source: EquipmentSource;
+  catalogKey?: string | null;
   exercises?: NewExercise[];
 }
 
@@ -121,6 +124,17 @@ export async function findOrCreateExercise(
     }
     return existing.id;
   }
+  if (input.equipmentId !== null) {
+    // Equipment that was removed and added back: reattach its old exercise so the history continues.
+    const orphan = await db.getFirstAsync<{ id: number }>(
+      'SELECT id FROM exercises WHERE lower(name) = lower(?) AND equipment_id IS NULL AND archived = 1 ORDER BY id LIMIT 1',
+      [name],
+    );
+    if (orphan) {
+      await db.runAsync('UPDATE exercises SET equipment_id = ?, archived = 0 WHERE id = ?', [input.equipmentId, orphan.id]);
+      return orphan.id;
+    }
+  }
   const secondary = uniqueMuscles((input.secondaryMuscles ?? []).filter((m) => m !== input.primaryMuscle));
   const result = await db.runAsync(
     `INSERT INTO exercises (name, primary_muscle, secondary_muscles, equipment_id, is_compound, archived, created_at)
@@ -130,13 +144,44 @@ export async function findOrCreateExercise(
   return result.lastInsertRowId;
 }
 
+export interface PlannedExerciseRef {
+  exerciseId?: number | null;
+  name: string;
+  primaryMuscle: Muscle;
+  equipmentId: number | null;
+}
+
+/**
+ * Turns an exercise chosen by the AI (or a plan) into a row id: a known id is used as-is,
+ * otherwise the exercise is found or created by name on a piece of equipment that really exists.
+ * Does not open a transaction.
+ */
+export async function resolvePlannedExercise(db: Db, ex: PlannedExerciseRef, now = Date.now()): Promise<number> {
+  if (ex.exerciseId) {
+    const found = await db.getFirstAsync<{ id: number; archived: number }>(
+      'SELECT id, archived FROM exercises WHERE id = ?',
+      [ex.exerciseId],
+    );
+    if (found) {
+      if (toBool(found.archived)) await db.runAsync('UPDATE exercises SET archived = 0 WHERE id = ?', [found.id]);
+      return found.id;
+    }
+  }
+  let equipmentId: number | null = null;
+  if (ex.equipmentId) {
+    const eq = await db.getFirstAsync<{ id: number }>('SELECT id FROM equipment WHERE id = ?', [ex.equipmentId]);
+    equipmentId = eq ? eq.id : null;
+  }
+  return findOrCreateExercise(db, { name: ex.name, primaryMuscle: ex.primaryMuscle, equipmentId }, now);
+}
+
 /** Inserts equipment and its exercises. Does not open a transaction. */
 export async function insertEquipment(db: Db, input: NewEquipment, now = Date.now()): Promise<number> {
   const name = input.name.trim();
   if (!name) throw new Error('Equipment name is required');
   const result = await db.runAsync(
-    `INSERT INTO equipment (name, category, muscles, notes, photo_uri, source, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO equipment (name, category, muscles, notes, photo_uri, source, catalog_key, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       name,
       input.category,
@@ -144,14 +189,43 @@ export async function insertEquipment(db: Db, input: NewEquipment, now = Date.no
       input.notes ?? null,
       input.photoUri ?? null,
       input.source,
+      input.catalogKey ?? null,
       now,
     ],
   );
+  if (input.catalogKey) await db.runAsync('DELETE FROM catalog_declined WHERE key = ?', [input.catalogKey]);
   const equipmentId = result.lastInsertRowId;
   for (const exercise of input.exercises ?? []) {
     if (exercise.name.trim()) await findOrCreateExercise(db, { ...exercise, equipmentId }, now);
   }
   return equipmentId;
+}
+
+export async function findEquipmentByCatalogKey(db: Db, catalogKey: string): Promise<EquipmentWithCount | null> {
+  const row = await db.getFirstAsync<EquipmentRow>(`${EQUIPMENT_SELECT} WHERE e.catalog_key = ? ORDER BY e.id LIMIT 1`, [
+    catalogKey,
+  ]);
+  return row ? mapEquipment(row) : null;
+}
+
+/**
+ * Inserts equipment, or — when it maps to a catalog item the user already has — merges into it:
+ * new exercises are added and a photo is kept if the existing entry has none. Does not open a transaction.
+ */
+export async function insertOrMergeEquipment(
+  db: Db,
+  input: NewEquipment,
+  now = Date.now(),
+): Promise<{ id: number; merged: boolean }> {
+  const existing = input.catalogKey ? await findEquipmentByCatalogKey(db, input.catalogKey) : null;
+  if (!existing) return { id: await insertEquipment(db, input, now), merged: false };
+  if (!existing.photoUri && input.photoUri) {
+    await db.runAsync('UPDATE equipment SET photo_uri = ? WHERE id = ?', [input.photoUri, existing.id]);
+  }
+  for (const exercise of input.exercises ?? []) {
+    if (exercise.name.trim()) await findOrCreateExercise(db, { ...exercise, equipmentId: existing.id }, now);
+  }
+  return { id: existing.id, merged: true };
 }
 
 export async function createEquipment(db: Db, input: NewEquipment, now = Date.now()): Promise<number> {
@@ -162,10 +236,11 @@ export async function createEquipment(db: Db, input: NewEquipment, now = Date.no
   return id;
 }
 
+/** Saves several items in one transaction; catalog matches merge into equipment you already have. */
 export async function createManyEquipment(db: Db, inputs: NewEquipment[], now = Date.now()): Promise<number[]> {
   const ids: number[] = [];
   await db.withTransactionAsync(async () => {
-    for (const input of inputs) ids.push(await insertEquipment(db, input, now));
+    for (const input of inputs) ids.push((await insertOrMergeEquipment(db, input, now)).id);
   });
   return ids;
 }

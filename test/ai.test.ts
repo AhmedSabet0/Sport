@@ -1,7 +1,7 @@
 import { extractJson } from '../src/ai/json';
 import { AiError, chatCompletion, listModels } from '../src/ai/openrouter';
 import { CoachReportSchema, EquipmentScanSchema, PlanSchema } from '../src/ai/schemas';
-import { generatePlan, planToNewPlan, scanEquipmentPhoto } from '../src/ai/services';
+import { generatePlan, generateWorkout, planToNewPlan, scanEquipmentPhoto } from '../src/ai/services';
 import { DEFAULT_AI_CONFIG, DEFAULT_PROFILE } from '../src/domain/types';
 
 function jsonResponse(body: unknown, status = 200): Response {
@@ -195,5 +195,71 @@ describe('AI services', () => {
       generatePlan(ctx(fetchImpl), { profile: DEFAULT_PROFILE, equipment: [], exercises: [] }),
     ).rejects.toMatchObject({ kind: 'bad_response' });
     expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('label scan and workout of the day', () => {
+  const ctx = (fetchImpl: jest.Mock) => ({
+    apiKey: 'k',
+    config: DEFAULT_AI_CONFIG,
+    fetchImpl: fetchImpl as unknown as typeof fetch,
+  });
+
+  it('reads a machine label, lists the catalog and keeps only real catalog keys', async () => {
+    const fetchImpl = jest.fn(async (_url: unknown, _init?: RequestInit) =>
+      completion(
+        JSON.stringify({
+          items: [
+            { name: 'Seated Leg Curl', catalog_key: 'leg_curl_seated', category: 'machine', primary_muscles: ['hamstrings'], confidence: 0.92 },
+            { name: 'Mystery Machine', catalog_key: 'not_a_key', category: 'machine' },
+          ],
+          notes: 'Life Fitness Signature Series',
+        }),
+      ),
+    );
+    const scan = await scanEquipmentPhoto(ctx(fetchImpl), 'IMG', { mode: 'label', hint: 'leg area' });
+    expect(scan.items.map((i) => i.catalog_key)).toEqual(['leg_curl_seated', null]);
+    const body = JSON.parse(String(fetchImpl.mock.calls[0][1]?.body));
+    expect(body.messages[0].content).toContain('LABEL of one gym machine');
+    expect(body.messages[0].content).toContain('leg_curl_seated=Seated Leg Curl');
+    expect(body.messages[1].content[0].text).toContain('leg area');
+  });
+
+  it('builds today\'s workout around the focus, time and recent training', async () => {
+    const fetchImpl = jest.fn(async (_url: unknown, _init?: RequestInit) =>
+      completion(
+        JSON.stringify({
+          name: 'Push — heavy chest',
+          notes: 'Bench first while fresh.',
+          exercises: [
+            { exercise_id: 2, name: 'Barbell Bench Press', primary_muscle: 'chest', sets: 4, rep_min: 5, rep_max: 8, rest_seconds: 150, notes: 'Leg drive' },
+            { exercise_id: null, name: 'Cable Fly', equipment_id: 3, primary_muscle: 'chest', sets: 3, rep_min: 12, rep_max: 15, rest_seconds: 60 },
+          ],
+        }),
+      ),
+    );
+    const workout = await generateWorkout(ctx(fetchImpl), {
+      profile: DEFAULT_PROFILE,
+      focus: { label: 'Push', muscles: ['chest', 'shoulders', 'triceps'] },
+      request: 'no overhead pressing',
+      minutes: 45,
+      energy: 'low',
+      equipment: [{ id: 3, name: 'Cable Crossover', category: 'cable' }],
+      exercises: [{ id: 2, name: 'Barbell Bench Press', equipmentId: 1, primaryMuscle: 'chest' }],
+      recentMuscles: [{ muscle: 'back', sets: 12, daysAgo: 1 }],
+      recentExercises: [{ id: 2, name: 'Barbell Bench Press', daysAgo: 4, lastSets: '80×6, 80×5' }],
+    });
+    expect(workout.exercises).toEqual([
+      expect.objectContaining({ exerciseId: 2, sets: 4, repMin: 5, repMax: 8, notes: 'Leg drive' }),
+      expect.objectContaining({ exerciseId: null, equipmentId: 3, name: 'Cable Fly' }),
+    ]);
+    const body = JSON.parse(String(fetchImpl.mock.calls[0][1]?.body));
+    expect(body.messages[0].content).toContain("Today's focus: Push (target muscles: chest, shoulders, triceps)");
+    expect(body.messages[0].content).toContain('about 45 minutes');
+    expect(body.messages[0].content).toContain('Energy today: low');
+    const payload = JSON.parse(body.messages[1].content);
+    expect(payload.extra_request).toBe('no overhead pressing');
+    expect(payload.recent_muscles).toEqual([{ muscle: 'back', sets: 12, days_ago: 1 }]);
+    expect(payload.recent_exercises[0].last_sets).toBe('80×6, 80×5');
   });
 });

@@ -1,6 +1,6 @@
 import { normalizeMuscle, type Muscle, type Plan, type PlanDay, type PlanExercise } from '../domain/types';
 import { toBool, type Db } from './db';
-import { findOrCreateExercise } from './equipment';
+import { resolvePlannedExercise } from './equipment';
 
 interface PlanRow {
   id: number;
@@ -87,25 +87,6 @@ function mapPlan(row: PlanRow): Plan {
   };
 }
 
-async function resolveExerciseId(db: Db, ex: NewPlanExercise, now: number): Promise<number> {
-  if (ex.exerciseId) {
-    const found = await db.getFirstAsync<{ id: number; archived: number }>(
-      'SELECT id, archived FROM exercises WHERE id = ?',
-      [ex.exerciseId],
-    );
-    if (found) {
-      if (toBool(found.archived)) await db.runAsync('UPDATE exercises SET archived = 0 WHERE id = ?', [found.id]);
-      return found.id;
-    }
-  }
-  let equipmentId: number | null = null;
-  if (ex.equipmentId) {
-    const eq = await db.getFirstAsync<{ id: number }>('SELECT id FROM equipment WHERE id = ?', [ex.equipmentId]);
-    equipmentId = eq ? eq.id : null;
-  }
-  return findOrCreateExercise(db, { name: ex.name, primaryMuscle: ex.primaryMuscle, equipmentId }, now);
-}
-
 /** Saves a plan, makes it the only active plan, and returns its id. */
 export async function savePlan(db: Db, plan: NewPlan, now = Date.now()): Promise<number> {
   const days = plan.days.filter((d) => d.exercises.length > 0);
@@ -126,7 +107,7 @@ export async function savePlan(db: Db, plan: NewPlan, now = Date.now()): Promise
       );
       for (let p = 0; p < day.exercises.length; p++) {
         const ex = day.exercises[p];
-        const exerciseId = await resolveExerciseId(db, ex, now);
+        const exerciseId = await resolvePlannedExercise(db, ex, now);
         const repMin = Math.min(ex.repMin, ex.repMax);
         const repMax = Math.max(ex.repMin, ex.repMax);
         await db.runAsync(

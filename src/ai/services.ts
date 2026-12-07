@@ -1,14 +1,25 @@
 import type { z } from 'zod';
 import type { NewPlan } from '../db/plans';
+import { EQUIPMENT_CATALOG } from '../domain/catalog';
 import { snapshotForAi, type ProgressSnapshot } from '../domain/snapshot';
+import type { WorkoutDraft } from '../domain/workout';
 import type { AiConfig, Profile } from '../domain/types';
 import { extractJson } from './json';
 import { AiError, chatCompletion, type ChatMessage } from './openrouter';
-import { coachReportMessages, equipmentScanMessages, planMessages, type PlanPromptInput } from './prompts';
+import {
+  coachReportMessages,
+  equipmentScanMessages,
+  planMessages,
+  workoutMessages,
+  type PlanPromptInput,
+  type ScanMode,
+  type WorkoutPromptInput,
+} from './prompts';
 import {
   CoachReportSchema,
   EquipmentScanSchema,
   PlanSchema,
+  WorkoutSchema,
   type CoachReport,
   type EquipmentScan,
   type GeneratedPlan,
@@ -77,16 +88,49 @@ async function requestJson<T>(
 export async function scanEquipmentPhoto(
   ctx: AiContext,
   imageBase64: string,
-  hint?: string,
+  options: { hint?: string; mode?: ScanMode } = {},
 ): Promise<EquipmentScan & { model: string }> {
   const { data, model } = await requestJson(
     ctx,
     ctx.config.visionModel,
-    equipmentScanMessages(imageBase64, ctx.config.language, hint),
+    equipmentScanMessages(imageBase64, ctx.config.language, {
+      ...options,
+      catalog: EQUIPMENT_CATALOG.map((c) => ({ key: c.key, name: c.name })),
+    }),
     EquipmentScanSchema,
     4096,
   );
   return { ...data, model };
+}
+
+/** One workout for today, built around a focus, the time you have and what you trained recently. */
+export async function generateWorkout(
+  ctx: AiContext,
+  input: Omit<WorkoutPromptInput, 'language'>,
+): Promise<WorkoutDraft & { model: string }> {
+  const { data, model } = await requestJson(
+    ctx,
+    ctx.config.textModel,
+    workoutMessages({ ...input, language: ctx.config.language }),
+    WorkoutSchema,
+    6144,
+  );
+  return {
+    name: data.name,
+    notes: data.notes,
+    model,
+    exercises: data.exercises.map((e) => ({
+      exerciseId: e.exercise_id,
+      name: e.name,
+      primaryMuscle: e.primary_muscle,
+      equipmentId: e.equipment_id,
+      sets: e.sets,
+      repMin: e.rep_min,
+      repMax: e.rep_max,
+      restSeconds: e.rest_seconds,
+      notes: e.notes,
+    })),
+  };
 }
 
 export async function generatePlan(

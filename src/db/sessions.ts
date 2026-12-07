@@ -1,6 +1,7 @@
 import type { ExerciseSession } from '../domain/analysis';
 import { normalizeMuscle, type Muscle, type Session, type SessionExercise, type SetLog } from '../domain/types';
 import { placeholders, type Db } from './db';
+import { resolvePlannedExercise, type PlannedExerciseRef } from './equipment';
 import type { PlanDayDetail } from './plans';
 
 interface SessionRow {
@@ -21,6 +22,7 @@ interface SessionExerciseRow {
   target_rep_min: number | null;
   target_rep_max: number | null;
   rest_seconds: number | null;
+  notes: string | null;
   exercise_name: string;
   primary_muscle: string;
   equipment_name: string | null;
@@ -60,6 +62,7 @@ export interface NewSessionExercise {
   targetRepMin?: number | null;
   targetRepMax?: number | null;
   restSeconds?: number | null;
+  notes?: string | null;
 }
 
 function mapSession(row: SessionRow): Session {
@@ -92,8 +95,8 @@ async function insertSessionExercise(
   ex: NewSessionExercise,
 ): Promise<number> {
   const result = await db.runAsync(
-    `INSERT INTO session_exercises (session_id, exercise_id, position, target_sets, target_rep_min, target_rep_max, rest_seconds)
-     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO session_exercises (session_id, exercise_id, position, target_sets, target_rep_min, target_rep_max, rest_seconds, notes)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       sessionId,
       ex.exerciseId,
@@ -102,6 +105,7 @@ async function insertSessionExercise(
       ex.targetRepMin ?? null,
       ex.targetRepMax ?? null,
       ex.restSeconds ?? null,
+      ex.notes?.trim() ? ex.notes.trim() : null,
     ],
   );
   return result.lastInsertRowId;
@@ -109,15 +113,16 @@ async function insertSessionExercise(
 
 export async function startSession(
   db: Db,
-  input: { name: string; planDayId?: number | null; exercises: NewSessionExercise[] },
+  input: { name: string; planDayId?: number | null; notes?: string | null; exercises: NewSessionExercise[] },
   now = Date.now(),
 ): Promise<number> {
   let sessionId = 0;
   await db.withTransactionAsync(async () => {
-    const result = await db.runAsync('INSERT INTO sessions (plan_day_id, name, started_at) VALUES (?, ?, ?)', [
+    const result = await db.runAsync('INSERT INTO sessions (plan_day_id, name, started_at, notes) VALUES (?, ?, ?, ?)', [
       input.planDayId ?? null,
       input.name.trim() || 'Workout',
       now,
+      input.notes?.trim() ? input.notes.trim() : null,
     ]);
     sessionId = result.lastInsertRowId;
     for (let i = 0; i < input.exercises.length; i++) {
@@ -139,10 +144,50 @@ export function startSessionFromPlanDay(db: Db, day: PlanDayDetail, now = Date.n
         targetRepMin: e.repMin,
         targetRepMax: e.repMax,
         restSeconds: e.restSeconds,
+        notes: e.notes,
       })),
     },
     now,
   );
+}
+
+export interface PlannedWorkoutExercise extends PlannedExerciseRef {
+  sets: number;
+  repMin: number;
+  repMax: number;
+  restSeconds: number;
+  notes?: string | null;
+}
+
+/** Creates a live workout from an AI or quick-built session, resolving each exercise to the library. */
+export async function startPlannedWorkout(
+  db: Db,
+  input: { name: string; notes?: string | null; exercises: PlannedWorkoutExercise[] },
+  now = Date.now(),
+): Promise<number> {
+  if (input.exercises.length === 0) throw new Error('The workout has no exercises.');
+  let sessionId = 0;
+  await db.withTransactionAsync(async () => {
+    const result = await db.runAsync('INSERT INTO sessions (plan_day_id, name, started_at, notes) VALUES (NULL, ?, ?, ?)', [
+      input.name.trim() || 'Workout',
+      now,
+      input.notes?.trim() ? input.notes.trim() : null,
+    ]);
+    sessionId = result.lastInsertRowId;
+    for (let i = 0; i < input.exercises.length; i++) {
+      const ex = input.exercises[i];
+      const exerciseId = await resolvePlannedExercise(db, ex, now);
+      await insertSessionExercise(db, sessionId, i, {
+        exerciseId,
+        targetSets: ex.sets,
+        targetRepMin: Math.min(ex.repMin, ex.repMax),
+        targetRepMax: Math.max(ex.repMin, ex.repMax),
+        restSeconds: ex.restSeconds,
+        notes: ex.notes,
+      });
+    }
+  });
+  return sessionId;
 }
 
 export async function getActiveSession(db: Db): Promise<Session | null> {
@@ -182,6 +227,7 @@ export async function getSessionDetail(db: Db, sessionId: number): Promise<Sessi
       targetRepMin: e.target_rep_min,
       targetRepMax: e.target_rep_max,
       restSeconds: e.rest_seconds,
+      notes: e.notes,
       exerciseName: e.exercise_name,
       primaryMuscle: normalizeMuscle(e.primary_muscle),
       equipmentName: e.equipment_name,

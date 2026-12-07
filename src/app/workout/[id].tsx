@@ -124,6 +124,7 @@ function ExerciseBlock({
         <IconButton icon="ellipsis-vertical" accessibilityLabel={`Options for ${ex.exerciseName}`} onPress={onRemove} />
       </Row>
 
+      {ex.notes ? <Small color={colors.info}>🗣 {ex.notes}</Small> : null}
       {last ? <Small color={colors.textFaint}>Last time: {last.sets.map(formatSet).join(', ')}</Small> : null}
       {ctx ? (
         <View style={{ backgroundColor: colors.infoDim, borderRadius: radius.sm, padding: 8 }}>
@@ -322,6 +323,13 @@ export default function WorkoutScreen() {
         <Stat label="Sets" value={String(allSets.length)} />
         <Stat label="Volume" value={`${Math.round(totalVolume(allSets)).toLocaleString()}`} sub="kg" />
       </Row>
+
+      {session.notes ? (
+        <Card style={{ borderColor: colors.info }}>
+          <Small color={colors.info}>Coach</Small>
+          <Text style={{ color: colors.text, fontSize: 15, lineHeight: 21 }}>{session.notes}</Text>
+        </Card>
+      ) : null}
 
       {!isActive ? (
         <Card style={{ borderColor: colors.primary }}>

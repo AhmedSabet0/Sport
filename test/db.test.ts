@@ -1,4 +1,5 @@
 import { exportAll, importAll } from '../src/db/backup';
+import { answerCatalogItem, getCatalogState } from '../src/db/catalog';
 import { listBodyMetrics, upsertBodyMetric } from '../src/db/body';
 import type { Db } from '../src/db/db';
 import {
@@ -12,7 +13,7 @@ import {
 } from '../src/db/equipment';
 import { activatePlan, getActivePlan, getNextPlanDay, listPlans, savePlan } from '../src/db/plans';
 import { getLatestReport, listReports, saveReport } from '../src/db/reports';
-import { migrate } from '../src/db/schema';
+import { MIGRATIONS, migrate } from '../src/db/schema';
 import {
   addExerciseToSession,
   deleteSession,
@@ -22,11 +23,13 @@ import {
   getSessionDetail,
   listSessions,
   logSet,
+  startPlannedWorkout,
   startSession,
   startSessionFromPlanDay,
 } from '../src/db/sessions';
 import { getAiConfig, getProfile, saveAiConfig, saveProfile } from '../src/db/settings';
 import { getDataCounts, getExerciseSeries, getMuscleSetRows, getSessionStartTimes } from '../src/db/stats';
+import { getCatalogItem } from '../src/domain/catalog';
 import { DEFAULT_AI_CONFIG, DEFAULT_PROFILE } from '../src/domain/types';
 import { createRawTestDb, createTestDb } from './sqljsDb';
 
@@ -66,10 +69,10 @@ async function seedGym(target: Db) {
 describe('schema', () => {
   it('migrates once and is idempotent', async () => {
     const raw = await createRawTestDb();
-    expect(await migrate(raw)).toBe(1);
-    expect(await migrate(raw)).toBe(1);
+    expect(await migrate(raw)).toBe(2);
+    expect(await migrate(raw)).toBe(2);
     const row = await raw.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
-    expect(row?.user_version).toBe(1);
+    expect(row?.user_version).toBe(2);
     const fk = await raw.getFirstAsync<{ foreign_keys: number }>('PRAGMA foreign_keys');
     expect(fk?.foreign_keys).toBe(1);
   });
@@ -277,5 +280,137 @@ describe('backup', () => {
     await importAll(db, crafted);
     expect(await db.getFirstAsync('SELECT value FROM settings WHERE key = ?', ['k'])).toEqual({ value: '"v"' });
     expect(await listPlans(db)).toEqual([]);
+  });
+});
+
+describe('schema v2 upgrade', () => {
+  it('upgrades a v1 database in place and maps old quick-add presets to the catalog', async () => {
+    const raw = await createRawTestDb();
+    await raw.execAsync('PRAGMA foreign_keys = ON;');
+    await raw.execAsync(MIGRATIONS[0]);
+    await raw.execAsync('PRAGMA user_version = 1');
+    await raw.runAsync(
+      "INSERT INTO equipment (name, category, muscles, source, created_at) VALUES ('Dumbbells', 'free_weight', '[]', 'preset', 1), ('Leg Press Machine', 'machine', '[]', 'preset', 1), ('My Rack', 'rack', '[]', 'manual', 1)",
+    );
+    await raw.runAsync("INSERT INTO sessions (name, started_at) VALUES ('Old workout', 5)");
+
+    expect(await migrate(raw)).toBe(2);
+    const rows = await raw.getAllAsync<{ name: string; catalog_key: string | null }>('SELECT name, catalog_key FROM equipment ORDER BY id');
+    expect(rows).toEqual([
+      { name: 'Dumbbells', catalog_key: 'dumbbells' },
+      { name: 'Leg Press Machine', catalog_key: 'leg_press' },
+      { name: 'My Rack', catalog_key: null },
+    ]);
+    expect(await raw.getFirstAsync('SELECT name FROM sessions')).toEqual({ name: 'Old workout' });
+    const version = await raw.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
+    expect(version?.user_version).toBe(2);
+  });
+});
+
+describe('gym checklist (catalog)', () => {
+  it('adds equipment with its exercises on "have", once', async () => {
+    const item = getCatalogItem('lat_pulldown')!;
+    await answerCatalogItem(db, item, 'have');
+    await answerCatalogItem(db, item, 'have');
+    const state = await getCatalogState(db);
+    expect(state.have.has('lat_pulldown')).toBe(true);
+    const equipment = await listEquipment(db);
+    expect(equipment).toHaveLength(1);
+    expect(equipment[0]).toMatchObject({ name: 'Lat Pulldown Machine', catalogKey: 'lat_pulldown', source: 'preset' });
+    expect((await listExercises(db)).map((e) => e.name)).toEqual(['Close-Grip Lat Pulldown', 'Lat Pulldown', 'Straight-Arm Pulldown']);
+  });
+
+  it('removes equipment on "no", keeps history, and reattaches it when added back', async () => {
+    const item = getCatalogItem('leg_extension')!;
+    await answerCatalogItem(db, item, 'have');
+    const [exercise] = await listExercises(db);
+    const s = await startSession(db, { name: 'Legs', exercises: [{ exerciseId: exercise.id }] }, T0);
+    await logSet(db, (await getSessionDetail(db, s))!.exercises[0].id, { weight: 40, reps: 12 });
+
+    await answerCatalogItem(db, item, 'no');
+    let state = await getCatalogState(db);
+    expect(state.have.has('leg_extension')).toBe(false);
+    expect(state.declined.has('leg_extension')).toBe(true);
+    expect(await listEquipment(db)).toHaveLength(0);
+    expect(await listExercises(db)).toHaveLength(0);
+    expect((await getExerciseHistory(db, exercise.id))[0].sets).toEqual([{ weight: 40, reps: 12 }]);
+
+    await answerCatalogItem(db, item, 'have');
+    state = await getCatalogState(db);
+    expect(state.declined.has('leg_extension')).toBe(false);
+    const again = await listExercises(db);
+    expect(again.map((e) => e.id)).toEqual([exercise.id]);
+    expect(again[0].equipmentId).toBe(state.have.get('leg_extension'));
+  });
+
+  it('merges a scanned label into checklist equipment instead of duplicating it', async () => {
+    await answerCatalogItem(db, getCatalogItem('pec_deck')!, 'have');
+    await answerCatalogItem(db, getCatalogItem('hack_squat')!, 'no');
+    const ids = await createManyEquipment(db, [
+      {
+        name: 'Technogym Pectoral Machine',
+        category: 'machine',
+        muscles: ['chest'],
+        source: 'ai',
+        catalogKey: 'pec_deck',
+        photoUri: 'file:///label.jpg',
+        exercises: [{ name: 'Pec Deck Fly', primaryMuscle: 'chest' }, { name: 'Single-Arm Pec Deck', primaryMuscle: 'chest' }],
+      },
+      { name: 'Hack Squat', category: 'machine', muscles: ['quads'], source: 'ai', catalogKey: 'hack_squat', exercises: [] },
+    ]);
+    const equipment = await listEquipment(db);
+    expect(equipment).toHaveLength(2);
+    const pec = equipment.find((e) => e.catalogKey === 'pec_deck')!;
+    expect(ids[0]).toBe(pec.id);
+    expect(pec).toMatchObject({ name: 'Pec Deck / Rear Delt Fly', photoUri: 'file:///label.jpg', exerciseCount: 3 });
+    expect((await getCatalogState(db)).declined.has('hack_squat')).toBe(false);
+  });
+});
+
+describe('planned workouts (AI or quick build)', () => {
+  it('starts a workout, resolving exercises and keeping coaching notes', async () => {
+    const { bench, cableId } = await seedGym(db);
+    const id = await startPlannedWorkout(
+      db,
+      {
+        name: 'Push day',
+        notes: 'Heavy pressing, light triceps.',
+        exercises: [
+          { exerciseId: bench, name: 'Bench Press', primaryMuscle: 'chest', equipmentId: null, sets: 4, repMin: 6, repMax: 8, restSeconds: 150, notes: 'Pause on the chest' },
+          { exerciseId: null, name: 'Cable Triceps Pushdown', primaryMuscle: 'triceps', equipmentId: cableId, sets: 3, repMin: 15, repMax: 10, restSeconds: 60 },
+          { exerciseId: 9999, name: 'Push-up', primaryMuscle: 'chest', equipmentId: 4242, sets: 2, repMin: 10, repMax: 20, restSeconds: 60, notes: '  ' },
+        ],
+      },
+      T0,
+    );
+    const detail = (await getSessionDetail(db, id))!;
+    expect(detail.session).toMatchObject({ name: 'Push day', notes: 'Heavy pressing, light triceps.', planDayId: null });
+    expect(detail.exercises.map((e) => [e.exerciseName, e.equipmentName, e.notes])).toEqual([
+      ['Bench Press', 'Squat Rack', 'Pause on the chest'],
+      ['Cable Triceps Pushdown', 'Cable Station', null],
+      ['Push-up', null, null],
+    ]);
+    expect(detail.exercises[1]).toMatchObject({ targetRepMin: 10, targetRepMax: 15, targetSets: 3 });
+    await expect(startPlannedWorkout(db, { name: 'Empty', exercises: [] })).rejects.toThrow();
+  });
+
+  it('carries plan notes into the workout', async () => {
+    const { squat } = await seedGym(db);
+    await savePlan(db, {
+      name: 'P',
+      days: [{ name: 'Legs', exercises: [{ exerciseId: squat, name: 'Back Squat', primaryMuscle: 'quads', equipmentId: null, sets: 3, repMin: 5, repMax: 5, restSeconds: 180, notes: 'Brace hard' }] }],
+    });
+    const plan = (await getActivePlan(db))!;
+    const id = await startSessionFromPlanDay(db, plan.days[0]);
+    expect((await getSessionDetail(db, id))!.exercises[0].notes).toBe('Brace hard');
+  });
+
+  it('includes checklist answers in backups', async () => {
+    await answerCatalogItem(db, getCatalogItem('rower')!, 'no');
+    const backup = await exportAll(db);
+    expect(backup.tables.catalog_declined).toHaveLength(1);
+    const fresh = await createTestDb();
+    await importAll(fresh, JSON.parse(JSON.stringify(backup)));
+    expect((await getCatalogState(fresh)).declined.has('rower')).toBe(true);
   });
 });

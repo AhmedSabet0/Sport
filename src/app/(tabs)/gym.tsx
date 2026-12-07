@@ -1,107 +1,81 @@
 import { router } from 'expo-router';
 import { Image, Text, View } from 'react-native';
-import { createEquipment, listEquipment } from '../../db/equipment';
-import { EQUIPMENT_PRESETS } from '../../domain/presets';
+import { getCatalogState } from '../../db/catalog';
+import type { Db } from '../../db/db';
+import { listEquipment } from '../../db/equipment';
+import { EQUIPMENT_CATALOG } from '../../domain/catalog';
 import { labelize } from '../../domain/types';
-import { useAction, useFocusQuery } from '../../lib/hooks';
-import {
-  Button,
-  Card,
-  Chip,
-  EmptyState,
-  ErrorBox,
-  Loading,
-  Row,
-  Screen,
-  SectionTitle,
-  Small,
-  Title,
-} from '../../ui/components';
+import { useFocusQuery } from '../../lib/hooks';
+import { Button, Card, EmptyState, ErrorBox, Loading, Row, Screen, SectionTitle, Small, Title } from '../../ui/components';
 import { colors, radius } from '../../ui/theme';
 
-export default function GymScreen() {
-  const { data, error, loading, reload, db } = useFocusQuery(listEquipment);
-  const action = useAction();
-  const equipment = data ?? [];
-  const existing = new Set(equipment.map((e) => e.name.toLowerCase()));
-  const presets = EQUIPMENT_PRESETS.filter((p) => !existing.has(p.name.toLowerCase()));
+async function loadGym(db: Db) {
+  const [equipment, catalog] = await Promise.all([listEquipment(db), getCatalogState(db)]);
+  const answered = EQUIPMENT_CATALOG.filter((i) => catalog.have.has(i.key) || catalog.declined.has(i.key)).length;
+  return { equipment, answered, total: EQUIPMENT_CATALOG.length };
+}
 
-  const addPreset = (key: string) =>
-    action.run(async () => {
-      const preset = EQUIPMENT_PRESETS.find((p) => p.key === key);
-      if (!preset) return;
-      await createEquipment(db, {
-        name: preset.name,
-        category: preset.category,
-        muscles: preset.muscles,
-        source: 'preset',
-        exercises: preset.exercises,
-      });
-      await reload();
-    });
+export default function GymScreen() {
+  const { data, error, loading, reload } = useFocusQuery(loadGym);
+
+  if (!data) return <Screen bottomInset={false}>{error ? <ErrorBox message={error} onRetry={reload} /> : <Loading />}</Screen>;
+  const { equipment, answered, total } = data;
+  const left = total - answered;
+
+  const scan = (source: 'camera' | 'library', mode: 'machine' | 'label') => router.push({ pathname: '/scan', params: { source, mode } });
 
   return (
-    <Screen bottomInset={false} refreshing={loading && !!data} onRefresh={reload}>
-      <Card>
-        <Title>Teach the AI your gym</Title>
+    <Screen bottomInset={false} refreshing={loading} onRefresh={reload}>
+      <Card style={{ borderColor: left > 0 ? colors.primary : colors.border }}>
+        <Title>Gym checklist</Title>
         <Small>
-          Photograph each machine or area. The AI identifies the equipment and the exercises you can do with it. Plans
-          only use what is in this list.
+          I show you common machines one by one — you just answer “I have it” or “Don’t have”. No photos needed.
         </Small>
-        <Row>
-          <Button
-            title="Camera"
-            icon="camera"
-            style={{ flex: 1 }}
-            onPress={() => router.push({ pathname: '/scan', params: { source: 'camera' } })}
-          />
-          <Button
-            title="Gallery"
-            icon="images"
-            variant="secondary"
-            style={{ flex: 1 }}
-            onPress={() => router.push({ pathname: '/scan', params: { source: 'library' } })}
-          />
-        </Row>
-        <Button title="Add manually" icon="create-outline" variant="ghost" onPress={() => router.push('/equipment/new')} />
+        <Small color={colors.textFaint}>
+          {answered} of {total} answered
+        </Small>
+        <Button
+          title={answered === 0 ? 'Start the checklist' : left > 0 ? `Continue (${left} left)` : 'Review answers'}
+          icon="list"
+          variant={left > 0 ? 'primary' : 'secondary'}
+          onPress={() => router.push('/catalog')}
+        />
       </Card>
 
-      {presets.length ? (
-        <>
-          <SectionTitle title="Quick add" />
-          <Small>Common basics, no photo needed. Tap to add with typical exercises.</Small>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-            {presets.map((p) => (
-              <Chip key={p.key} label={`+ ${p.name}`} onPress={() => addPreset(p.key)} />
-            ))}
-          </View>
-        </>
-      ) : null}
-      {action.error ? <ErrorBox message={action.error} /> : null}
+      <Card>
+        <Title>Machine not in the list?</Title>
+        <Small>Photograph the sticker or instruction placard on it, or the machine itself. The AI adds it to your gym.</Small>
+        <Row>
+          <Button title="Label" icon="pricetag-outline" style={{ flex: 1 }} variant="secondary" onPress={() => scan('camera', 'label')} />
+          <Button title="Machine" icon="camera-outline" style={{ flex: 1 }} variant="secondary" onPress={() => scan('camera', 'machine')} />
+        </Row>
+        <Row>
+          <Button title="From gallery" icon="images-outline" variant="ghost" style={{ flex: 1 }} onPress={() => scan('library', 'label')} />
+          <Button title="Type it in" icon="create-outline" variant="ghost" style={{ flex: 1 }} onPress={() => router.push('/equipment/new')} />
+        </Row>
+      </Card>
 
-      <SectionTitle title={`Equipment (${equipment.length})`} />
-      {error ? <ErrorBox message={error} onRetry={reload} /> : null}
-      {!data && !error ? <Loading /> : null}
-      {data && equipment.length === 0 ? (
-        <EmptyState icon="barbell-outline" title="No equipment yet" body="Scan your gym or use Quick add to get started." />
+      <SectionTitle title={`My equipment (${equipment.length})`} />
+      {equipment.length === 0 ? (
+        <EmptyState icon="barbell-outline" title="No equipment yet" body="Run the checklist above — it takes about two minutes." />
       ) : null}
       {equipment.map((e) => (
-        <Card key={e.id} onPress={() => router.push(`/equipment/${e.id}`)}>
+        <Card key={e.id} onPress={() => router.push(`/equipment/${e.id}`)} style={{ paddingVertical: 12 }}>
           <Row style={{ alignItems: 'flex-start' }}>
             {e.photoUri ? (
-              <Image source={{ uri: e.photoUri }} style={{ width: 64, height: 64, borderRadius: radius.md }} />
+              <Image source={{ uri: e.photoUri }} style={{ width: 56, height: 56, borderRadius: radius.md }} />
             ) : (
               <View
                 style={{
-                  width: 64,
-                  height: 64,
+                  width: 56,
+                  height: 56,
                   borderRadius: radius.md,
                   backgroundColor: colors.surfaceAlt,
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
               >
-                <Text style={{ fontSize: 26 }}>🏋️</Text>
+                <Text style={{ fontSize: 24 }}>🏋️</Text>
               </View>
             )}
             <View style={{ flex: 1, gap: 4 }}>

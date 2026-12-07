@@ -11,7 +11,16 @@ import {
 import { suggestNext } from '../src/domain/progression';
 import { buildSnapshot, overallStatusFrom, snapshotForAi } from '../src/domain/snapshot';
 import { bestSet, estimate1RM, formatSet, performanceValue } from '../src/domain/strength';
-import { DEFAULT_PROFILE, normalizeCategory, normalizeMuscle } from '../src/domain/types';
+import { CATALOG_SECTIONS, EQUIPMENT_CATALOG, isCatalogKey } from '../src/domain/catalog';
+import {
+  DEFAULT_PROFILE,
+  EQUIPMENT_CATEGORIES,
+  MUSCLES,
+  normalizeCategory,
+  normalizeMuscle,
+  type Muscle,
+} from '../src/domain/types';
+import { buildQuickWorkout, focusFatigue, getFocus, recentlyTrained, setBudget } from '../src/domain/workout';
 
 const T0 = new Date(2026, 10, 1, 18, 0).getTime();
 const day = (n: number) => T0 + n * DAY_MS;
@@ -235,5 +244,96 @@ describe('snapshot', () => {
     expect(overallStatusFrom({ progressing: 3, plateau: 1, regressing: 0, insufficient_data: 0 })).toBe('progressing');
     expect(overallStatusFrom({ progressing: 1, plateau: 2, regressing: 1, insufficient_data: 0 })).toBe('plateau');
     expect(overallStatusFrom({ progressing: 0, plateau: 1, regressing: 3, insufficient_data: 0 })).toBe('regressing');
+  });
+});
+
+describe('equipment catalog', () => {
+  it('has unique keys, valid data and keeps the v1 preset keys', () => {
+    const keys = EQUIPMENT_CATALOG.map((i) => i.key);
+    expect(new Set(keys).size).toBe(keys.length);
+    for (const item of EQUIPMENT_CATALOG) {
+      expect(CATALOG_SECTIONS).toContain(item.section);
+      expect(EQUIPMENT_CATEGORIES).toContain(item.category);
+      expect(item.exercises.length).toBeGreaterThan(0);
+      for (const m of item.muscles) expect(MUSCLES).toContain(m);
+      for (const e of item.exercises) expect(MUSCLES).toContain(e.primaryMuscle);
+    }
+    for (const key of ['dumbbells', 'barbell', 'adjustable_bench', 'pullup_bar', 'dip_station', 'floor', 'cable_station', 'leg_press', 'treadmill']) {
+      expect(isCatalogKey(key)).toBe(true);
+    }
+    expect(isCatalogKey('made_up')).toBe(false);
+  });
+});
+
+describe('workout of the day', () => {
+  const now = day(30);
+  const ex = (id: number, name: string, primaryMuscle: Muscle, isCompound: boolean, lastDoneAt: number | null = null) => ({
+    id,
+    name,
+    primaryMuscle,
+    isCompound,
+    equipmentId: 1,
+    lastDoneAt,
+  });
+  const library = [
+    ex(1, 'Machine Chest Press', 'chest', true),
+    ex(2, 'Barbell Bench Press', 'chest', true, day(25)),
+    ex(3, 'Pec Deck Fly', 'chest', false),
+    ex(4, 'Machine Shoulder Press', 'shoulders', true),
+    ex(5, 'Cable Lateral Raise', 'shoulders', false),
+    ex(6, 'Cable Triceps Pushdown', 'triceps', false),
+    ex(7, 'Lat Pulldown', 'back', true),
+    ex(8, 'Leg Press', 'quads', true),
+  ];
+
+  it('budgets working sets from time and energy', () => {
+    expect(setBudget(60, 'normal')).toBe(20);
+    expect(setBudget(60, 'low')).toBe(15);
+    expect(setBudget(60, 'high')).toBe(22);
+    expect(setBudget(10, 'normal')).toBe(6);
+    expect(setBudget(300, 'high')).toBe(30);
+  });
+
+  it('builds a push session: main lifts first, only push muscles, inside the budget', () => {
+    const w = buildQuickWorkout(getFocus('push')!, library, { minutes: 45, goal: 'hypertrophy', energy: 'normal' });
+    const names = w.exercises.map((e) => e.name);
+    expect(names[0]).toBe('Barbell Bench Press');
+    expect(names).toContain('Machine Shoulder Press');
+    expect(names).toContain('Cable Triceps Pushdown');
+    expect(names).not.toContain('Lat Pulldown');
+    expect(names).not.toContain('Leg Press');
+    const sets = w.exercises.reduce((a, e) => a + e.sets, 0);
+    expect(sets).toBeLessThanOrEqual(setBudget(45, 'normal') + 1);
+    const firstIsolation = w.exercises.findIndex((e) => ['Pec Deck Fly', 'Cable Lateral Raise', 'Cable Triceps Pushdown'].includes(e.name));
+    const lastCompound = Math.max(...w.exercises.map((e, i) => (['Barbell Bench Press', 'Machine Chest Press', 'Machine Shoulder Press'].includes(e.name) ? i : -1)));
+    expect(lastCompound).toBeLessThan(firstIsolation);
+    expect(w.exercises[0]).toMatchObject({ repMin: 6, repMax: 10, restSeconds: 120 });
+  });
+
+  it('explains when the gym has nothing for the focus', () => {
+    const w = buildQuickWorkout(getFocus('legs')!, library.filter((e) => e.primaryMuscle !== 'quads'), {
+      minutes: 60,
+      goal: 'strength',
+      energy: 'normal',
+    });
+    expect(w.exercises).toEqual([]);
+    expect(w.notes).toMatch(/No exercises/);
+  });
+
+  it('knows what was trained recently and flags tired focuses', () => {
+    const rows = [
+      ...Array.from({ length: 6 }, () => ({ completedAt: now - 0.5 * DAY_MS, primaryMuscle: 'chest' as Muscle })),
+      ...Array.from({ length: 4 }, () => ({ completedAt: now - 0.6 * DAY_MS, primaryMuscle: 'triceps' as Muscle })),
+      { completedAt: now - 2.5 * DAY_MS, primaryMuscle: 'quads' as Muscle },
+      { completedAt: now - 9 * DAY_MS, primaryMuscle: 'back' as Muscle },
+    ];
+    const recent = recentlyTrained(rows, now);
+    expect(recent.map((r) => [r.muscle, r.sets, r.daysAgo])).toEqual([
+      ['chest', 6, 0],
+      ['triceps', 4, 0],
+      ['quads', 1, 2],
+    ]);
+    expect(focusFatigue(getFocus('push')!, recent)).toBeCloseTo(2 / 3);
+    expect(focusFatigue(getFocus('pull')!, recent)).toBe(0);
   });
 });

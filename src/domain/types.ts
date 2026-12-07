@@ -91,6 +91,8 @@ export interface Equipment {
   notes: string | null;
   photoUri: string | null;
   source: EquipmentSource;
+  /** Set when the item came from (or was matched to) the built-in equipment catalog. */
+  catalogKey: string | null;
   createdAt: number;
 }
 
@@ -153,6 +155,7 @@ export interface SessionExercise {
   targetRepMin: number | null;
   targetRepMax: number | null;
   restSeconds: number | null;
+  notes: string | null;
 }
 
 export interface SetLog {

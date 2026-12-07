@@ -75,9 +75,8 @@ export default function HomeScreen() {
   const steps = [
     { done: !!profile, title: 'Set your goal and training days', onPress: () => router.push('/settings') },
     { done: !!apiKey, title: 'Add your OpenRouter API key', onPress: () => router.push('/settings') },
-    { done: equipment.length > 0, title: 'Scan your gym equipment', onPress: () => router.push('/gym') },
-    { done: !!plan, title: 'Generate your AI training plan', onPress: () => router.push('/plan/generate') },
-    { done: totalWorkouts > 0, title: 'Log your first workout', onPress: () => router.push('/train') },
+    { done: equipment.length > 0, title: 'Tell the app what equipment your gym has', onPress: () => router.push('/catalog') },
+    { done: totalWorkouts > 0, title: 'Start your first workout', onPress: () => router.push('/start') },
   ];
   const setupDone = steps.every((s) => s.done);
 
@@ -101,19 +100,22 @@ export default function HomeScreen() {
           <Small>Started {relativeDay(active.startedAt, now).toLowerCase()} at {formatTime(active.startedAt)}</Small>
           <Button title="Resume workout" icon="play" onPress={() => router.push(`/workout/${active.id}`)} />
         </Card>
-      ) : plan && nextDay ? (
-        <Card>
-          <Small>Next workout · {plan.name}</Small>
-          <Title>{nextDay.name}</Title>
-          {nextDay.focus ? <Small>{nextDay.focus}</Small> : null}
-          <Small>
-            {nextDay.exercises.length} exercises ·{' '}
-            {nextDay.exercises.slice(0, 4).map((e) => e.exerciseName).join(', ')}
-            {nextDay.exercises.length > 4 ? '…' : ''}
-          </Small>
-          <Button title="Start workout" icon="play" onPress={start} loading={action.busy} />
+      ) : (
+        <Card style={{ borderColor: colors.primary }}>
+          <Title>Ready to train?</Title>
+          <Small>Pick Push, Pull, Legs, Chest, Shoulders, Full arm… and get a workout built for your gym and your day.</Small>
+          <Button title="Start workout" icon="play" onPress={() => router.push('/start')} />
+          {plan && nextDay ? (
+            <Button
+              title={`Or next in your plan: ${nextDay.name}`}
+              variant="ghost"
+              compact
+              onPress={start}
+              loading={action.busy}
+            />
+          ) : null}
         </Card>
-      ) : null}
+      )}
       {action.error ? <ErrorBox message={action.error} /> : null}
 
       <SectionTitle title="This week" />
