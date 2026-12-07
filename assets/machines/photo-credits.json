@@ -2,6 +2,7 @@
   "ab_wheel": {
     "source": "commons",
     "id": "File:2026-05-13 AB Roller HS-W145AM schwarz-grau HOF8956 RAW-Export.png",
+    "settings": "[\"contain\",\"attention\",\"#FFFFFF\",false]",
     "title": "2026-05-13 AB Roller HS-W145AM schwarz-grau HOF8956 RAW-Export",
     "creator": "PantheraLeo1359531",
     "license": "CC BY-SA 4.0",
@@ -11,15 +12,27 @@
   "air_bike": {
     "source": "commons",
     "id": "File:Assault Bike Spartan Games 2.jpg",
+    "settings": "[\"cover\",\"attention\",\"\",false]",
     "title": "Assault Bike Spartan Games 2",
     "creator": "HybridFitty",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Assault_Bike_Spartan_Games_2.jpg"
   },
+  "back_extension_machine": {
+    "source": "commons",
+    "id": "File:Athlete blonde girl doing leg and body exercise on machine.jpg",
+    "settings": "[\"cover\",\"attention\",\"\",false]",
+    "title": "Athlete blonde girl doing leg and body exercise on machine",
+    "creator": "Nenad Stojkovic",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Athlete_blonde_girl_doing_leg_and_body_exercise_on_machine.jpg"
+  },
   "battle_ropes": {
     "source": "commons",
     "id": "File:170331-N-ZY039-015 (33869515046).jpg",
+    "settings": "[\"cover\",\"attention\",\"\",false]",
     "title": "170331-N-ZY039-015 (33869515046)",
     "creator": "National Museum of the U.S. Navy",
     "license": "Public domain",
@@ -28,8 +41,9 @@
   "bike": {
     "source": "commons",
     "id": "File:Fahrrad-Ergometer 01 KMJ.jpg",
+    "settings": "[\"contain\",\"attention\",\"#FFFFFF\",false]",
     "title": "Fahrrad-Ergometer 01 KMJ",
-    "creator": "photo taken by KMJ",
+    "creator": "KMJ",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fahrrad-Ergometer_01_KMJ.jpg"
@@ -37,8 +51,9 @@
   "cable_station": {
     "source": "commons",
     "id": "File:CableMachinePushdown.JPG",
+    "settings": "[\"contain\",\"attention\",\"\",false]",
     "title": "CableMachinePushdown",
-    "creator": "No machine-readable author provided. GeorgeStep…",
+    "creator": "GeorgeStepanek",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:CableMachinePushdown.JPG"
@@ -46,8 +61,9 @@
   "elliptical": {
     "source": "commons",
     "id": "File:Elliptical machine.jpg",
+    "settings": "[\"cover\",\"attention\",\"\",false]",
     "title": "Elliptical machine",
-    "creator": "No machine-readable author provided. Cpetro45 a…",
+    "creator": "Cpetro45",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elliptical_machine.jpg"
@@ -55,6 +71,7 @@
   "fixed_barbells": {
     "source": "commons",
     "id": "File:Barbells Used in Fitness Center, Feb 2013.jpg",
+    "settings": "[\"contain\",\"attention\",\"\",false]",
     "title": "Barbells Used in Fitness Center, Feb 2013",
     "creator": "Clocen",
     "license": "CC BY-SA 3.0",
@@ -64,6 +81,7 @@
   "foam_roller": {
     "source": "commons",
     "id": "File:Wałek do masażu.jpg",
+    "settings": "[\"cover\",\"attention\",\"\",false]",
     "title": "Wałek do masażu",
     "creator": "Aleksander Durkiewicz",
     "license": "CC BY-SA 4.0",
@@ -73,6 +91,7 @@
   "functional_trainer": {
     "source": "commons",
     "id": "File:Functional Trainer Exercise Machine at Gym.jpg",
+    "settings": "[\"cover\",\"attention\",\"\",false]",
     "title": "Functional Trainer Exercise Machine at Gym",
     "creator": "KeepActive Australia from Melbourne, VIC, Austr…",
     "license": "CC BY-SA 4.0",
@@ -82,6 +101,7 @@
   "ghd": {
     "source": "commons",
     "id": "File:Glute ham raise.jpg",
+    "settings": "[\"contain\",\"attention\",\"#FFFFFF\",false]",
     "title": "Glute ham raise",
     "creator": "Iron Tool",
     "license": "CC BY-SA 4.0",
@@ -91,6 +111,7 @@
   "horizontal_leg_press": {
     "source": "openverse",
     "id": "9f9809cb-5f73-4eda-9da1-d8474b7a043e",
+    "settings": "[\"cover\",\"attention\",\"\",true]",
     "title": "MT2208 Seated Leg Press overview",
     "creator": "haswell.fitness Equipment from China",
     "license": "CC BY-SA 2.0",
@@ -100,6 +121,7 @@
   "iso_incline_press": {
     "source": "commons",
     "id": "File:Chest Incline.jpg",
+    "settings": "[\"contain\",\"attention\",\"\",false]",
     "title": "Chest Incline",
     "creator": "Aliva Sahoo",
     "license": "CC BY-SA 4.0",
@@ -109,6 +131,7 @@
   "iso_shoulder_press": {
     "source": "commons",
     "id": "File:Shoulder Press.jpg",
+    "settings": "[\"contain\",\"attention\",\"\",false]",
     "title": "Shoulder Press",
     "creator": "Aliva Sahoo",
     "license": "CC BY-SA 4.0",
@@ -118,6 +141,7 @@
   "jump_rope": {
     "source": "commons",
     "id": "File:Ghanaian kid (skipping rope) 02.jpg",
+    "settings": "[\"contain\",\"attention\",\"\",false]",
     "title": "Ghanaian kid (skipping rope) 02",
     "creator": "Pambelle12",
     "license": "CC BY-SA 4.0",
@@ -127,6 +151,7 @@
   "kettlebells": {
     "source": "commons",
     "id": "File:Kettlebell truebalance romeike.jpg",
+    "settings": "[\"cover\",\"attention\",\"\",false]",
     "title": "Kettlebell truebalance romeike",
     "creator": "Detlef Romeike",
     "license": "CC BY-SA 2.5",
@@ -136,6 +161,7 @@
   "landmine": {
     "source": "commons",
     "id": "File:Landmine Bent-Over Rows.jpg",
+    "settings": "[\"cover\",\"attention\",\"\",false]",
     "title": "Landmine Bent-Over Rows",
     "creator": "Eric Astrauskas, www.PTinTO.com",
     "license": "CC BY 2.0",
@@ -145,15 +171,27 @@
   "lat_row_combo": {
     "source": "commons",
     "id": "File:Lat pulldown machine 20180112.jpg",
+    "settings": "[\"contain\",\"attention\",\"\",false]",
     "title": "Lat pulldown machine 20180112",
     "creator": "Santeri Viinamäki",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lat_pulldown_machine_20180112.jpg"
   },
+  "lateral_raise_machine": {
+    "source": "commons",
+    "id": "File:Shoulder Fly Machine.jpg",
+    "settings": "[\"contain\",\"attention\",\"\",false]",
+    "title": "Shoulder Fly Machine",
+    "creator": "Aliva Sahoo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shoulder_Fly_Machine.jpg"
+  },
   "medicine_ball": {
     "source": "commons",
     "id": "File:Ballistic training medicine ball throw.jpg",
+    "settings": "[\"cover\",\"attention\",\"\",false]",
     "title": "Ballistic training medicine ball throw",
     "creator": "Airman 1st Class Monica Roybal",
     "license": "CC0 1.0",
@@ -163,15 +201,27 @@
   "multi_gym": {
     "source": "commons",
     "id": "File:Louis XV pour se lover, Louis XX pour se muscler (5832692461).jpg",
+    "settings": "[\"contain\",\"attention\",\"\",false]",
     "title": "Louis XV pour se lover, Louis XX pour se muscler (5832692461)",
     "creator": "Consulat de la Boirie",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Louis_XV_pour_se_lover,_Louis_XX_pour_se_muscler_(5832692461).jpg"
   },
+  "pendulum_squat": {
+    "source": "commons",
+    "id": "File:Carlon Colker Squat Machine.jpg",
+    "settings": "[\"contain\",\"attention\",\"\",false]",
+    "title": "Carlon Colker Squat Machine",
+    "creator": "Jenfit001",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carlon_Colker_Squat_Machine.jpg"
+  },
   "plyo_box": {
     "source": "commons",
     "id": "File:Capt. Jacob Lopez demonstrates a box jump at Joint Base Balad.jpg",
+    "settings": "[\"contain\",\"attention\",\"\",false]",
     "title": "Capt. Jacob Lopez demonstrates a box jump at Joint Base Balad",
     "creator": "Sgt. Justin A. Naylor",
     "license": "Public domain",
@@ -180,6 +230,7 @@
   "punching_bag": {
     "source": "openverse",
     "id": "c9bc73c9-35d6-4e83-9f74-5fb9fbe6ec72",
+    "settings": "[\"contain\",\"attention\",\"\",false]",
     "title": "Punching bag",
     "creator": "CRUSTINA!",
     "license": "CC BY 2.0",
@@ -189,6 +240,7 @@
   "rower": {
     "source": "commons",
     "id": "File:Concept 2 Indoor Rowers.JPG",
+    "settings": "[\"cover\",\"attention\",\"\",false]",
     "title": "Concept 2 Indoor Rowers",
     "creator": "Unknown author",
     "license": "Public domain",
@@ -197,8 +249,9 @@
   "ski_erg": {
     "source": "commons",
     "id": "File:CrossFit workout on SkiErg DSC1807.jpg",
+    "settings": "[\"cover\",\"attention\",\"\",false]",
     "title": "CrossFit workout on SkiErg DSC1807",
-    "creator": "Kiet Le ( photos · photo sets )",
+    "creator": "Kiet Le",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:CrossFit_workout_on_SkiErg_DSC1807.jpg"
@@ -206,6 +259,7 @@
   "sled": {
     "source": "commons",
     "id": "File:Marine sled push.jpg",
+    "settings": "[\"cover\",\"attention\",\"\",false]",
     "title": "Marine sled push",
     "creator": "Kaitlin Kelly, Marine Corps Systems Command",
     "license": "Public domain",
@@ -214,6 +268,7 @@
   "spin_bike": {
     "source": "commons",
     "id": "File:Indoor Cycling Group ICG Shop und Showroom Nürnberg 8.jpg",
+    "settings": "[\"cover\",\"attention\",\"\",false]",
     "title": "Indoor Cycling Group ICG Shop und Showroom Nürnberg 8",
     "creator": "Triplec85",
     "license": "CC BY-SA 4.0",
@@ -223,15 +278,26 @@
   "squat_rack": {
     "source": "commons",
     "id": "File:Powerrack.jpg",
+    "settings": "[\"contain\",\"attention\",\"\",false]",
     "title": "Powerrack",
     "creator": "Matus",
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Powerrack.jpg"
   },
+  "stair_climber": {
+    "source": "commons",
+    "id": "File:Stair climber 140106-A-GJ352-170.jpg",
+    "settings": "[\"cover\",\"attention\",\"\",false]",
+    "title": "Stair climber 140106-A-GJ352-170",
+    "creator": "Sgt. Samuel Northrup",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stair_climber_140106-A-GJ352-170.jpg"
+  },
   "suspension_trainer": {
     "source": "commons",
     "id": "File:Man performing inverted row with suspension trainer.jpg",
+    "settings": "[\"cover\",\"attention\",\"\",false]",
     "title": "Man performing inverted row with suspension trainer",
     "creator": "Slyngebehandling",
     "license": "CC BY-SA 3.0",
@@ -241,6 +307,7 @@
   "trap_bar": {
     "source": "commons",
     "id": "File:Deadlift event Army Combat Fitness Test.jpg",
+    "settings": "[\"cover\",\"attention\",\"\",false]",
     "title": "Deadlift event Army Combat Fitness Test",
     "creator": "U.S. Army photo by Sean Kimmons",
     "license": "Public domain",
@@ -249,6 +316,7 @@
   "treadmill": {
     "source": "commons",
     "id": "File:Exercise Treadmill Convey Motion.jpg",
+    "settings": "[\"cover\",\"attention\",\"\",false]",
     "title": "Exercise Treadmill Convey Motion",
     "creator": "Larry D. Moore",
     "license": "CC BY 4.0",
