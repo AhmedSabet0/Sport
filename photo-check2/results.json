@@ -1,0 +1,2077 @@
+{
+ "fixed_barbells": {
+  "queries": [
+   "fixed barbell",
+   "barbell rack",
+   "fixed weight barbell"
+  ],
+  "candidates": [
+   {
+    "src": "commons",
+    "id": "File:Barbells on a shelf at the gym.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Barbells_on_a_shelf_at_the_gym.jpg/330px-Barbells_on_a_shelf_at_the_gym.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Barbells_on_a_shelf_at_the_gym.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Barbells on a shelf at the gym.jpg",
+    "creator": "Ser Amantio di Nicolao",
+    "license": "CC0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Barbells_on_a_shelf_at_the_gym.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Barbells 5.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Barbells_5.jpg/330px-Barbells_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Barbells_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Barbells 5.jpg",
+    "creator": "SAgbley",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Barbells_5.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Barbells Used in Fitness Center, Feb 2013.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Barbells_Used_in_Fitness_Center%2C_Feb_2013.jpg/330px-Barbells_Used_in_Fitness_Center%2C_Feb_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Barbells_Used_in_Fitness_Center%2C_Feb_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Barbells Used in Fitness Center, Feb 2013.jpg",
+    "creator": "Clocen",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Barbells_Used_in_Fitness_Center,_Feb_2013.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Karyn Marshall lifting barbells 1987 weightlifting championship Daytona Beach.jpeg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Karyn_Marshall_lifting_barbells_1987_weightlifting_championship_Daytona_Beach.jpeg/330px-Karyn_Marshall_lifting_barbells_1987_weightlifting_championship_Daytona_Beach.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Karyn_Marshall_lifting_barbells_1987_weightlifting_championship_Daytona_Beach.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Karyn Marshall lifting barbells 1987 weightlifting championship Daytona Beach.jpeg",
+    "creator": "Virginia Tehan (mother of Karyn Marshall)",
+    "license": "CC BY-SA 2.5",
+    "landing": "https://commons.wikimedia.org/wiki/File:Karyn_Marshall_lifting_barbells_1987_weightlifting_championship_Daytona_Beach.jpeg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Rack of weight.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Rack_of_weight.jpg/330px-Rack_of_weight.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Rack_of_weight.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Rack of weight.jpg",
+    "creator": "bozdoz",
+    "license": "CC BY 2.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Rack_of_weight.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:MCAS Iwakuni Women\u2019s Power Lifting (9352356).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/MCAS_Iwakuni_Women%E2%80%99s_Power_Lifting_%289352356%29.jpg/330px-MCAS_Iwakuni_Women%E2%80%99s_Power_Lifting_%289352356%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/MCAS_Iwakuni_Women%E2%80%99s_Power_Lifting_%289352356%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:MCAS Iwakuni Women\u2019s Power Lifting (9352356).jpg",
+    "creator": "U.S. Marine Corps photo by Lance Cpl. Siwan Lewis",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:MCAS_Iwakuni_Women%E2%80%99s_Power_Lifting_(9352356).jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Fitness center showcases new functional fitness box (4384841).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Fitness_center_showcases_new_functional_fitness_box_%284384841%29.jpg/330px-Fitness_center_showcases_new_functional_fitness_box_%284384841%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Fitness_center_showcases_new_functional_fitness_box_%284384841%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Fitness center showcases new functional fitness box (4384841).jpg",
+    "creator": "U.S. Air Force photo by Senior Airman Arielle Vasquez",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:Fitness_center_showcases_new_functional_fitness_box_(4384841).jpg"
+   }
+  ],
+  "errors": [
+   "ov barbell rack: HTTP Error 504: Gateway Timeout"
+  ]
+ },
+ "hip_thrust_bench": {
+  "queries": [
+   "hip thrust",
+   "barbell hip thrust",
+   "glute bridge"
+  ],
+  "candidates": [
+   {
+    "src": "openverse",
+    "id": "2569565d-f469-470c-af1c-e78c01f971a0",
+    "thumb": "https://api.openverse.org/v1/images/2569565d-f469-470c-af1c-e78c01f971a0/thumb/",
+    "url": "https://live.staticflickr.com/4393/36321161051_1420c82ded_b.jpg",
+    "title": "Hip thrust",
+    "creator": "quinet",
+    "license": "by 2.0",
+    "landing": "https://www.flickr.com/photos/91994044@N00/36321161051"
+   },
+   {
+    "src": "openverse",
+    "id": "9a7d04b1-a829-4d67-b8a8-ee8876b4621b",
+    "thumb": "https://api.openverse.org/v1/images/9a7d04b1-a829-4d67-b8a8-ee8876b4621b/thumb/",
+    "url": "https://live.staticflickr.com/1814/43844582332_fefb63e4c2_b.jpg",
+    "title": "Single Leg Hip Thrusts",
+    "creator": "personaltrainertoronto",
+    "license": "by 2.0",
+    "landing": "https://www.flickr.com/photos/121183998@N08/43844582332"
+   },
+   {
+    "src": "openverse",
+    "id": "98fbe4af-6ebf-4598-a01c-cf36b1842da7",
+    "thumb": "https://api.openverse.org/v1/images/98fbe4af-6ebf-4598-a01c-cf36b1842da7/thumb/",
+    "url": "https://live.staticflickr.com/1780/30023294998_45587446ba_b.jpg",
+    "title": "Single Leg Hip Thrusts",
+    "creator": "personaltrainertoronto",
+    "license": "by 2.0",
+    "landing": "https://www.flickr.com/photos/121183998@N08/30023294998"
+   },
+   {
+    "src": "openverse",
+    "id": "82d2cb17-190d-4e16-9c97-c19a6993a7c1",
+    "thumb": "https://api.openverse.org/v1/images/82d2cb17-190d-4e16-9c97-c19a6993a7c1/thumb/",
+    "url": "https://live.staticflickr.com/65535/52576558885_7fd71b2757_b.jpg",
+    "title": "Whoregasm",
+    "creator": "mistressdenise",
+    "license": "by 2.0",
+    "landing": "https://www.flickr.com/photos/133262514@N03/52576558885"
+   },
+   {
+    "src": "commons",
+    "id": "File:Pelvic thrust.gif",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Pelvic_thrust.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Pelvic_thrust.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Pelvic thrust.gif",
+    "creator": "Tkgd2007",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:Pelvic_thrust.gif"
+   },
+   {
+    "src": "commons",
+    "id": "File:Burpee 4 Hips High.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Burpee_4_Hips_High.jpg/330px-Burpee_4_Hips_High.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Burpee_4_Hips_High.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Burpee 4 Hips High.jpg",
+    "creator": "Taco fleur",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Burpee_4_Hips_High.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Dessa December 2010.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Dessa_December_2010.jpg/330px-Dessa_December_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Dessa_December_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Dessa December 2010.jpg",
+    "creator": "Nic McPhee from Morris, MN, USA",
+    "license": "CC BY-SA 2.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Dessa_December_2010.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Bonobo sexual behavior 1.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Bonobo_sexual_behavior_1.jpg/330px-Bonobo_sexual_behavior_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Bonobo_sexual_behavior_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Bonobo sexual behavior 1.jpg",
+    "creator": "Rob Bixby",
+    "license": "CC BY 2.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Bonobo_sexual_behavior_1.jpg"
+   },
+   {
+    "src": "wger",
+    "id": "747",
+    "thumb": "https://wger.de/media/exercise-images/294/dadbda04-7720-4f0f-8dd6-2d6c919bf875.webp",
+    "url": "https://wger.de/media/exercise-images/294/dadbda04-7720-4f0f-8dd6-2d6c919bf875.webp",
+    "title": "Hip Thrust",
+    "creator": "gustavo5",
+    "license": "2",
+    "landing": "https://wger.de/exercise/294/view-base"
+   },
+   {
+    "src": "wger",
+    "id": "582",
+    "thumb": "https://wger.de/media/exercise-images/1642/a81ad922-caf5-47f8-99b4-640cb0717436.webp",
+    "url": "https://wger.de/media/exercise-images/1642/a81ad922-caf5-47f8-99b4-640cb0717436.webp",
+    "title": "Dumbbell Hip Thrust",
+    "creator": "AlucardEvil40",
+    "license": "2",
+    "landing": "https://wger.de/exercise/1642/view-base"
+   },
+   {
+    "src": "commons",
+    "id": "File:Barbell pad.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Barbell_pad.jpg/330px-Barbell_pad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Barbell_pad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Barbell pad.jpg",
+    "creator": "RickyBennison",
+    "license": "CC0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Barbell_pad.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Barbell pad (cropped).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Barbell_pad_%28cropped%29.jpg/330px-Barbell_pad_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Barbell_pad_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Barbell pad (cropped).jpg",
+    "creator": "RickyBennison",
+    "license": "CC0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Barbell_pad_(cropped).jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Gluteus maximus 3D.gif",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Gluteus_maximus_3D.gif/330px-Gluteus_maximus_3D.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Gluteus_maximus_3D.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Gluteus maximus 3D.gif",
+    "creator": "BodyParts3D/Anatomography",
+    "license": "CC BY-SA 2.1 jp",
+    "landing": "https://commons.wikimedia.org/wiki/File:Gluteus_maximus_3D.gif"
+   },
+   {
+    "src": "commons",
+    "id": "File:Gluteus maximus muscle dissection.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Gluteus_maximus_muscle_dissection.jpg/330px-Gluteus_maximus_muscle_dissection.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Gluteus_maximus_muscle_dissection.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Gluteus maximus muscle dissection.jpg",
+    "creator": "Anatomist90",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Gluteus_maximus_muscle_dissection.jpg"
+   }
+  ],
+  "errors": [
+   "ov barbell hip thrust: HTTP Error 504: Gateway Timeout"
+  ]
+ },
+ "squat_rack": {
+  "queries": [
+   "power rack",
+   "squat rack",
+   "power cage"
+  ],
+  "candidates": [
+   {
+    "src": "openverse",
+    "id": "97c95fa6-6719-4bea-ab46-8b8612db2ab4",
+    "thumb": "https://api.openverse.org/v1/images/97c95fa6-6719-4bea-ab46-8b8612db2ab4/thumb/",
+    "url": "https://live.staticflickr.com/1143/1026425117_d4897ee932_b.jpg",
+    "title": "Power rack",
+    "creator": "David Jones",
+    "license": "by 2.0",
+    "landing": "https://www.flickr.com/photos/45457437@N00/1026425117"
+   },
+   {
+    "src": "openverse",
+    "id": "4f030f52-7713-4843-8220-bae18907f074",
+    "thumb": "https://api.openverse.org/v1/images/4f030f52-7713-4843-8220-bae18907f074/thumb/",
+    "url": "https://live.staticflickr.com/3928/15522904911_dc8f14abcd_b.jpg",
+    "title": "2014.10.11 power rack removed",
+    "creator": "jestermx6",
+    "license": "by 2.0",
+    "landing": "https://www.flickr.com/photos/91672006@N00/15522904911"
+   },
+   {
+    "src": "openverse",
+    "id": "6c7ef86c-bf49-4c62-986b-d3362729efc9",
+    "thumb": "https://api.openverse.org/v1/images/6c7ef86c-bf49-4c62-986b-d3362729efc9/thumb/",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Power_Rack.JPG",
+    "title": "Power Rack",
+    "creator": "Wissembourg (talk)",
+    "license": "by-sa 3.0",
+    "landing": "https://commons.wikimedia.org/w/index.php?curid=117614841"
+   },
+   {
+    "src": "openverse",
+    "id": "60916ee4-c2c3-45a1-8560-61e3922cb7a1",
+    "thumb": "https://api.openverse.org/v1/images/60916ee4-c2c3-45a1-8560-61e3922cb7a1/thumb/",
+    "url": "https://live.staticflickr.com/2398/2568174879_6e3e79baf3_b.jpg",
+    "title": "TCR Move Rack Diagram v5",
+    "creator": "Jemimus",
+    "license": "by 2.0",
+    "landing": "https://www.flickr.com/photos/12967790@N00/2568174879"
+   },
+   {
+    "src": "commons",
+    "id": "File:Powerrack.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Powerrack.jpg/330px-Powerrack.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Powerrack.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Powerrack.jpg",
+    "creator": "Matus",
+    "license": "CC BY 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Powerrack.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Squat rack - geograph.org.uk - 4106528.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Squat_rack_-_geograph.org.uk_-_4106528.jpg/330px-Squat_rack_-_geograph.org.uk_-_4106528.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Squat_rack_-_geograph.org.uk_-_4106528.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Squat rack - geograph.org.uk - 4106528.jpg",
+    "creator": "Fernweh\u00a0",
+    "license": "CC BY-SA 2.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Squat_rack_-_geograph.org.uk_-_4106528.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Plastic rack with 4 Gillette Fusion Power cartridges.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Plastic_rack_with_4_Gillette_Fusion_Power_cartridges.jpg/330px-Plastic_rack_with_4_Gillette_Fusion_Power_cartridges.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Plastic_rack_with_4_Gillette_Fusion_Power_cartridges.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Plastic rack with 4 Gillette Fusion Power cartridges.jpg",
+    "creator": "Nord794ub",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Plastic_rack_with_4_Gillette_Fusion_Power_cartridges.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Power steering rack.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Power_steering_rack.jpg/330px-Power_steering_rack.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Power_steering_rack.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Power steering rack.jpg",
+    "creator": "l0lnix",
+    "license": "CC BY 2.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Power_steering_rack.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Racked Overhead Kettlebell Squat 1.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Racked_Overhead_Kettlebell_Squat_1.jpg/330px-Racked_Overhead_Kettlebell_Squat_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Racked_Overhead_Kettlebell_Squat_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Racked Overhead Kettlebell Squat 1.jpg",
+    "creator": "Taco fleur",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Racked_Overhead_Kettlebell_Squat_1.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Racked Overhead Kettlebell Squat 1 Side-on.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Racked_Overhead_Kettlebell_Squat_1_Side-on.jpg/330px-Racked_Overhead_Kettlebell_Squat_1_Side-on.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Racked_Overhead_Kettlebell_Squat_1_Side-on.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Racked Overhead Kettlebell Squat 1 Side-on.jpg",
+    "creator": "Taco fleur",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Racked_Overhead_Kettlebell_Squat_1_Side-on.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Power Man aka Luke Cage Cosplay at Flamecon 2022.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Power_Man_aka_Luke_Cage_Cosplay_at_Flamecon_2022.jpg/330px-Power_Man_aka_Luke_Cage_Cosplay_at_Flamecon_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Power_Man_aka_Luke_Cage_Cosplay_at_Flamecon_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Power Man aka Luke Cage Cosplay at Flamecon 2022.jpg",
+    "creator": "istolethetv",
+    "license": "CC BY 2.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Power_Man_aka_Luke_Cage_Cosplay_at_Flamecon_2022.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:NYCC 2016 Power Man aka Luke Cage Cosplay.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/NYCC_2016_Power_Man_aka_Luke_Cage_Cosplay.jpg/330px-NYCC_2016_Power_Man_aka_Luke_Cage_Cosplay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/NYCC_2016_Power_Man_aka_Luke_Cage_Cosplay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:NYCC 2016 Power Man aka Luke Cage Cosplay.jpg",
+    "creator": "LostplanetKD73",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:NYCC_2016_Power_Man_aka_Luke_Cage_Cosplay.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Using a Power Rack in bodybuilding, powerlifting, strength training, resistance exercise.webm",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Using_a_Power_Rack_in_bodybuilding%2C_powerlifting%2C_strength_training%2C_resistance_exercise.webm/330px-Using_a_Power_Rack_in_bodybuilding%2C_powerlifting%2C_strength_training%2C_resistance_exercise.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Using_a_Power_Rack_in_bodybuilding%2C_powerlifting%2C_strength_training%2C_resistance_exercise.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Using a Power Rack in bodybuilding, powerlifting, strength training, resistance exercise.webm",
+    "creator": "FitnessScape",
+    "license": "CC BY 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Using_a_Power_Rack_in_bodybuilding,_powerlifting,_strength_training,_resistance_exercise.webm"
+   },
+   {
+    "src": "commons",
+    "id": "File:API 500VPR rack with modules, patchbays.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/API_500VPR_rack_with_modules%2C_patchbays.jpg/330px-API_500VPR_rack_with_modules%2C_patchbays.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/API_500VPR_rack_with_modules%2C_patchbays.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:API 500VPR rack with modules, patchbays.jpg",
+    "creator": "Franz Schuier",
+    "license": "CC BY 2.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:API_500VPR_rack_with_modules,_patchbays.jpg"
+   }
+  ],
+  "errors": [
+   "ov squat rack: HTTP Error 504: Gateway Timeout"
+  ]
+ },
+ "assisted_pullup": {
+  "queries": [
+   "assisted pull-up",
+   "assisted chin dip",
+   "pull-up assist machine"
+  ],
+  "candidates": [
+   {
+    "src": "openverse",
+    "id": "ac68cbe9-4af4-4b1e-8c89-653ebdbc2699",
+    "thumb": "https://api.openverse.org/v1/images/ac68cbe9-4af4-4b1e-8c89-653ebdbc2699/thumb/",
+    "url": "https://live.staticflickr.com/7004/6465421319_59a1e1011a_b.jpg",
+    "title": "Axe execution equipment",
+    "creator": "Der Vollstrecker",
+    "license": "by-sa 2.0",
+    "landing": "https://www.flickr.com/photos/52081224@N02/6465421319"
+   },
+   {
+    "src": "openverse",
+    "id": "2bd2b9b5-7c86-4ca1-bd60-23f506f4329c",
+    "thumb": "https://api.openverse.org/v1/images/2bd2b9b5-7c86-4ca1-bd60-23f506f4329c/thumb/",
+    "url": "https://live.staticflickr.com/5215/5497605814_d596331fa6_b.jpg",
+    "title": "Left- 1975, right, 2011",
+    "creator": "wbaiv",
+    "license": "by-sa 2.0",
+    "landing": "https://www.flickr.com/photos/9998127@N06/5497605814"
+   },
+   {
+    "src": "openverse",
+    "id": "cc2735b7-0bdf-463c-9389-08f1b2de2abc",
+    "thumb": "https://api.openverse.org/v1/images/cc2735b7-0bdf-463c-9389-08f1b2de2abc/thumb/",
+    "url": "https://live.staticflickr.com/5611/15591121927_e4ac389940_b.jpg",
+    "title": "03.11.14 G\u0103neasa 82.0385",
+    "creator": "philstephenrichards",
+    "license": "by-sa 2.0",
+    "landing": "https://www.flickr.com/photos/13035092@N00/15591121927"
+   },
+   {
+    "src": "openverse",
+    "id": "ed47f915-aecc-469a-90ec-626b4433f83d",
+    "thumb": "https://api.openverse.org/v1/images/ed47f915-aecc-469a-90ec-626b4433f83d/thumb/",
+    "url": "https://live.staticflickr.com/4011/4203047136_906c09cfc6_b.jpg",
+    "title": "Workhorse van interior looking forward",
+    "creator": "Atomic Taco",
+    "license": "by-sa 2.0",
+    "landing": "https://www.flickr.com/photos/25443792@N05/4203047136"
+   },
+   {
+    "src": "commons",
+    "id": "File:Horses pull a dingy up a hill assisted by three men (AM 77836-1).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Horses_pull_a_dingy_up_a_hill_assisted_by_three_men_%28AM_77836-1%29.jpg/330px-Horses_pull_a_dingy_up_a_hill_assisted_by_three_men_%28AM_77836-1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Horses_pull_a_dingy_up_a_hill_assisted_by_three_men_%28AM_77836-1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Horses pull a dingy up a hill assisted by three men (AM 77836-1).jpg",
+    "creator": "\nCollins, Tudor Washington, 1898-1970, photographer",
+    "license": "CC BY 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Horses_pull_a_dingy_up_a_hill_assisted_by_three_men_(AM_77836-1).jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Horses pull a dingy up a hill assisted by three men (AM 77836-2).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Horses_pull_a_dingy_up_a_hill_assisted_by_three_men_%28AM_77836-2%29.jpg/330px-Horses_pull_a_dingy_up_a_hill_assisted_by_three_men_%28AM_77836-2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Horses_pull_a_dingy_up_a_hill_assisted_by_three_men_%28AM_77836-2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Horses pull a dingy up a hill assisted by three men (AM 77836-2).jpg",
+    "creator": "\nCollins, Tudor Washington, 1898-1970, photographer",
+    "license": "CC BY 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Horses_pull_a_dingy_up_a_hill_assisted_by_three_men_(AM_77836-2).jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Two horses pull a dingy up a hill assisted by four men (AM 77842-1).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Two_horses_pull_a_dingy_up_a_hill_assisted_by_four_men_%28AM_77842-1%29.jpg/330px-Two_horses_pull_a_dingy_up_a_hill_assisted_by_four_men_%28AM_77842-1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Two_horses_pull_a_dingy_up_a_hill_assisted_by_four_men_%28AM_77842-1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Two horses pull a dingy up a hill assisted by four men (AM 77842-1).jpg",
+    "creator": "\nCollins, Tudor Washington, 1898-1970, photographer",
+    "license": "CC BY 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Two_horses_pull_a_dingy_up_a_hill_assisted_by_four_men_(AM_77842-1).jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Two horses pull a dingy up a hill assisted by four men (AM 77842-2).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Two_horses_pull_a_dingy_up_a_hill_assisted_by_four_men_%28AM_77842-2%29.jpg/330px-Two_horses_pull_a_dingy_up_a_hill_assisted_by_four_men_%28AM_77842-2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Two_horses_pull_a_dingy_up_a_hill_assisted_by_four_men_%28AM_77842-2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Two horses pull a dingy up a hill assisted by four men (AM 77842-2).jpg",
+    "creator": "\nCollins, Tudor Washington, 1898-1970, photographer",
+    "license": "CC BY 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Two_horses_pull_a_dingy_up_a_hill_assisted_by_four_men_(AM_77842-2).jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:TheFamilyDoctorNov9 1889page170.png",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/TheFamilyDoctorNov9_1889page170.png/330px-TheFamilyDoctorNov9_1889page170.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/TheFamilyDoctorNov9_1889page170.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:TheFamilyDoctorNov9 1889page170.png",
+    "creator": "",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:TheFamilyDoctorNov9_1889page170.png"
+   },
+   {
+    "src": "commons",
+    "id": "File:Zero to Twenty-plus, Marine develops program to improve pull-ups 160219-M-GG952-002.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Zero_to_Twenty-plus%2C_Marine_develops_program_to_improve_pull-ups_160219-M-GG952-002.jpg/330px-Zero_to_Twenty-plus%2C_Marine_develops_program_to_improve_pull-ups_160219-M-GG952-002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Zero_to_Twenty-plus%2C_Marine_develops_program_to_improve_pull-ups_160219-M-GG952-002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Zero to Twenty-plus, Marine develops program to improve pull-ups 160219-M-GG952-002.jpg",
+    "creator": "Sgt. Dylan Bowyer",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:Zero_to_Twenty-plus,_Marine_develops_program_to_improve_pull-ups_160219-M-GG952-002.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:BR, Vietnam, 1975, Operation Eagle Pull & Operation Frequent Wind (evacuation of Saigon), file 19.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/BR%2C_Vietnam%2C_1975%2C_Operation_Eagle_Pull_%26_Operation_Frequent_Wind_%28evacuation_of_Saigon%29%2C_file_19.jpg/330px-BR%2C_Vietnam%2C_1975%2C_Operation_Eagle_Pull_%26_Operation_Frequent_Wind_%28evacuation_of_Saigon%29%2C_file_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/BR%2C_Vietnam%2C_1975%2C_Operation_Eagle_Pull_%26_Operation_Frequent_Wind_%28evacuation_of_Saigon%29%2C_file_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:BR, Vietnam, 1975, Operation Eagle Pull & Operation Frequent Wind (evacuation of Saigon), file 19.jpg",
+    "creator": "Blue Ridge cruise book for 1975",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:BR,_Vietnam,_1975,_Operation_Eagle_Pull_%26_Operation_Frequent_Wind_(evacuation_of_Saigon),_file_19.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Zero to Twenty-plus, Marine develops program to improve pull-ups 160219-M-GG952-003.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Zero_to_Twenty-plus%2C_Marine_develops_program_to_improve_pull-ups_160219-M-GG952-003.jpg/330px-Zero_to_Twenty-plus%2C_Marine_develops_program_to_improve_pull-ups_160219-M-GG952-003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Zero_to_Twenty-plus%2C_Marine_develops_program_to_improve_pull-ups_160219-M-GG952-003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Zero to Twenty-plus, Marine develops program to improve pull-ups 160219-M-GG952-003.jpg",
+    "creator": "Sgt. Dylan Bowyer",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:Zero_to_Twenty-plus,_Marine_develops_program_to_improve_pull-ups_160219-M-GG952-003.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:'Dragon' Battalion soldiers tighten up on tourniquet proficiency DVIDS424767.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/%27Dragon%27_Battalion_soldiers_tighten_up_on_tourniquet_proficiency_DVIDS424767.jpg/330px-%27Dragon%27_Battalion_soldiers_tighten_up_on_tourniquet_proficiency_DVIDS424767.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/%27Dragon%27_Battalion_soldiers_tighten_up_on_tourniquet_proficiency_DVIDS424767.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:'Dragon' Battalion soldiers tighten up on tourniquet proficiency DVIDS424767.jpg",
+    "creator": "U.S. Army photo by Staff Sgt. Justin Phemister",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:%27Dragon%27_Battalion_soldiers_tighten_up_on_tourniquet_proficiency_DVIDS424767.jpg"
+   }
+  ],
+  "errors": []
+ },
+ "power_tower": {
+  "queries": [
+   "power tower",
+   "dip station",
+   "pull up dip station"
+  ],
+  "candidates": [
+   {
+    "src": "commons",
+    "id": "File:Rostock Power Station, SW view.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Rostock_Power_Station%2C_SW_view.jpg/330px-Rostock_Power_Station%2C_SW_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Rostock_Power_Station%2C_SW_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Rostock Power Station, SW view.jpg",
+    "creator": "Radomianin",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Rostock_Power_Station,_SW_view.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:De Molen (windmill) and the nuclear power plant cooling tower in Doel, Belgium (DSCF3859).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/De_Molen_%28windmill%29_and_the_nuclear_power_plant_cooling_tower_in_Doel%2C_Belgium_%28DSCF3859%29.jpg/330px-De_Molen_%28windmill%29_and_the_nuclear_power_plant_cooling_tower_in_Doel%2C_Belgium_%28DSCF3859%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/De_Molen_%28windmill%29_and_the_nuclear_power_plant_cooling_tower_in_Doel%2C_Belgium_%28DSCF3859%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:De Molen (windmill) and the nuclear power plant cooling tower in Doel, Belgium (DSCF3859).jpg",
+    "creator": "Trougnouf",
+    "license": "CC BY 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:De_Molen_(windmill)_and_the_nuclear_power_plant_cooling_tower_in_Doel,_Belgium_(DSCF3859).jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Power Tower Linz Fassade unten.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Power_Tower_Linz_Fassade_unten.jpg/330px-Power_Tower_Linz_Fassade_unten.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Power_Tower_Linz_Fassade_unten.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Power Tower Linz Fassade unten.jpg",
+    "creator": "Petrolli",
+    "license": "CC BY 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Power_Tower_Linz_Fassade_unten.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Tower of Power 2018.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Tower_of_Power_2018.jpg/330px-Tower_of_Power_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Tower_of_Power_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Tower of Power 2018.jpg",
+    "creator": "PaulHamaker",
+    "license": "CC BY 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Tower_of_Power_2018.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Sheep Dip Station - geograph.org.uk - 2388183.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Sheep_Dip_Station_-_geograph.org.uk_-_2388183.jpg/330px-Sheep_Dip_Station_-_geograph.org.uk_-_2388183.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Sheep_Dip_Station_-_geograph.org.uk_-_2388183.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Sheep Dip Station - geograph.org.uk - 2388183.jpg",
+    "creator": "Glen Breaden\u00a0",
+    "license": "CC BY-SA 2.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Sheep_Dip_Station_-_geograph.org.uk_-_2388183.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:StateLibQld 1 196083 Cattle Dip on Barambah Station, 1914.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/StateLibQld_1_196083_Cattle_Dip_on_Barambah_Station%2C_1914.jpg/330px-StateLibQld_1_196083_Cattle_Dip_on_Barambah_Station%2C_1914.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/StateLibQld_1_196083_Cattle_Dip_on_Barambah_Station%2C_1914.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:StateLibQld 1 196083 Cattle Dip on Barambah Station, 1914.jpg",
+    "creator": "Contributor(s): Pastoral Homes of Australia",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:StateLibQld_1_196083_Cattle_Dip_on_Barambah_Station,_1914.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Exit C, Modiesha Station, Guangzhou Metro.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Exit_C%2C_Modiesha_Station%2C_Guangzhou_Metro.jpg/330px-Exit_C%2C_Modiesha_Station%2C_Guangzhou_Metro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Exit_C%2C_Modiesha_Station%2C_Guangzhou_Metro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Exit C, Modiesha Station, Guangzhou Metro.jpg",
+    "creator": "Nrya",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Exit_C,_Modiesha_Station,_Guangzhou_Metro.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Exit J2, Modiesha Station, Guangzhou Metro.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Exit_J2%2C_Modiesha_Station%2C_Guangzhou_Metro.jpg/330px-Exit_J2%2C_Modiesha_Station%2C_Guangzhou_Metro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Exit_J2%2C_Modiesha_Station%2C_Guangzhou_Metro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Exit J2, Modiesha Station, Guangzhou Metro.jpg",
+    "creator": "Nrya",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Exit_J2,_Modiesha_Station,_Guangzhou_Metro.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Captains chair.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Captains_chair.jpg/330px-Captains_chair.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Captains_chair.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Captains chair.jpg",
+    "creator": "Tpikonen",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Captains_chair.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Power Tower (1).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Power_Tower_%281%29.jpg/330px-Power_Tower_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Power_Tower_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Power Tower (1).jpg",
+    "creator": "Michael Gil from Toronto, ON, Canada",
+    "license": "CC BY 2.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Power_Tower_(1).jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Power Tower with Corkscrew loop and another ride tower nearby, Power Tower, July 2003 - ThrillZing.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Power_Tower_with_Corkscrew_loop_and_another_ride_tower_nearby%2C_Power_Tower%2C_July_2003_-_ThrillZing.jpg/330px-Power_Tower_with_Corkscrew_loop_and_another_ride_tower_nearby%2C_Power_Tower%2C_July_2003_-_ThrillZing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Power_Tower_with_Corkscrew_loop_and_another_ride_tower_nearby%2C_Power_Tower%2C_July_2003_-_ThrillZing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Power Tower with Corkscrew loop and another ride tower nearby, Power Tower, July 2003 - ThrillZing.jpg",
+    "creator": "ThrillZing",
+    "license": "CC BY 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Power_Tower_with_Corkscrew_loop_and_another_ride_tower_nearby,_Power_Tower,_July_2003_-_ThrillZing.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Power Tower Linz.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Power_Tower_Linz.jpg/330px-Power_Tower_Linz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Power_Tower_Linz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Power Tower Linz.jpg",
+    "creator": "Petrolli",
+    "license": "CC BY 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Power_Tower_Linz.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Arbeiterkammer Linz, Blickpunkt Volksgarten.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Arbeiterkammer_Linz%2C_Blickpunkt_Volksgarten.jpg/330px-Arbeiterkammer_Linz%2C_Blickpunkt_Volksgarten.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Arbeiterkammer_Linz%2C_Blickpunkt_Volksgarten.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Arbeiterkammer Linz, Blickpunkt Volksgarten.jpg",
+    "creator": "Liberaler Humanist",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Arbeiterkammer_Linz,_Blickpunkt_Volksgarten.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Baustellen Arbeiterkammer Linz und Power Tower.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Baustellen_Arbeiterkammer_Linz_und_Power_Tower.jpg/330px-Baustellen_Arbeiterkammer_Linz_und_Power_Tower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Baustellen_Arbeiterkammer_Linz_und_Power_Tower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Baustellen Arbeiterkammer Linz und Power Tower.jpg",
+    "creator": "Ralph Aichinger  (Username: au\u00dferirdische sind gesund)",
+    "license": "CC BY 2.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Baustellen_Arbeiterkammer_Linz_und_Power_Tower.jpg"
+   }
+  ],
+  "errors": [
+   "ov power tower: HTTP Error 504: Gateway Timeout",
+   "ov dip station: HTTP Error 504: Gateway Timeout"
+  ]
+ },
+ "multi_gym": {
+  "queries": [
+   "home gym",
+   "multi gym",
+   "weight machine"
+  ],
+  "candidates": [
+   {
+    "src": "openverse",
+    "id": "afb8b1ac-38ec-4322-b3c3-f3db79dbe13d",
+    "thumb": "https://api.openverse.org/v1/images/afb8b1ac-38ec-4322-b3c3-f3db79dbe13d/thumb/",
+    "url": "https://live.staticflickr.com/3171/2358274320_55922135bf_b.jpg",
+    "title": "3-23-08 - In-Home Gym",
+    "creator": "TineyHo",
+    "license": "by-sa 2.0",
+    "landing": "https://www.flickr.com/photos/22521564@N08/2358274320"
+   },
+   {
+    "src": "openverse",
+    "id": "805e23f0-ae07-4d2e-a87b-e678f97a5261",
+    "thumb": "https://api.openverse.org/v1/images/805e23f0-ae07-4d2e-a87b-e678f97a5261/thumb/",
+    "url": "https://live.staticflickr.com/5668/23954993556_cc8d64164c_b.jpg",
+    "title": "My home gym. Why Kettlebells? Because running is for pussies \ud83d\ude01\ud83d\udcaa\ud83d\ude07\ud83d\ude18 #fitness #homegym #gym #kettlebell #strength #cardio #power #bodybuilding",
+    "creator": "Christos Pontikis",
+    "license": "pdm 1.0",
+    "landing": "https://www.flickr.com/photos/92854661@N07/23954993556"
+   },
+   {
+    "src": "openverse",
+    "id": "05d23737-a48f-4298-8a55-62f92a70e39b",
+    "thumb": "https://api.openverse.org/v1/images/05d23737-a48f-4298-8a55-62f92a70e39b/thumb/",
+    "url": "https://live.staticflickr.com/65535/50068817213_e71bf79656_b.jpg",
+    "title": "home gym",
+    "creator": "snowpeak",
+    "license": "by 2.0",
+    "landing": "https://www.flickr.com/photos/53986933@N00/50068817213"
+   },
+   {
+    "src": "openverse",
+    "id": "0cb76494-8d51-436c-8ff9-5efc6842fcea",
+    "thumb": "https://api.openverse.org/v1/images/0cb76494-8d51-436c-8ff9-5efc6842fcea/thumb/",
+    "url": "https://live.staticflickr.com/7573/15947349118_a7ef4e0a3c.jpg",
+    "title": "Amongst the laundry and hockey equipment in our garage is our new home gym. Thanks to @ete_fitness for making our rad custom epic green pull-up rig! Got the mats put in last night. #garagegym #crossfit #etefitness",
+    "creator": "AngryJulieMonday",
+    "license": "by 2.0",
+    "landing": "https://www.flickr.com/photos/33731571@N07/15947349118"
+   },
+   {
+    "src": "openverse",
+    "id": "49b09f76-0997-4ae3-8581-e7330998e99d",
+    "thumb": "https://api.openverse.org/v1/images/49b09f76-0997-4ae3-8581-e7330998e99d/thumb/",
+    "url": "https://live.staticflickr.com/4029/4589021881_b0efe67ee3_b.jpg",
+    "title": "Multi Gym - Ryeish Green School",
+    "creator": "AberCJ",
+    "license": "by-sa 2.0",
+    "landing": "https://www.flickr.com/photos/74341132@N00/4589021881"
+   },
+   {
+    "src": "openverse",
+    "id": "932225d4-bfff-4ea8-8f23-c0bbafd3063a",
+    "thumb": "https://api.openverse.org/v1/images/932225d4-bfff-4ea8-8f23-c0bbafd3063a/thumb/",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/001_multy_gym.jpg",
+    "title": "001 multy gym",
+    "creator": "Bodyline gym machine company",
+    "license": "by-sa 4.0",
+    "landing": "https://commons.wikimedia.org/w/index.php?curid=39683682"
+   },
+   {
+    "src": "openverse",
+    "id": "207b9c4c-0f57-49e6-9e0a-8ddcd8f9dbd3",
+    "thumb": "https://api.openverse.org/v1/images/207b9c4c-0f57-49e6-9e0a-8ddcd8f9dbd3/thumb/",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/002_multy_gym.jpg",
+    "title": "002 multy gym",
+    "creator": "Bodyline gym machine company",
+    "license": "by-sa 4.0",
+    "landing": "https://commons.wikimedia.org/w/index.php?curid=39683686"
+   },
+   {
+    "src": "openverse",
+    "id": "8f50c4bf-6245-4deb-9340-90dff1f39be4",
+    "thumb": "https://api.openverse.org/v1/images/8f50c4bf-6245-4deb-9340-90dff1f39be4/thumb/",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/2011-10-05_13.58.29_%281%29_multy_gym..jpg",
+    "title": "2011-10-05 13.58.29 (1) multy gym.",
+    "creator": "Bodyline gym machine company",
+    "license": "by-sa 4.0",
+    "landing": "https://commons.wikimedia.org/w/index.php?curid=39683691"
+   },
+   {
+    "src": "commons",
+    "id": "File:Woman doing workouts in a home gym during the morning hours.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Woman_doing_workouts_in_a_home_gym_during_the_morning_hours.jpg/330px-Woman_doing_workouts_in_a_home_gym_during_the_morning_hours.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Woman_doing_workouts_in_a_home_gym_during_the_morning_hours.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Woman doing workouts in a home gym during the morning hours.jpg",
+    "creator": "Shixart1985",
+    "license": "CC BY 2.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Woman_doing_workouts_in_a_home_gym_during_the_morning_hours.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Walmart New Home Office HQ - Gym Bentonville.png",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Walmart_New_Home_Office_HQ_-_Gym_Bentonville.png/330px-Walmart_New_Home_Office_HQ_-_Gym_Bentonville.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Walmart_New_Home_Office_HQ_-_Gym_Bentonville.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Walmart New Home Office HQ - Gym Bentonville.png",
+    "creator": "Monkeyvan",
+    "license": "CC0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Walmart_New_Home_Office_HQ_-_Gym_Bentonville.png"
+   },
+   {
+    "src": "commons",
+    "id": "File:Mat Armstrong in a Gymshark home gym video.png",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Mat_Armstrong_in_a_Gymshark_home_gym_video.png/330px-Mat_Armstrong_in_a_Gymshark_home_gym_video.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Mat_Armstrong_in_a_Gymshark_home_gym_video.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Mat Armstrong in a Gymshark home gym video.png",
+    "creator": "Gymshark",
+    "license": "CC BY 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Mat_Armstrong_in_a_Gymshark_home_gym_video.png"
+   },
+   {
+    "src": "commons",
+    "id": "File:EFTA00000626 - Well-equipped home gym featuring exercise machines mirrors and a carpeted floor.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/EFTA00000626_-_Well-equipped_home_gym_featuring_exercise_machines_mirrors_and_a_carpeted_floor.jpg/330px-EFTA00000626_-_Well-equipped_home_gym_featuring_exercise_machines_mirrors_and_a_carpeted_floor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/EFTA00000626_-_Well-equipped_home_gym_featuring_exercise_machines_mirrors_and_a_carpeted_floor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:EFTA00000626 - Well-equipped home gym featuring exercise machines mirrors and a carpeted floor.jpg",
+    "creator": "Federal Bureau of Investigation",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:EFTA00000626_-_Well-equipped_home_gym_featuring_exercise_machines_mirrors_and_a_carpeted_floor.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:UCLA Student Activities Center.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/UCLA_Student_Activities_Center.JPG/330px-UCLA_Student_Activities_Center.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/UCLA_Student_Activities_Center.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:UCLA Student Activities Center.JPG",
+    "creator": "Josh Lee",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:UCLA_Student_Activities_Center.JPG"
+   },
+   {
+    "src": "commons",
+    "id": "File:Multi-gym in Bluhm County Park 2010.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Multi-gym_in_Bluhm_County_Park_2010.jpg/330px-Multi-gym_in_Bluhm_County_Park_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Multi-gym_in_Bluhm_County_Park_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Multi-gym in Bluhm County Park 2010.jpg",
+    "creator": "Chris Light",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Multi-gym_in_Bluhm_County_Park_2010.jpg"
+   }
+  ],
+  "errors": []
+ },
+ "landmine": {
+  "queries": [
+   "landmine press",
+   "landmine row",
+   "landmine"
+  ],
+  "candidates": [
+   {
+    "src": "openverse",
+    "id": "6a680c21-6eaa-43f6-8938-ad982dbf5a8c",
+    "thumb": "https://api.openverse.org/v1/images/6a680c21-6eaa-43f6-8938-ad982dbf5a8c/thumb/",
+    "url": "https://live.staticflickr.com/852/43839326831_0059a3e28a_b.jpg",
+    "title": "Landmine Row",
+    "creator": "personaltrainertoronto",
+    "license": "by 2.0",
+    "landing": "https://www.flickr.com/photos/121183998@N08/43839326831"
+   },
+   {
+    "src": "openverse",
+    "id": "b995cf30-1bc0-4259-9259-df5d2faa85fa",
+    "thumb": "https://api.openverse.org/v1/images/b995cf30-1bc0-4259-9259-df5d2faa85fa/thumb/",
+    "url": "https://live.staticflickr.com/1818/42031012450_1928ea4bc5_b.jpg",
+    "title": "Landmine Row",
+    "creator": "personaltrainertoronto",
+    "license": "by 2.0",
+    "landing": "https://www.flickr.com/photos/121183998@N08/42031012450"
+   },
+   {
+    "src": "openverse",
+    "id": "d5541f5c-450e-489b-90f5-f0e14c6c3b86",
+    "thumb": "https://api.openverse.org/v1/images/d5541f5c-450e-489b-90f5-f0e14c6c3b86/thumb/",
+    "url": "https://live.staticflickr.com/7028/6452411921_bcac95c4ef_b.jpg",
+    "title": "OXFAM IN YORK",
+    "creator": "summonedbyfells",
+    "license": "by 2.0",
+    "landing": "https://www.flickr.com/photos/8521690@N02/6452411921"
+   },
+   {
+    "src": "openverse",
+    "id": "b5389b5e-f725-438d-bc96-73131cf39edb",
+    "thumb": "https://api.openverse.org/v1/images/b5389b5e-f725-438d-bc96-73131cf39edb/thumb/",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Landmine_Bent-Over_Rows.jpg",
+    "title": "Landmine Bent-Over Rows",
+    "creator": "Eric Astrauskas, www.PTinTO.com",
+    "license": "by 2.0",
+    "landing": "https://commons.wikimedia.org/w/index.php?curid=92282281"
+   },
+   {
+    "src": "commons",
+    "id": "File:Azerbaijani civilians killed by Armenian landmines.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Azerbaijani_civilians_killed_by_Armenian_landmines.jpg/330px-Azerbaijani_civilians_killed_by_Armenian_landmines.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Azerbaijani_civilians_killed_by_Armenian_landmines.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Azerbaijani civilians killed by Armenian landmines.jpg",
+    "creator": "Tapd\u0131q F\u0259rhado\u011flu",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:Azerbaijani_civilians_killed_by_Armenian_landmines.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:A Short Explanation of LeBron James Performing a Single Arm Landmine Press.png",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/A_Short_Explanation_of_LeBron_James_Performing_a_Single_Arm_Landmine_Press.png/330px-A_Short_Explanation_of_LeBron_James_Performing_a_Single_Arm_Landmine_Press.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/A_Short_Explanation_of_LeBron_James_Performing_a_Single_Arm_Landmine_Press.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:A Short Explanation of LeBron James Performing a Single Arm Landmine Press.png",
+    "creator": "BoopingIsLegal",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:A_Short_Explanation_of_LeBron_James_Performing_a_Single_Arm_Landmine_Press.png"
+   },
+   {
+    "src": "commons",
+    "id": "File:T\u0259hl\u00fck\u0259lidir, mina!.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/T%C9%99hl%C3%BCk%C9%99lidir%2C_mina%21.jpg/330px-T%C9%99hl%C3%BCk%C9%99lidir%2C_mina%21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/T%C9%99hl%C3%BCk%C9%99lidir%2C_mina%21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:T\u0259hl\u00fck\u0259lidir, mina!.jpg",
+    "creator": "Voice of America",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:T%C9%99hl%C3%BCk%C9%99lidir,_mina!.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Kherson Oblast after Russian occupation (2022-11-16) 01.webp",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Kherson_Oblast_after_Russian_occupation_%282022-11-16%29_01.webp/330px-Kherson_Oblast_after_Russian_occupation_%282022-11-16%29_01.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Kherson_Oblast_after_Russian_occupation_%282022-11-16%29_01.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Kherson Oblast after Russian occupation (2022-11-16) 01.webp",
+    "creator": "Ministry of Internal Affairs of Ukraine",
+    "license": "CC BY 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Kherson_Oblast_after_Russian_occupation_(2022-11-16)_01.webp"
+   },
+   {
+    "src": "commons",
+    "id": "File:Landmine Bent-Over Rows.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Landmine_Bent-Over_Rows.jpg/330px-Landmine_Bent-Over_Rows.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Landmine_Bent-Over_Rows.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Landmine Bent-Over Rows.jpg",
+    "creator": "Eric Astrauskas, www.PTinTO.com",
+    "license": "CC BY 2.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Landmine_Bent-Over_Rows.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Demining in Kharkiv Oblast (2022-11-05) 02.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Demining_in_Kharkiv_Oblast_%282022-11-05%29_02.jpg/330px-Demining_in_Kharkiv_Oblast_%282022-11-05%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Demining_in_Kharkiv_Oblast_%282022-11-05%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Demining in Kharkiv Oblast (2022-11-05) 02.jpg",
+    "creator": "Main Directorate of the State Emergency Service of Ukraine i",
+    "license": "CC BY 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Demining_in_Kharkiv_Oblast_(2022-11-05)_02.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Springminenmodelle 15092010(036).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Springminenmodelle_15092010%28036%29.jpg/330px-Springminenmodelle_15092010%28036%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Springminenmodelle_15092010%28036%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Springminenmodelle 15092010(036).jpg",
+    "creator": "MoserB.\n\nOriginal uploader was MoserB at de.wikipedia",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:Springminenmodelle_15092010(036).jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:\u0411\u043e\u0440\u043e\u0434\u044f\u043d\u043a\u0430 \u0441\u0432\u0456\u0442 \u043f\u0440\u043e\u0434\u043e\u0432\u0436\u0443\u044e\u0442\u044c \u0436\u0430\u0445\u0430\u0442\u0438 \u043d\u0430\u0441\u043b\u0456\u0434\u043a\u0438 \u0440\u043e\u0441\u0456\u0439\u0441\u044c\u043a\u043e\u0457 \u043e\u043a\u0443\u043f\u0430\u0446\u0456\u0457 \u0443 \u043d\u0430\u0441\u0435\u043b\u0435\u043d\u0438\u0445 \u043f\u0443\u043d\u043a\u0442\u0430\u0445 \u043f\u0456\u0434 \u041a\u0438\u0454\u0432\u043e\u043c 65.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/%D0%91%D0%BE%D1%80%D0%BE%D0%B4%D1%8F%D0%BD%D0%BA%D0%B0_%D1%81%D0%B2%D1%96%D1%82_%D0%BF%D1%80%D0%BE%D0%B4%D0%BE%D0%B2%D0%B6%D1%83%D1%8E%D1%82%D1%8C_%D0%B6%D0%B0%D1%85%D0%B0%D1%82%D0%B8_%D0%BD%D0%B0%D1%81%D0%BB%D1%96%D0%B4%D0%BA%D0%B8_%D1%80%D0%BE%D1%81%D1%96%D0%B9%D1%81%D1%8C%D0%BA%D0%BE%D1%97_%D0%BE%D0%BA%D1%83%D0%BF%D0%B0%D1%86%D1%96%D1%97_%D1%83_%D0%BD%D0%B0%D1%81%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D1%85_%D0%BF%D1%83%D0%BD%D0%BA%D1%82%D0%B0%D1%85_%D0%BF%D1%96%D0%B4_%D0%9A%D0%B8%D1%94%D0%B2%D0%BE%D0%BC_65.jpg/330px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/%D0%91%D0%BE%D1%80%D0%BE%D0%B4%D1%8F%D0%BD%D0%BA%D0%B0_%D1%81%D0%B2%D1%96%D1%82_%D0%BF%D1%80%D0%BE%D0%B4%D0%BE%D0%B2%D0%B6%D1%83%D1%8E%D1%82%D1%8C_%D0%B6%D0%B0%D1%85%D0%B0%D1%82%D0%B8_%D0%BD%D0%B0%D1%81%D0%BB%D1%96%D0%B4%D0%BA%D0%B8_%D1%80%D0%BE%D1%81%D1%96%D0%B9%D1%81%D1%8C%D0%BA%D0%BE%D1%97_%D0%BE%D0%BA%D1%83%D0%BF%D0%B0%D1%86%D1%96%D1%97_%D1%83_%D0%BD%D0%B0%D1%81%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D1%85_%D0%BF%D1%83%D0%BD%D0%BA%D1%82%D0%B0%D1%85_%D0%BF%D1%96%D0%B4_%D0%9A%D0%B8%D1%94%D0%B2%D0%BE%D0%BC_65.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:\u0411\u043e\u0440\u043e\u0434\u044f\u043d\u043a\u0430 \u0441\u0432\u0456\u0442 \u043f\u0440\u043e\u0434\u043e\u0432\u0436\u0443\u044e\u0442\u044c \u0436\u0430\u0445\u0430\u0442\u0438 \u043d\u0430\u0441\u043b\u0456\u0434\u043a\u0438 \u0440\u043e\u0441\u0456\u0439\u0441\u044c\u043a\u043e\u0457 \u043e\u043a\u0443\u043f\u0430\u0446\u0456\u0457 \u0443 \u043d\u0430\u0441\u0435\u043b\u0435\u043d\u0438\u0445 \u043f\u0443\u043d\u043a\u0442\u0430\u0445 \u043f\u0456\u0434 \u041a\u0438\u0454\u0432\u043e\u043c 65.jpg",
+    "creator": "\u041a\u041c\u0414\u0410, \u041e\u043b\u0435\u043a\u0441\u0456\u0439 \u0421\u0430\u043c\u0441\u043e\u043d\u043e\u0432",
+    "license": "CC BY 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%BE%D1%80%D0%BE%D0%B4%D1%8F%D0%BD%D0%BA%D0%B0_%D1%81%D0%B2%D1%96%D1%82_%D0%BF%D1%80%D0%BE%D0%B4%D0%BE%D0%B2%D0%B6%D1%83%D1%8E%D1%82%D1%8C_%D0%B6%D0%B0%D1%85%D0%B0%D1%82%D0%B8_%D0%BD%D0%B0%D1%81%D0%BB%D1%96%D0%B4%D0%BA%D0%B8_%D1%80%D0%BE%D1%81%D1%96%D0%B9%D1%81%D1%8C%D0%BA%D0%BE%D1%97_%D0%BE%D0%BA%D1%83%D0%BF%D0%B0%D1%86%D1%96%D1%97_%D1%83_%D0%BD%D0%B0%D1%81%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D1%85_%D0%BF%D1%83%D0%BD%D0%BA%D1%82%D0%B0%D1%85_%D0%BF%D1%96%D0%B4_%D0%9A%D0%B8%D1%94%D0%B2%D0%BE%D0%BC_65.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Latumiina.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Latumiina.jpg/330px-Latumiina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Latumiina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Latumiina.jpg",
+    "creator": "\nO. Hedenstr\u00f6m",
+    "license": "CC BY 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Latumiina.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Kabul landmine museum.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Kabul_landmine_museum.jpg/330px-Kabul_landmine_museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Kabul_landmine_museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Kabul landmine museum.jpg",
+    "creator": "Carl Montgomery",
+    "license": "CC BY 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Kabul_landmine_museum.jpg"
+   }
+  ],
+  "errors": [
+   "ov landmine press: HTTP Error 504: Gateway Timeout"
+  ]
+ },
+ "ghd": {
+  "queries": [
+   "glute ham developer",
+   "GHD",
+   "glute ham raise"
+  ],
+  "candidates": [
+   {
+    "src": "openverse",
+    "id": "23633e45-9312-480d-8753-d305856f838e",
+    "thumb": "https://api.openverse.org/v1/images/23633e45-9312-480d-8753-d305856f838e/thumb/",
+    "url": "https://live.staticflickr.com/8066/8247280152_9b4a82194c_b.jpg",
+    "title": "GHd",
+    "creator": "Symic",
+    "license": "by 2.0",
+    "landing": "https://www.flickr.com/photos/73344134@N00/8247280152"
+   },
+   {
+    "src": "openverse",
+    "id": "1193863c-e28a-4356-8d4e-b35c53bfd9b4",
+    "thumb": "https://api.openverse.org/v1/images/1193863c-e28a-4356-8d4e-b35c53bfd9b4/thumb/",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Aitana_GHD.jpg",
+    "title": "Aitana GHD",
+    "creator": "Juli Carn\u00e9 Martorell",
+    "license": "by 3.0",
+    "landing": "https://commons.wikimedia.org/w/index.php?curid=97933996"
+   },
+   {
+    "src": "openverse",
+    "id": "bbabd932-235e-4696-a3ee-64bacd5400d2",
+    "thumb": "https://api.openverse.org/v1/images/bbabd932-235e-4696-a3ee-64bacd5400d2/thumb/",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Leni_Klum_ghd_2023-01.png",
+    "title": "Leni Klum ghd 2023-01",
+    "creator": "ghd Deutschland & \u00d6sterreich",
+    "license": "by 3.0",
+    "landing": "https://commons.wikimedia.org/w/index.php?curid=154982828"
+   },
+   {
+    "src": "openverse",
+    "id": "648ec2c9-a6b1-4306-8fc0-d6693c806383",
+    "thumb": "https://api.openverse.org/v1/images/648ec2c9-a6b1-4306-8fc0-d6693c806383/thumb/",
+    "url": "https://live.staticflickr.com/2432/4427145286_e72553455a_b.jpg",
+    "title": "Contrefa\u00e7on d'un fer \u00e0 friser ghd",
+    "creator": "PriceMinister",
+    "license": "by 2.0",
+    "landing": "https://www.flickr.com/photos/34477250@N03/4427145286"
+   },
+   {
+    "src": "commons",
+    "id": "File:Glute ham raise.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Glute_ham_raise.jpg/330px-Glute_ham_raise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Glute_ham_raise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Glute ham raise.jpg",
+    "creator": "Iron Tool",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Glute_ham_raise.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:2013 CrossFit Games - Stadium relay.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/2013_CrossFit_Games_-_Stadium_relay.jpg/330px-2013_CrossFit_Games_-_Stadium_relay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/2013_CrossFit_Games_-_Stadium_relay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:2013 CrossFit Games - Stadium relay.jpg",
+    "creator": "Travis Isaacs (photos\u00a0\u00b7 photo sets)",
+    "license": "CC BY 2.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:2013_CrossFit_Games_-_Stadium_relay.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:2013 CrossFit Games, team Stadium Relay event.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/2013_CrossFit_Games%2C_team_Stadium_Relay_event.jpg/330px-2013_CrossFit_Games%2C_team_Stadium_Relay_event.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/2013_CrossFit_Games%2C_team_Stadium_Relay_event.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:2013 CrossFit Games, team Stadium Relay event.jpg",
+    "creator": "Travis Isaacs (photos\u00a0\u00b7 photo sets)",
+    "license": "CC BY 2.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:2013_CrossFit_Games,_team_Stadium_Relay_event.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:U.S. Army Col. Mark Collins, the commander of the 82nd Sustainment Brigade, does an abdominal strength training exercise during a CrossFit workout in the brigade's gym at Fort Bragg, N.C., April 11, 2013 130411-A-QD996-002.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/U.S._Army_Col._Mark_Collins%2C_the_commander_of_the_82nd_Sustainment_Brigade%2C_does_an_abdominal_strength_training_exercise_during_a_CrossFit_workout_in_the_brigade%27s_gym_at_Fort_Bragg%2C_N.C.%2C_April_11%2C_2013_130411-A-QD996-002.jpg/330px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/U.S._Army_Col._Mark_Collins%2C_the_commander_of_the_82nd_Sustainment_Brigade%2C_does_an_abdominal_strength_training_exercise_during_a_CrossFit_workout_in_the_brigade%27s_gym_at_Fort_Bragg%2C_N.C.%2C_April_11%2C_2013_130411-A-QD996-002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:U.S. Army Col. Mark Collins, the commander of the 82nd Sustainment Brigade, does an abdominal strength training exercise during a CrossFit workout in the brigade's gym at Fort Bragg, N.C., April 11, 2013 130411-A-QD996-002.jpg",
+    "creator": "Sgt. Amanda Tucker",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:U.S._Army_Col._Mark_Collins,_the_commander_of_the_82nd_Sustainment_Brigade,_does_an_abdominal_strength_training_exercise_during_a_CrossFit_workout_in_the_brigade%27s_gym_at_Fort_Bragg,_N.C.,_April_11,_2013_130411-A-QD996-002.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:4X-GHD Micha.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/4X-GHD_Micha.jpg/330px-4X-GHD_Micha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/4X-GHD_Micha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:4X-GHD Micha.jpg",
+    "creator": "LLHZ2805",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:4X-GHD_Micha.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Schreder HP-18 4X-GHD at Habonim Israel 27-06-2014.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Schreder_HP-18_4X-GHD_at_Habonim_Israel_27-06-2014.jpg/330px-Schreder_HP-18_4X-GHD_at_Habonim_Israel_27-06-2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Schreder_HP-18_4X-GHD_at_Habonim_Israel_27-06-2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Schreder HP-18 4X-GHD at Habonim Israel 27-06-2014.jpg",
+    "creator": "Oyoyoy",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Schreder_HP-18_4X-GHD_at_Habonim_Israel_27-06-2014.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:GHD Lu\u010dine (7772692454).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/GHD_Lu%C4%8Dine_%287772692454%29.jpg/330px-GHD_Lu%C4%8Dine_%287772692454%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/GHD_Lu%C4%8Dine_%287772692454%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:GHD Lu\u010dine (7772692454).jpg",
+    "creator": "Tit Bona\u010d from Slovenia",
+    "license": "CC BY 2.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:GHD_Lu%C4%8Dine_(7772692454).jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Isuzu Gala GHD, Premium Express of ALPICO Kotsu Tokyo.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Isuzu_Gala_GHD%2C_Premium_Express_of_ALPICO_Kotsu_Tokyo.jpg/330px-Isuzu_Gala_GHD%2C_Premium_Express_of_ALPICO_Kotsu_Tokyo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Isuzu_Gala_GHD%2C_Premium_Express_of_ALPICO_Kotsu_Tokyo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Isuzu Gala GHD, Premium Express of ALPICO Kotsu Tokyo.jpg",
+    "creator": "Mj-bird",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Isuzu_Gala_GHD,_Premium_Express_of_ALPICO_Kotsu_Tokyo.jpg"
+   }
+  ],
+  "errors": [
+   "ov glute ham developer: HTTP Error 504: Gateway Timeout"
+  ]
+ },
+ "cable_station": {
+  "queries": [
+   "cable machine",
+   "cable crossover",
+   "pulley machine"
+  ],
+  "candidates": [
+   {
+    "src": "commons",
+    "id": "File:Chest flies with cable machine - cable crossover flies.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Chest_flies_with_cable_machine_-_cable_crossover_flies.jpg/330px-Chest_flies_with_cable_machine_-_cable_crossover_flies.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Chest_flies_with_cable_machine_-_cable_crossover_flies.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Chest flies with cable machine - cable crossover flies.jpg",
+    "creator": "Nenad Stojkovic",
+    "license": "CC BY 2.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Chest_flies_with_cable_machine_-_cable_crossover_flies.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:CableMachineUprightRow.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/CableMachineUprightRow.JPG/330px-CableMachineUprightRow.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/CableMachineUprightRow.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:CableMachineUprightRow.JPG",
+    "creator": "No machine-readable author provided. GeorgeStepanek assumed ",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:CableMachineUprightRow.JPG"
+   },
+   {
+    "src": "commons",
+    "id": "File:Multifunctional cable and row machines in a gym.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Multifunctional_cable_and_row_machines_in_a_gym.jpg/330px-Multifunctional_cable_and_row_machines_in_a_gym.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Multifunctional_cable_and_row_machines_in_a_gym.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Multifunctional cable and row machines in a gym.jpg",
+    "creator": "San Francisco Foghorn",
+    "license": "CC BY 2.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Multifunctional_cable_and_row_machines_in_a_gym.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Sz\u00e9kesfeh\u00e9rv\u00e1r, Cutler Gym, Combined cable machine.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Sz%C3%A9kesfeh%C3%A9rv%C3%A1r%2C_Cutler_Gym%2C_Combined_cable_machine.jpg/330px-Sz%C3%A9kesfeh%C3%A9rv%C3%A1r%2C_Cutler_Gym%2C_Combined_cable_machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Sz%C3%A9kesfeh%C3%A9rv%C3%A1r%2C_Cutler_Gym%2C_Combined_cable_machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Sz\u00e9kesfeh\u00e9rv\u00e1r, Cutler Gym, Combined cable machine.jpg",
+    "creator": "Teemeah",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Sz%C3%A9kesfeh%C3%A9rv%C3%A1r,_Cutler_Gym,_Combined_cable_machine.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Crossover cable.jpg",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Crossover_cable.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Crossover_cable.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Crossover cable.jpg",
+    "creator": "yasser ammar almasri",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Crossover_cable.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:RJ45-Stecker-ISDN.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/RJ45-Stecker-ISDN.jpg/330px-RJ45-Stecker-ISDN.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/RJ45-Stecker-ISDN.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:RJ45-Stecker-ISDN.jpg",
+    "creator": "Uwe Schw\u00f6bel",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:RJ45-Stecker-ISDN.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Cable-crossover-2.png",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Cable-crossover-2.png/330px-Cable-crossover-2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Cable-crossover-2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Cable-crossover-2.png",
+    "creator": "Everkinetic",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Cable-crossover-2.png"
+   },
+   {
+    "src": "commons",
+    "id": "File:Museummolen De Wachter (Zuidlaren) 22-06-2019. (actm.) 14.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Museummolen_De_Wachter_%28Zuidlaren%29_22-06-2019._%28actm.%29_14.jpg/330px-Museummolen_De_Wachter_%28Zuidlaren%29_22-06-2019._%28actm.%29_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Museummolen_De_Wachter_%28Zuidlaren%29_22-06-2019._%28actm.%29_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Museummolen De Wachter (Zuidlaren) 22-06-2019. (actm.) 14.jpg",
+    "creator": "Agnes Monkelbaan",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Museummolen_De_Wachter_(Zuidlaren)_22-06-2019._(actm.)_14.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Museummolen De Wachter (Zuidlaren) 22-06-2019. (actm.) 18.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Museummolen_De_Wachter_%28Zuidlaren%29_22-06-2019._%28actm.%29_18.jpg/330px-Museummolen_De_Wachter_%28Zuidlaren%29_22-06-2019._%28actm.%29_18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Museummolen_De_Wachter_%28Zuidlaren%29_22-06-2019._%28actm.%29_18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Museummolen De Wachter (Zuidlaren) 22-06-2019. (actm.) 18.jpg",
+    "creator": "Agnes Monkelbaan",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Museummolen_De_Wachter_(Zuidlaren)_22-06-2019._(actm.)_18.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Bada\u00edn - Chorro de Fornos - Polea Iru\u00e9s 02.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Bada%C3%ADn_-_Chorro_de_Fornos_-_Polea_Iru%C3%A9s_02.jpg/330px-Bada%C3%ADn_-_Chorro_de_Fornos_-_Polea_Iru%C3%A9s_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Bada%C3%ADn_-_Chorro_de_Fornos_-_Polea_Iru%C3%A9s_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Bada\u00edn - Chorro de Fornos - Polea Iru\u00e9s 02.jpg",
+    "creator": "Basotxerri",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Bada%C3%ADn_-_Chorro_de_Fornos_-_Polea_Iru%C3%A9s_02.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Simple Machines in Everyday life.png",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Simple_Machines_in_Everyday_life.png/330px-Simple_Machines_in_Everyday_life.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Simple_Machines_in_Everyday_life.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Simple Machines in Everyday life.png",
+    "creator": "Christinelmiller",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Simple_Machines_in_Everyday_life.png"
+   },
+   {
+    "src": "commons",
+    "id": "File:A crewman uses exercise equipment on the missile deck of the nuclear-powered fleet ballistic missile submarine OHIO (SSBN-726). The OHIO, which was built by General Dynamics Corp., - DPLA - c412e41b3a67aaece09b2c41ff5ec1c5.jpeg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/A_crewman_uses_exercise_equipment_on_the_missile_deck_of_the_nuclear-powered_fleet_ballistic_missile_submarine_OHIO_%28SSBN-726%29._The_OHIO%2C_which_was_built_by_General_Dynamics_Corp.%2C_-_DPLA_-_c412e41b3a67aaece09b2c41ff5ec1c5.jpeg/330px-thumbnail.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/A_crewman_uses_exercise_equipment_on_the_missile_deck_of_the_nuclear-powered_fleet_ballistic_missile_submarine_OHIO_%28SSBN-726%29._The_OHIO%2C_which_was_built_by_General_Dynamics_Corp.%2C_-_DPLA_-_c412e41b3a67aaece09b2c41ff5ec1c5.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:A crewman uses exercise equipment on the missile deck of the nuclear-powered fleet ballistic missile submarine OHIO (SSBN-726). The OHIO, which was built by General Dynamics Corp., - DPLA - c412e41b3a67aaece09b2c41ff5ec1c5.jpeg",
+    "creator": "Department of Defense. American Forces Information Service. ",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:A_crewman_uses_exercise_equipment_on_the_missile_deck_of_the_nuclear-powered_fleet_ballistic_missile_submarine_OHIO_(SSBN-726)._The_OHIO,_which_was_built_by_General_Dynamics_Corp.,_-_DPLA_-_c412e41b3a67aaece09b2c41ff5ec1c5.jpeg"
+   },
+   {
+    "src": "commons",
+    "id": "File:CableMachinePushdown.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/CableMachinePushdown.JPG/330px-CableMachinePushdown.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/CableMachinePushdown.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:CableMachinePushdown.JPG",
+    "creator": "No machine-readable author provided. GeorgeStepanek assumed ",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:CableMachinePushdown.JPG"
+   },
+   {
+    "src": "commons",
+    "id": "File:Female training on weight-lifting machine.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Female_training_on_weight-lifting_machine.jpg/330px-Female_training_on_weight-lifting_machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Female_training_on_weight-lifting_machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Female training on weight-lifting machine.jpg",
+    "creator": "Nenad Stojkovic",
+    "license": "CC BY 2.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Female_training_on_weight-lifting_machine.jpg"
+   }
+  ],
+  "errors": [
+   "ov cable machine: HTTP Error 504: Gateway Timeout",
+   "ov cable crossover: HTTP Error 504: Gateway Timeout"
+  ]
+ },
+ "lat_row_combo": {
+  "queries": [
+   "lat pulldown",
+   "pulldown machine",
+   "seated row machine"
+  ],
+  "candidates": [
+   {
+    "src": "openverse",
+    "id": "a57c33b4-4253-4b66-9a68-2b283ec44e10",
+    "thumb": "https://api.openverse.org/v1/images/a57c33b4-4253-4b66-9a68-2b283ec44e10/thumb/",
+    "url": "https://live.staticflickr.com/6009/5998745062_7d2ff4b8d0.jpg",
+    "title": "lat pulldown",
+    "creator": "LookBetterNaked",
+    "license": "by 2.0",
+    "landing": "https://www.flickr.com/photos/64436065@N05/5998745062"
+   },
+   {
+    "src": "openverse",
+    "id": "50f042fd-114e-4bb9-9fb8-d3ac7d3f519d",
+    "thumb": "https://api.openverse.org/v1/images/50f042fd-114e-4bb9-9fb8-d3ac7d3f519d/thumb/",
+    "url": "https://live.staticflickr.com/3226/2945530936_6bed19bf08_b.jpg",
+    "title": "Lat pulldown",
+    "creator": "sportsandsocial",
+    "license": "by 2.0",
+    "landing": "https://www.flickr.com/photos/77574718@N00/2945530936"
+   },
+   {
+    "src": "openverse",
+    "id": "e8a559e8-05cf-4f26-83a3-9f7397fea351",
+    "thumb": "https://api.openverse.org/v1/images/e8a559e8-05cf-4f26-83a3-9f7397fea351/thumb/",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Girl_doing_lat_pulldown_exercise.jpg",
+    "title": "Girl doing lat pulldown exercise",
+    "creator": "Tyler Read",
+    "license": "by 2.0",
+    "landing": "https://commons.wikimedia.org/w/index.php?curid=141589532"
+   },
+   {
+    "src": "openverse",
+    "id": "2aa5a94e-36eb-44db-ad21-1bd8ac8c4f92",
+    "thumb": "https://api.openverse.org/v1/images/2aa5a94e-36eb-44db-ad21-1bd8ac8c4f92/thumb/",
+    "url": "https://live.staticflickr.com/936/42084316540_ed58ccb490_b.jpg",
+    "title": "Lat Pulldowns to Side",
+    "creator": "personaltrainertoronto",
+    "license": "by 2.0",
+    "landing": "https://www.flickr.com/photos/121183998@N08/42084316540"
+   },
+   {
+    "src": "openverse",
+    "id": "1730033f-5ca0-4c9a-81cc-fe02ad2c9db5",
+    "thumb": "https://api.openverse.org/v1/images/1730033f-5ca0-4c9a-81cc-fe02ad2c9db5/thumb/",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Diverging_Lat_Pulldown_Machine.jpg",
+    "title": "Diverging Lat Pulldown Machine",
+    "creator": "Teddyhtsai",
+    "license": "cc0 1.0",
+    "landing": "https://commons.wikimedia.org/w/index.php?curid=154006601"
+   },
+   {
+    "src": "openverse",
+    "id": "36b65348-8750-4f27-a4cc-6358bfb85f06",
+    "thumb": "https://api.openverse.org/v1/images/36b65348-8750-4f27-a4cc-6358bfb85f06/thumb/",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Lat_pulldown_machine_20180112.jpg",
+    "title": "Lat pulldown machine 20180112",
+    "creator": "Santeri Viinam\u00e4ki",
+    "license": "by-sa 4.0",
+    "landing": "https://commons.wikimedia.org/w/index.php?curid=65498355"
+   },
+   {
+    "src": "openverse",
+    "id": "449a95ea-baea-4e1d-8915-c502f4ebdc03",
+    "thumb": "https://api.openverse.org/v1/images/449a95ea-baea-4e1d-8915-c502f4ebdc03/thumb/",
+    "url": "https://pd.w.org/2026/06/2076a27a08b62e392.43116485-2048x1536.jpg",
+    "title": "A boy using a lat pulldown machine at an outdoor public fitness park in Nepal.",
+    "creator": "appealdahal",
+    "license": "cc0 1.0",
+    "landing": "https://wordpress.org/photos/photo/2076a27a08/"
+   },
+   {
+    "src": "openverse",
+    "id": "00da3fa3-1f0b-49a1-9830-a60e3ce1bb31",
+    "thumb": "https://api.openverse.org/v1/images/00da3fa3-1f0b-49a1-9830-a60e3ce1bb31/thumb/",
+    "url": "https://live.staticflickr.com/8195/8079607762_705d88ab67_b.jpg",
+    "title": "Seikei University",
+    "creator": "Dick Thomas Johnson",
+    "license": "by 2.0",
+    "landing": "https://www.flickr.com/photos/31029865@N06/8079607762"
+   },
+   {
+    "src": "commons",
+    "id": "File:PulldownMachineExercise.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/PulldownMachineExercise.JPG/330px-PulldownMachineExercise.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/PulldownMachineExercise.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:PulldownMachineExercise.JPG",
+    "creator": "No machine-readable author provided. GeorgeStepanek assumed ",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:PulldownMachineExercise.JPG"
+   },
+   {
+    "src": "commons",
+    "id": "File:Diverging Lat Pulldown Machine.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Diverging_Lat_Pulldown_Machine.jpg/330px-Diverging_Lat_Pulldown_Machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Diverging_Lat_Pulldown_Machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Diverging Lat Pulldown Machine.jpg",
+    "creator": "Teddyhtsai",
+    "license": "CC0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Diverging_Lat_Pulldown_Machine.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Amer-Lat-Pulldown.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Amer-Lat-Pulldown.jpg/330px-Amer-Lat-Pulldown.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Amer-Lat-Pulldown.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Amer-Lat-Pulldown.jpg",
+    "creator": "Abooyeah",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Amer-Lat-Pulldown.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Girl doing lat pulldown exercise.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Girl_doing_lat_pulldown_exercise.jpg/330px-Girl_doing_lat_pulldown_exercise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Girl_doing_lat_pulldown_exercise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Girl doing lat pulldown exercise.jpg",
+    "creator": "Tyler  Read",
+    "license": "CC BY 2.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Girl_doing_lat_pulldown_exercise.jpg"
+   },
+   {
+    "src": "wger",
+    "id": "392",
+    "thumb": "https://wger.de/media/exercise-images/1127/4942b7c0-6bda-4983-88e5-86547c3d445e.png",
+    "url": "https://wger.de/media/exercise-images/1127/4942b7c0-6bda-4983-88e5-86547c3d445e.png",
+    "title": "Close-grip supinated lat pulldown",
+    "creator": "Franpol",
+    "license": "2",
+    "landing": "https://wger.de/exercise/1127/view-base"
+   },
+   {
+    "src": "commons",
+    "id": "File:Lat pulldown machine 20180112.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Lat_pulldown_machine_20180112.jpg/330px-Lat_pulldown_machine_20180112.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Lat_pulldown_machine_20180112.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Lat pulldown machine 20180112.jpg",
+    "creator": "Santeri Viinam\u00e4ki",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Lat_pulldown_machine_20180112.jpg"
+   }
+  ],
+  "errors": []
+ },
+ "lateral_raise_machine": {
+  "queries": [
+   "lateral raise machine",
+   "deltoid machine",
+   "shoulder machine"
+  ],
+  "candidates": [
+   {
+    "src": "commons",
+    "id": "File:DumbbellLateralRaise.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/DumbbellLateralRaise.JPG/330px-DumbbellLateralRaise.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/DumbbellLateralRaise.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:DumbbellLateralRaise.JPG",
+    "creator": "No machine-readable author provided. GeorgeStepanek assumed ",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:DumbbellLateralRaise.JPG"
+   },
+   {
+    "src": "commons",
+    "id": "File:A descriptive and historical account of hydraulic and other machines for raising water, ancient and modern - with observations on various subjects connected with the mechanic arts- including the (14777701712).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/A_descriptive_and_historical_account_of_hydraulic_and_other_machines_for_raising_water%2C_ancient_and_modern_-_with_observations_on_various_subjects_connected_with_the_mechanic_arts-_including_the_%2814777701712%29.jpg/330px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/A_descriptive_and_historical_account_of_hydraulic_and_other_machines_for_raising_water%2C_ancient_and_modern_-_with_observations_on_various_subjects_connected_with_the_mechanic_arts-_including_the_%2814777701712%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:A descriptive and historical account of hydraulic and other machines for raising water, ancient and modern - with observations on various subjects connected with the mechanic arts- including the (14777701712).jpg",
+    "creator": "Internet Archive Book Images",
+    "license": "No restrictions",
+    "landing": "https://commons.wikimedia.org/wiki/File:A_descriptive_and_historical_account_of_hydraulic_and_other_machines_for_raising_water,_ancient_and_modern_-_with_observations_on_various_subjects_connected_with_the_mechanic_arts-_including_the_(14777701712).jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Early-Medieval Strap-end , Copper-alloy tongue shaped strap-end with lateral linear decoration (FindID 739004).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Early-Medieval_Strap-end_%2C_Copper-alloy_tongue_shaped_strap-end_with_lateral_linear_decoration_%28FindID_739004%29.jpg/330px-Early-Medieval_Strap-end_%2C_Copper-alloy_tongue_shaped_strap-end_with_lateral_linear_decoration_%28FindID_739004%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Early-Medieval_Strap-end_%2C_Copper-alloy_tongue_shaped_strap-end_with_lateral_linear_decoration_%28FindID_739004%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Early-Medieval Strap-end , Copper-alloy tongue shaped strap-end with lateral linear decoration (FindID 739004).jpg",
+    "creator": "\nCambridgeshire County Council, Helen Fowler, 2015-09-03 16:",
+    "license": "CC BY 2.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Early-Medieval_Strap-end_,_Copper-alloy_tongue_shaped_strap-end_with_lateral_linear_decoration_(FindID_739004).jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Buoy arrival DVIDS1089541.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Buoy_arrival_DVIDS1089541.jpg/330px-Buoy_arrival_DVIDS1089541.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Buoy_arrival_DVIDS1089541.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Buoy arrival DVIDS1089541.jpg",
+    "creator": "Petty Officer 2nd Class George Degener",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:Buoy_arrival_DVIDS1089541.jpg"
+   },
+   {
+    "src": "wger",
+    "id": "592",
+    "thumb": "https://wger.de/media/exercise-images/1654/aa724a58-b3b5-4522-b278-1155416236a5.jpg",
+    "url": "https://wger.de/media/exercise-images/1654/aa724a58-b3b5-4522-b278-1155416236a5.jpg",
+    "title": "Machine Lateral Raise",
+    "creator": "roneydya",
+    "license": "Lateral wise",
+    "landing": "https://wger.de/exercise/1654/view-base"
+   },
+   {
+    "src": "wger",
+    "id": "606",
+    "thumb": "https://wger.de/media/exercise-images/1744/cb9263c4-39fc-4261-8d30-a5d6d57841c1.jpg",
+    "url": "https://wger.de/media/exercise-images/1744/cb9263c4-39fc-4261-8d30-a5d6d57841c1.jpg",
+    "title": "Machine Side Lateral Raises",
+    "creator": "",
+    "license": "Elevacion lateral en maquina",
+    "landing": "https://wger.de/exercise/1744/view-base"
+   },
+   {
+    "src": "commons",
+    "id": "File:Smith-machine-rear-deltoid-row-1.png",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Smith-machine-rear-deltoid-row-1.png/330px-Smith-machine-rear-deltoid-row-1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Smith-machine-rear-deltoid-row-1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Smith-machine-rear-deltoid-row-1.png",
+    "creator": "Everkinetic",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Smith-machine-rear-deltoid-row-1.png"
+   },
+   {
+    "src": "commons",
+    "id": "File:Smith-machine-rear-deltoid-row-2.png",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Smith-machine-rear-deltoid-row-2.png/330px-Smith-machine-rear-deltoid-row-2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Smith-machine-rear-deltoid-row-2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Smith-machine-rear-deltoid-row-2.png",
+    "creator": "Everkinetic",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Smith-machine-rear-deltoid-row-2.png"
+   },
+   {
+    "src": "commons",
+    "id": "File:Hypocycloid-01.gif",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/86/Hypocycloid-01.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Hypocycloid-01.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Hypocycloid-01.gif",
+    "creator": "No machine-readable author provided. Doctormatt assumed (bas",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:Hypocycloid-01.gif"
+   },
+   {
+    "src": "commons",
+    "id": "File:Shoulder Fly Machine.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Shoulder_Fly_Machine.jpg/330px-Shoulder_Fly_Machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Shoulder_Fly_Machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Shoulder Fly Machine.jpg",
+    "creator": "Aliva Sahoo",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Shoulder_Fly_Machine.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Ballast Cleaner171.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Ballast_Cleaner171.jpg/330px-Ballast_Cleaner171.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Ballast_Cleaner171.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Ballast Cleaner171.jpg",
+    "creator": "Golf Bravo",
+    "license": "Attribution",
+    "landing": "https://commons.wikimedia.org/wiki/File:Ballast_Cleaner171.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:TOBU railway's Ballast sweeper.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/TOBU_railway%27s_Ballast_sweeper.jpg/330px-TOBU_railway%27s_Ballast_sweeper.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/31/TOBU_railway%27s_Ballast_sweeper.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:TOBU railway's Ballast sweeper.jpg",
+    "creator": "Bassabassa",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:TOBU_railway%27s_Ballast_sweeper.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:World War I Machine Gun Corps Shoulder Title Derivate.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/World_War_I_Machine_Gun_Corps_Shoulder_Title_Derivate.jpg/330px-World_War_I_Machine_Gun_Corps_Shoulder_Title_Derivate.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/World_War_I_Machine_Gun_Corps_Shoulder_Title_Derivate.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:World War I Machine Gun Corps Shoulder Title Derivate.jpg",
+    "creator": "Unknown authorUnknown author.\n\nFile:World_War_I_Machine_Gun_",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:World_War_I_Machine_Gun_Corps_Shoulder_Title_Derivate.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:General Railway Pictures 2014 08.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/General_Railway_Pictures_2014_08.jpg/330px-General_Railway_Pictures_2014_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/General_Railway_Pictures_2014_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:General Railway Pictures 2014 08.jpg",
+    "creator": "The Basingstoker",
+    "license": "CC BY-SA 2.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:General_Railway_Pictures_2014_08.jpg"
+   }
+  ],
+  "errors": [
+   "ov lateral raise machine: HTTP Error 504: Gateway Timeout",
+   "ov deltoid machine: HTTP Error 504: Gateway Timeout"
+  ]
+ },
+ "row_machine": {
+  "queries": [
+   "seated row",
+   "row machine",
+   "rowing machine gym"
+  ],
+  "candidates": [
+   {
+    "src": "openverse",
+    "id": "276f0427-0dd2-412d-8404-9506cf5d2adf",
+    "thumb": "https://api.openverse.org/v1/images/276f0427-0dd2-412d-8404-9506cf5d2adf/thumb/",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Cable-seated-rows-1.png",
+    "title": "Cable-seated-rows-1",
+    "creator": "Everkinetic",
+    "license": "by-sa 3.0",
+    "landing": "https://commons.wikimedia.org/w/index.php?curid=11927092"
+   },
+   {
+    "src": "openverse",
+    "id": "590e4dfd-0ca8-4c29-97e7-f82b9edfcc24",
+    "thumb": "https://api.openverse.org/v1/images/590e4dfd-0ca8-4c29-97e7-f82b9edfcc24/thumb/",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Cable-seated-rows-2.png",
+    "title": "Cable-seated-rows-2",
+    "creator": "Everkinetic",
+    "license": "by-sa 3.0",
+    "landing": "https://commons.wikimedia.org/w/index.php?curid=11927095"
+   },
+   {
+    "src": "openverse",
+    "id": "e827e25a-f61a-4491-b4ab-8dc57a28324c",
+    "thumb": "https://api.openverse.org/v1/images/e827e25a-f61a-4491-b4ab-8dc57a28324c/thumb/",
+    "url": "https://live.staticflickr.com/3209/2367810978_8b0442c701_b.jpg",
+    "title": "onefatman seated row",
+    "creator": "One-Fat-Man",
+    "license": "by 2.0",
+    "landing": "https://www.flickr.com/photos/86175259@N00/2367810978"
+   },
+   {
+    "src": "openverse",
+    "id": "4fe0de70-dab5-4ed4-a410-111ded7d6922",
+    "thumb": "https://api.openverse.org/v1/images/4fe0de70-dab5-4ed4-a410-111ded7d6922/thumb/",
+    "url": "https://live.staticflickr.com/7488/15989856299_e52e8474a6_b.jpg",
+    "title": "Seating rows in Great Theatre",
+    "creator": "piet theisohn",
+    "license": "by 2.0",
+    "landing": "https://www.flickr.com/photos/46884728@N06/15989856299"
+   },
+   {
+    "src": "openverse",
+    "id": "d4a136ed-c2ca-4193-a88d-2748083fc105",
+    "thumb": "https://api.openverse.org/v1/images/d4a136ed-c2ca-4193-a88d-2748083fc105/thumb/",
+    "url": "https://live.staticflickr.com/7275/6952839060_17642b470a_b.jpg",
+    "title": "Rowing Machine",
+    "creator": "freyafit",
+    "license": "by 2.0",
+    "landing": "https://www.flickr.com/photos/72797849@N03/6952839060"
+   },
+   {
+    "src": "openverse",
+    "id": "7c400aba-5aa1-4e3c-952a-0d4c1e26a010",
+    "thumb": "https://api.openverse.org/v1/images/7c400aba-5aa1-4e3c-952a-0d4c1e26a010/thumb/",
+    "url": "https://live.staticflickr.com/3922/14639089683_5a48a68176.jpg",
+    "title": "St Luke's primary - rowing machine",
+    "creator": "1010 Climate Action",
+    "license": "by 2.0",
+    "landing": "https://www.flickr.com/photos/39570195@N08/14639089683"
+   },
+   {
+    "src": "openverse",
+    "id": "b09d38b8-fc3b-45c4-b2b8-8b451e42ce2e",
+    "thumb": "https://api.openverse.org/v1/images/b09d38b8-fc3b-45c4-b2b8-8b451e42ce2e/thumb/",
+    "url": "https://live.staticflickr.com/6183/6125532319_6e0710047a_b.jpg",
+    "title": "Karyn Marshall on the row machine",
+    "creator": "Anthony Topper",
+    "license": "by 2.0",
+    "landing": "https://www.flickr.com/photos/61143979@N00/6125532319"
+   },
+   {
+    "src": "openverse",
+    "id": "19c6b7fb-d066-44b6-b509-1ea99bc100a3",
+    "thumb": "https://api.openverse.org/v1/images/19c6b7fb-d066-44b6-b509-1ea99bc100a3/thumb/",
+    "url": "https://live.staticflickr.com/7090/7261251634_cfdc5eede2_b.jpg",
+    "title": "Originally 112GBP rowing machine",
+    "creator": "Kai Hendry",
+    "license": "by 2.0",
+    "landing": "https://www.flickr.com/photos/16105436@N00/7261251634"
+   },
+   {
+    "src": "commons",
+    "id": "File:Olympic Stadium Munich - Rows of Seats, April 2019 -04.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Olympic_Stadium_Munich_-_Rows_of_Seats%2C_April_2019_-04.jpg/330px-Olympic_Stadium_Munich_-_Rows_of_Seats%2C_April_2019_-04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Olympic_Stadium_Munich_-_Rows_of_Seats%2C_April_2019_-04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Olympic Stadium Munich - Rows of Seats, April 2019 -04.jpg",
+    "creator": "Martin Falbisoner",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Olympic_Stadium_Munich_-_Rows_of_Seats,_April_2019_-04.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Multiple rows of golden statues of the Buddha seated with flowers, at Wat Phou Salao, Pakse, Laos.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Multiple_rows_of_golden_statues_of_the_Buddha_seated_with_flowers%2C_at_Wat_Phou_Salao%2C_Pakse%2C_Laos.jpg/330px-Multiple_rows_of_golden_statues_of_the_Buddha_seated_with_flowers%2C_at_Wat_Phou_Salao%2C_Pakse%2C_Laos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Multiple_rows_of_golden_statues_of_the_Buddha_seated_with_flowers%2C_at_Wat_Phou_Salao%2C_Pakse%2C_Laos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Multiple rows of golden statues of the Buddha seated with flowers, at Wat Phou Salao, Pakse, Laos.jpg",
+    "creator": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Multiple_rows_of_golden_statues_of_the_Buddha_seated_with_flowers,_at_Wat_Phou_Salao,_Pakse,_Laos.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Cable-seated-rows-1.png",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Cable-seated-rows-1.png/330px-Cable-seated-rows-1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Cable-seated-rows-1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Cable-seated-rows-1.png",
+    "creator": "Everkinetic",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Cable-seated-rows-1.png"
+   },
+   {
+    "src": "commons",
+    "id": "File:Cable-seated-rows-2.png",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Cable-seated-rows-2.png/330px-Cable-seated-rows-2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Cable-seated-rows-2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Cable-seated-rows-2.png",
+    "creator": "Everkinetic",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Cable-seated-rows-2.png"
+   },
+   {
+    "src": "wger",
+    "id": "563",
+    "thumb": "https://wger.de/media/exercise-images/512/b938437e-ff00-4679-9036-acb41bb28bbd.png",
+    "url": "https://wger.de/media/exercise-images/512/b938437e-ff00-4679-9036-acb41bb28bbd.png",
+    "title": "Rowing seated, narrow grip",
+    "creator": "",
+    "license": "2",
+    "landing": "https://wger.de/exercise/512/view-base"
+   },
+   {
+    "src": "wger",
+    "id": "370",
+    "thumb": "https://wger.de/media/exercise-images/1117/2555c4c3-a84d-47db-b83b-cbf721f12e45.png",
+    "url": "https://wger.de/media/exercise-images/1117/2555c4c3-a84d-47db-b83b-cbf721f12e45.png",
+    "title": "Seated Cable Row",
+    "creator": "Franpol",
+    "license": "2",
+    "landing": "https://wger.de/exercise/1117/view-base"
+   }
+  ],
+  "errors": []
+ },
+ "pullover_machine": {
+  "queries": [
+   "pullover machine",
+   "Nautilus pullover",
+   "pullover"
+  ],
+  "candidates": [
+   {
+    "src": "commons",
+    "id": "File:Pullover (AM 1982.276-7).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Pullover_%28AM_1982.276-7%29.jpg/330px-Pullover_%28AM_1982.276-7%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Pullover_%28AM_1982.276-7%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Pullover (AM 1982.276-7).jpg",
+    "creator": "",
+    "license": "CC BY 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Pullover_(AM_1982.276-7).jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Pullover (AM 1982.276-3).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Pullover_%28AM_1982.276-3%29.jpg/330px-Pullover_%28AM_1982.276-3%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Pullover_%28AM_1982.276-3%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Pullover (AM 1982.276-3).jpg",
+    "creator": "",
+    "license": "CC BY 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Pullover_(AM_1982.276-3).jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Pullover (AM 1982.276-1).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Pullover_%28AM_1982.276-1%29.jpg/330px-Pullover_%28AM_1982.276-1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Pullover_%28AM_1982.276-1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Pullover (AM 1982.276-1).jpg",
+    "creator": "",
+    "license": "CC BY 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Pullover_(AM_1982.276-1).jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Pullover (AM 1982.276-6).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Pullover_%28AM_1982.276-6%29.jpg/330px-Pullover_%28AM_1982.276-6%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Pullover_%28AM_1982.276-6%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Pullover (AM 1982.276-6).jpg",
+    "creator": "",
+    "license": "CC BY 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Pullover_(AM_1982.276-6).jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Cricket pullover 02.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Cricket_pullover_02.jpg/330px-Cricket_pullover_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Cricket_pullover_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Cricket pullover 02.jpg",
+    "creator": "Acabashi",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Cricket_pullover_02.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Cricket pullover 01.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Cricket_pullover_01.jpg/330px-Cricket_pullover_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Cricket_pullover_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Cricket pullover 01.jpg",
+    "creator": "Acabashi",
+    "license": "CC BY-SA 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Cricket_pullover_01.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Pullover.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Pullover.jpg/330px-Pullover.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Pullover.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Pullover.jpg",
+    "creator": "\nDavid Ring",
+    "license": "CC0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Pullover.jpg"
+   },
+   {
+    "src": "wger",
+    "id": "682",
+    "thumb": "https://wger.de/media/exercise-images/161/b9b1803e-2817-40bf-8ac7-e398ca86d8b4.png",
+    "url": "https://wger.de/media/exercise-images/161/b9b1803e-2817-40bf-8ac7-e398ca86d8b4.png",
+    "title": "Cross-Bench Dumbbell Pullovers",
+    "creator": "",
+    "license": "2",
+    "landing": "https://wger.de/exercise/161/view-base"
+   },
+   {
+    "src": "wger",
+    "id": "403",
+    "thumb": "https://wger.de/media/exercise-images/1137/42f22229-c0a0-4bfc-aca6-66fe5e1ab10d.PNG",
+    "url": "https://wger.de/media/exercise-images/1137/42f22229-c0a0-4bfc-aca6-66fe5e1ab10d.PNG",
+    "title": "High-pulley pullover",
+    "creator": "Franpol",
+    "license": "2",
+    "landing": "https://wger.de/exercise/1137/view-base"
+   },
+   {
+    "src": "wger",
+    "id": "574",
+    "thumb": "https://wger.de/media/exercise-images/1634/9a4704d3-1b25-43e3-b244-3885f4d3db87.png",
+    "url": "https://wger.de/media/exercise-images/1634/9a4704d3-1b25-43e3-b244-3885f4d3db87.png",
+    "title": "Rope Pullover/row",
+    "creator": "Rottekongen",
+    "license": "cable pullover/row",
+    "landing": "https://wger.de/exercise/1634/view-base"
+   }
+  ],
+  "errors": [
+   "ov pullover machine: HTTP Error 504: Gateway Timeout"
+  ]
+ },
+ "shrug_machine": {
+  "queries": [
+   "shrug machine",
+   "shrugs",
+   "shoulder shrug"
+  ],
+  "candidates": [
+   {
+    "src": "openverse",
+    "id": "c4073aa4-1f80-4fee-97bf-75421146f758",
+    "thumb": "https://api.openverse.org/v1/images/c4073aa4-1f80-4fee-97bf-75421146f758/thumb/",
+    "url": "https://live.staticflickr.com/4116/4819661066_c618c4e0ff_b.jpg",
+    "title": "Shrug",
+    "creator": "Aine D",
+    "license": "by-sa 2.0",
+    "landing": "https://www.flickr.com/photos/48600087038@N01/4819661066"
+   },
+   {
+    "src": "openverse",
+    "id": "822802ef-a9d4-47b7-8ccc-364c7efdd17b",
+    "thumb": "https://api.openverse.org/v1/images/822802ef-a9d4-47b7-8ccc-364c7efdd17b/thumb/",
+    "url": "https://live.staticflickr.com/2612/4142467613_2ee2559fef_b.jpg",
+    "title": "Shrug",
+    "creator": "jetalone",
+    "license": "by 2.0",
+    "landing": "https://www.flickr.com/photos/92203585@N00/4142467613"
+   },
+   {
+    "src": "openverse",
+    "id": "d1f0b4c2-ffec-4868-a53d-b4d319f51bcc",
+    "thumb": "https://api.openverse.org/v1/images/d1f0b4c2-ffec-4868-a53d-b4d319f51bcc/thumb/",
+    "url": "https://live.staticflickr.com/5122/5351474849_8e981ed568_b.jpg",
+    "title": "Next up on the reading list... Atlas Shrugged by Ayn Rand",
+    "creator": "bnpositive",
+    "license": "by-sa 2.0",
+    "landing": "https://www.flickr.com/photos/74089168@N00/5351474849"
+   },
+   {
+    "src": "openverse",
+    "id": "2ecf4138-1397-4ae6-a82f-62ed8eea0280",
+    "thumb": "https://api.openverse.org/v1/images/2ecf4138-1397-4ae6-a82f-62ed8eea0280/thumb/",
+    "url": "https://live.staticflickr.com/3550/3435074666_f5183b9414_b.jpg",
+    "title": "Shrug Front",
+    "creator": "mamamusings",
+    "license": "by-sa 2.0",
+    "landing": "https://www.flickr.com/photos/30281826058@N01/3435074666"
+   },
+   {
+    "src": "commons",
+    "id": "File:Smith-machine-shrugs-2.png",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Smith-machine-shrugs-2.png/330px-Smith-machine-shrugs-2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Smith-machine-shrugs-2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Smith-machine-shrugs-2.png",
+    "creator": "Everkinetic",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Smith-machine-shrugs-2.png"
+   },
+   {
+    "src": "commons",
+    "id": "File:Smith-machine-shrugs-1.png",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Smith-machine-shrugs-1.png/330px-Smith-machine-shrugs-1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Smith-machine-shrugs-1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Smith-machine-shrugs-1.png",
+    "creator": "Everkinetic",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Smith-machine-shrugs-1.png"
+   },
+   {
+    "src": "commons",
+    "id": "File:Pride and shrugging in Darwin's Expression of the Emotions... Wellcome L0049536.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Pride_and_shrugging_in_Darwin%27s_Expression_of_the_Emotions..._Wellcome_L0049536.jpg/330px-Pride_and_shrugging_in_Darwin%27s_Expression_of_the_Emotions..._Wellcome_L0049536.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Pride_and_shrugging_in_Darwin%27s_Expression_of_the_Emotions..._Wellcome_L0049536.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Pride and shrugging in Darwin's Expression of the Emotions... Wellcome L0049536.jpg",
+    "creator": "",
+    "license": "CC BY 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Pride_and_shrugging_in_Darwin%27s_Expression_of_the_Emotions..._Wellcome_L0049536.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Shrugging eagle.jpg",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Shrugging_eagle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Shrugging_eagle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Shrugging eagle.jpg",
+    "creator": "No machine-readable author provided. NorteXiv14 assumed (bas",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Shrugging_eagle.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Kunert Beauty 7 tights in the colour candy and red lace shrug used as seductive pieces of lingerie on a black leather couch - landscape.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Kunert_Beauty_7_tights_in_the_colour_candy_and_red_lace_shrug_used_as_seductive_pieces_of_lingerie_on_a_black_leather_couch_-_landscape.jpg/330px-Kunert_Beauty_7_tights_in_the_colour_candy_and_red_lace_shrug_used_as_seductive_pieces_of_lingerie_on_a_black_leather_couch_-_landscape.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Kunert_Beauty_7_tights_in_the_colour_candy_and_red_lace_shrug_used_as_seductive_pieces_of_lingerie_on_a_black_leather_couch_-_landscape.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Kunert Beauty 7 tights in the colour candy and red lace shrug used as seductive pieces of lingerie on a black leather couch - landscape.jpg",
+    "creator": "Tobias ToMar Maier",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Kunert_Beauty_7_tights_in_the_colour_candy_and_red_lace_shrug_used_as_seductive_pieces_of_lingerie_on_a_black_leather_couch_-_landscape.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Kunert Beauty 7 tights in the colour candy and red lace shrug used as seductive pieces of lingerie on a black leather couch.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Kunert_Beauty_7_tights_in_the_colour_candy_and_red_lace_shrug_used_as_seductive_pieces_of_lingerie_on_a_black_leather_couch.jpg/330px-Kunert_Beauty_7_tights_in_the_colour_candy_and_red_lace_shrug_used_as_seductive_pieces_of_lingerie_on_a_black_leather_couch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Kunert_Beauty_7_tights_in_the_colour_candy_and_red_lace_shrug_used_as_seductive_pieces_of_lingerie_on_a_black_leather_couch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Kunert Beauty 7 tights in the colour candy and red lace shrug used as seductive pieces of lingerie on a black leather couch.jpg",
+    "creator": "Tobias ToMar Maier",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Kunert_Beauty_7_tights_in_the_colour_candy_and_red_lace_shrug_used_as_seductive_pieces_of_lingerie_on_a_black_leather_couch.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Wolford Fatal dress in black over Kunert Beauty 7 tights in the colour candy with a red lace shrug.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Wolford_Fatal_dress_in_black_over_Kunert_Beauty_7_tights_in_the_colour_candy_with_a_red_lace_shrug.jpg/330px-Wolford_Fatal_dress_in_black_over_Kunert_Beauty_7_tights_in_the_colour_candy_with_a_red_lace_shrug.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Wolford_Fatal_dress_in_black_over_Kunert_Beauty_7_tights_in_the_colour_candy_with_a_red_lace_shrug.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Wolford Fatal dress in black over Kunert Beauty 7 tights in the colour candy with a red lace shrug.jpg",
+    "creator": "Tobias ToMar Maier",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Wolford_Fatal_dress_in_black_over_Kunert_Beauty_7_tights_in_the_colour_candy_with_a_red_lace_shrug.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Shrug.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Shrug.jpg/330px-Shrug.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Shrug.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Shrug.jpg",
+    "creator": "User:Dazzledog",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:Shrug.jpg"
+   },
+   {
+    "src": "wger",
+    "id": "43",
+    "thumb": "https://wger.de/media/exercise-images/150/Barbell-shrugs-1.png",
+    "url": "https://wger.de/media/exercise-images/150/Barbell-shrugs-1.png",
+    "title": "Shrugs, Barbells",
+    "creator": "Everkinetic",
+    "license": "1",
+    "landing": "https://wger.de/exercise/571/view-base"
+   },
+   {
+    "src": "wger",
+    "id": "44",
+    "thumb": "https://wger.de/media/exercise-images/150/Barbell-shrugs-2.png",
+    "url": "https://wger.de/media/exercise-images/150/Barbell-shrugs-2.png",
+    "title": "Shrugs, Barbells",
+    "creator": "Everkinetic",
+    "license": "1",
+    "landing": "https://wger.de/exercise/571/view-base"
+   }
+  ],
+  "errors": [
+   "ov shrug machine: HTTP Error 504: Gateway Timeout"
+  ]
+ },
+ "ab_crunch_machine": {
+  "queries": [
+   "abdominal machine",
+   "ab crunch machine",
+   "abdominal crunch"
+  ],
+  "candidates": [
+   {
+    "src": "commons",
+    "id": "File:Abdominal Ultrasound Imaging in Navi Mumbai.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Abdominal_Ultrasound_Imaging_in_Navi_Mumbai.jpg/330px-Abdominal_Ultrasound_Imaging_in_Navi_Mumbai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Abdominal_Ultrasound_Imaging_in_Navi_Mumbai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Abdominal Ultrasound Imaging in Navi Mumbai.jpg",
+    "creator": "Goleisureintl",
+    "license": "CC BY 4.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Abdominal_Ultrasound_Imaging_in_Navi_Mumbai.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Abdominal tattoo is getting real.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Abdominal_tattoo_is_getting_real.jpg/330px-Abdominal_tattoo_is_getting_real.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Abdominal_tattoo_is_getting_real.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Abdominal tattoo is getting real.jpg",
+    "creator": "Travis Isaacs",
+    "license": "CC BY 2.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Abdominal_tattoo_is_getting_real.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Corset abdominal(EtablissemntFarcy etOppenheim).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Corset_abdominal%28EtablissemntFarcy_etOppenheim%29.jpg/330px-Corset_abdominal%28EtablissemntFarcy_etOppenheim%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Corset_abdominal%28EtablissemntFarcy_etOppenheim%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Corset abdominal(EtablissemntFarcy etOppenheim).jpg",
+    "creator": "",
+    "license": "Public domain",
+    "landing": "https://commons.wikimedia.org/wiki/File:Corset_abdominal(EtablissemntFarcy_etOppenheim).jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Abdominal Prop MET 62421.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Abdominal_Prop_MET_62421.jpg/330px-Abdominal_Prop_MET_62421.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Abdominal_Prop_MET_62421.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Abdominal Prop MET 62421.jpg",
+    "creator": "",
+    "license": "CC0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Abdominal_Prop_MET_62421.jpg"
+   },
+   {
+    "src": "commons",
+    "id": "File:Crunches-2.png",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Crunches-2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Crunches-2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Crunches-2.png",
+    "creator": "Everkinetic",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Crunches-2.png"
+   },
+   {
+    "src": "commons",
+    "id": "File:Stability-ball-abdominal-crunch-2.gif",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Stability-ball-abdominal-crunch-2.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Stability-ball-abdominal-crunch-2.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Stability-ball-abdominal-crunch-2.gif",
+    "creator": "Everkinetic",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Stability-ball-abdominal-crunch-2.gif"
+   },
+   {
+    "src": "commons",
+    "id": "File:Stability-ball-abdominal-crunch-1.gif",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/db/Stability-ball-abdominal-crunch-1.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Stability-ball-abdominal-crunch-1.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Stability-ball-abdominal-crunch-1.gif",
+    "creator": "Everkinetic",
+    "license": "CC BY-SA 3.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Stability-ball-abdominal-crunch-1.gif"
+   },
+   {
+    "src": "commons",
+    "id": "File:Stability ball ab crunch exercise.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Stability_ball_ab_crunch_exercise.jpg/330px-Stability_ball_ab_crunch_exercise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Stability_ball_ab_crunch_exercise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Stability ball ab crunch exercise.jpg",
+    "creator": "PTPioneer",
+    "license": "CC BY 2.0",
+    "landing": "https://commons.wikimedia.org/wiki/File:Stability_ball_ab_crunch_exercise.jpg"
+   }
+  ],
+  "errors": [
+   "ov abdominal machine: HTTP Error 504: Gateway Timeout"
+  ]
+ }
+}
