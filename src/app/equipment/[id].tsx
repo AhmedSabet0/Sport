@@ -16,7 +16,7 @@ import { EQUIPMENT_CATEGORIES, MUSCLES, labelize, type EquipmentCategory, type M
 import { useAction, useDb, useFocusQuery } from '../../lib/hooks';
 import { deletePhoto } from '../../lib/images';
 import { openHowToVideo, openImageSearch } from '../../lib/links';
-import { EquipmentPicture } from '../../ui/EquipmentPicture';
+import { MachinePicture } from '../../ui/MachinePicture';
 import {
   Button,
   Card,
@@ -158,7 +158,7 @@ function EquipmentDetail({ id }: { id: number }) {
       {equipment.photoUri ? (
         <Image source={{ uri: equipment.photoUri }} style={{ width: '100%', aspectRatio: 4 / 3, borderRadius: radius.lg }} />
       ) : (
-        <EquipmentPicture catalogKey={equipment.catalogKey} category={equipment.category} height={190} />
+        <MachinePicture catalogKey={equipment.catalogKey} category={equipment.category} height={230} />
       )}
       <Button
         title="See real photos"

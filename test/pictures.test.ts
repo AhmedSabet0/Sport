@@ -1,15 +1,20 @@
+import { selectPictureTargets } from '../scripts/pictures-lib';
 import { EQUIPMENT_CATALOG } from '../src/domain/catalog';
 import { EQUIPMENT_CATEGORIES } from '../src/domain/types';
 import { howToVideoUrl, imageSearchUrl } from '../src/lib/links';
 import { PICTURE_KEYS, equipmentPicture, hasPicture } from '../src/ui/illustrations/equipment';
+import { MACHINE_IMAGES } from '../src/ui/machineImages';
 
 jest.mock('react-native', () => ({ Linking: { openURL: jest.fn() } }));
 
 describe('equipment pictures', () => {
-  it('has a drawing for every checklist machine and nothing extra', () => {
-    const missing = EQUIPMENT_CATALOG.filter((i) => !hasPicture(i.key)).map((i) => i.key);
-    expect(missing).toEqual([]);
-    expect(PICTURE_KEYS.sort()).toEqual(EQUIPMENT_CATALOG.map((i) => i.key).sort());
+  it('only draws machines that exist, and every machine has at least a category picture', () => {
+    const keys = new Set(EQUIPMENT_CATALOG.map((i) => i.key));
+    expect(PICTURE_KEYS.filter((k) => !keys.has(k))).toEqual([]);
+    expect(PICTURE_KEYS.length).toBeGreaterThanOrEqual(46);
+    for (const item of EQUIPMENT_CATALOG) {
+      expect(hasPicture(item.key) || equipmentPicture(null, item.category) !== null).toBe(true);
+    }
   });
 
   it('produces clean, self-contained SVG markup', () => {
@@ -39,5 +44,22 @@ describe('help links', () => {
     expect(howToVideoUrl('Lat Pulldown')).toBe(
       'https://www.youtube.com/results?search_query=Lat%20Pulldown%20exercise%20proper%20form',
     );
+  });
+});
+
+describe('bundled machine pictures', () => {
+  it('only bundles pictures for real checklist machines', () => {
+    const keys = new Set(EQUIPMENT_CATALOG.map((i) => i.key));
+    expect(Object.keys(MACHINE_IMAGES).filter((k) => !keys.has(k))).toEqual([]);
+    expect(Object.keys(MACHINE_IMAGES).length).toBeGreaterThanOrEqual(38);
+  });
+
+  it('picks which machines still need an AI picture', () => {
+    const items = [{ key: 'a' }, { key: 'b' }, { key: 'c' }, { key: 'd' }];
+    const files = ['a.line.png', 'b.ai.jpg', 'c.line.png', 'c.ai.jpg', 'request.json'];
+    expect(selectPictureTargets(items, files, 'missing').map((i) => i.key)).toEqual(['d']);
+    expect(selectPictureTargets(items, files, 'replace-drawings').map((i) => i.key)).toEqual(['a', 'd']);
+    expect(selectPictureTargets(items, files, 'all')).toHaveLength(4);
+    expect(selectPictureTargets(items, files, 'keys', ['c', 'zzz']).map((i) => i.key)).toEqual(['c']);
   });
 });

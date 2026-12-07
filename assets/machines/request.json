@@ -1,0 +1,6 @@
+{
+  "scope": "missing",
+  "keys": [],
+  "model": "google/gemini-3.1-flash-image",
+  "note": "Pushing a change to this file runs the 'Machine pictures' workflow. scope: missing | replace-drawings | all | keys"
+}

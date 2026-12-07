@@ -11,7 +11,7 @@ API key, so you can pick any model.
 
 | Feature | How |
 | --- | --- |
-| **Gym checklist** | No photos needed: the app shows 46 common machines one by one, each with a placard-style drawing (a person using it, the trained muscle in green) and a short “how to recognize it”, plus a *See real photos* link. You answer “I have it” / “Don’t have”; answers can be changed any time. |
+| **Gym checklist** | No photos needed: 90 common machines shown one by one with a picture of someone using it (line drawing or AI picture bundled in the app), a short “how to recognize it” and a *See real photos* link. Answer “I have it” / “Don’t have”; answers can be changed any time. |
 | **Label scan** | A machine that is not in the checklist? Photograph its sticker, brand plate or instruction placard; a vision model reads it and adds the machine with its exercises. Matches to checklist items are merged, not duplicated. You can also photograph the whole machine. |
 | **Workout of the day** | Press Start, pick a focus (Push, Pull, Legs, Chest/bench day, Back, Shoulders, Full arm, Upper, Lower, Full body, Core, or describe it), your time and energy. The AI builds today's session from your equipment and what you trained in the last days; *Quick build* does it offline without AI. Preview, remove anything, then start. |
 | **Weekly AI plan (optional)** | A fixed weekly split from your goal, level, days per week, session length, notes (injuries) and **only your equipment**. |
@@ -78,3 +78,17 @@ test/         jest tests
 ```
 
 Schema changes: append a new entry to `MIGRATIONS` in `src/db/schema.ts`; never edit a shipped one.
+
+## Machine pictures
+
+Pictures live in `assets/machines` and are bundled into the app (nothing is generated on the phone):
+
+- `<key>.line.png` — line drawings from [Everkinetic](https://github.com/everkinetic/data) (see Credits), imported with `scripts/import-everkinetic.py`.
+- `<key>.ai.jpg` — AI pictures made once by the **Machine pictures** GitHub workflow (`scripts/generate-pictures.ts`), using the `OPENROUTER_API_KEY` repository secret. An AI picture wins over a drawing.
+
+To make pictures: add the secret (Settings → Secrets and variables → Actions → `OPENROUTER_API_KEY`), then run **Actions → Machine pictures → Run workflow** (scope `missing`, `replace-drawings`, `all`, or `keys` with a comma-separated list), or push a change to `assets/machines/request.json`. The workflow commits the pictures, rebuilds `src/ui/machineImages.ts` and starts a new APK build.
+
+## Credits
+
+- Machine line drawings: **Everkinetic** (everkinetic.com) by Greg Priday, from [everkinetic/data](https://github.com/everkinetic/data), licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes: cropped, padded to 4:3, resized and converted to greyscale. The adapted drawings in `assets/machines/*.line.png` are shared under the same license.
+- Other machine pictures were generated for this project with an AI image model.

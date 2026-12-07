@@ -1,6 +1,6 @@
 {
   "name": "sport",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "main": "expo-router/entry",
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
@@ -35,7 +35,9 @@
     "eslint": "^9.39.5",
     "eslint-config-expo": "~58.0.4",
     "jest": "^30.5.2",
+    "sharp": "^0.35.6",
     "sql.js": "^1.17.0",
+    "tsx": "^4.23.15",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -52,6 +54,9 @@
     "testEnvironment": "node",
     "testMatch": [
       "<rootDir>/test/**/*.test.ts"
-    ]
+    ],
+    "moduleNameMapper": {
+      "\\.(png|jpe?g)$": "<rootDir>/test/fileStub.js"
+    }
   }
 }

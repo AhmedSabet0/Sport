@@ -233,6 +233,10 @@ export default function SettingsScreen() {
       <AiSection db={db} ai={data.ai} apiKey={data.apiKey} onChanged={() => void reload()} />
       <DataSection db={db} counts={data.counts} onChanged={() => void reload()} />
       <Small color={colors.textFaint}>Sport AI v{Constants.expoConfig?.version ?? '0.1.0'}</Small>
+      <Small color={colors.textFaint}>
+        Machine line drawings: Everkinetic (everkinetic.com) by Greg Priday, licensed CC BY-SA 4.0, cropped and resized.
+        Other machine pictures were generated for this app.
+      </Small>
     </Screen>
   );
 }

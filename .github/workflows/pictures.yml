@@ -1,0 +1,67 @@
+name: Machine pictures
+
+# Makes the AI machine pictures once and commits them into assets/machines,
+# then starts a new APK build. Run it from the Actions tab, or push a change to
+# assets/machines/request.json. Needs the OPENROUTER_API_KEY repository secret.
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: 'missing | replace-drawings | all | keys'
+        default: missing
+      keys:
+        description: 'Comma-separated machine keys (only for scope = keys)'
+        default: ''
+      model:
+        description: 'OpenRouter image model'
+        default: google/gemini-3.1-flash-image
+  push:
+    branches: [main]
+    paths: ['assets/machines/request.json']
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: machine-pictures
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Generate pictures
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          SCOPE: ${{ inputs.scope }}
+          KEYS: ${{ inputs.keys }}
+          MODEL: ${{ inputs.model }}
+        run: npx tsx scripts/generate-pictures.ts
+      - name: Commit pictures
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/machines src/ui/machineImages.ts
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No new pictures."
+          else
+            git commit -m "Add AI machine pictures"
+            git pull --rebase origin main
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build a new APK with the pictures
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run android.yml --ref main

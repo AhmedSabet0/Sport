@@ -7,7 +7,7 @@ import { EQUIPMENT_CATALOG } from '../../domain/catalog';
 import { labelize } from '../../domain/types';
 import { useFocusQuery } from '../../lib/hooks';
 import { Button, Card, EmptyState, ErrorBox, Loading, Row, Screen, SectionTitle, Small, Title } from '../../ui/components';
-import { EquipmentPicture } from '../../ui/EquipmentPicture';
+import { MachinePicture } from '../../ui/MachinePicture';
 import { colors, radius } from '../../ui/theme';
 
 async function loadGym(db: Db) {
@@ -66,7 +66,7 @@ export default function GymScreen() {
             {e.photoUri ? (
               <Image source={{ uri: e.photoUri }} style={{ width: 72, height: 54, borderRadius: radius.md }} />
             ) : (
-              <EquipmentPicture catalogKey={e.catalogKey} category={e.category} width={72} height={54} />
+              <MachinePicture catalogKey={e.catalogKey} category={e.category} width={72} height={54} />
             )}
             <View style={{ flex: 1, gap: 4 }}>
               <Title>{e.name}</Title>

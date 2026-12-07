@@ -3,13 +3,13 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { answerCatalogItem, getCatalogState, type CatalogAnswer } from '../db/catalog';
-import { CATALOG_SECTIONS, EQUIPMENT_CATALOG, type CatalogItem } from '../domain/catalog';
+import { CATALOG_IN_ORDER, CATALOG_SECTIONS, EQUIPMENT_CATALOG, type CatalogItem } from '../domain/catalog';
 import { labelize } from '../domain/types';
 import { useAction, useFocusQuery } from '../lib/hooks';
 import { deletePhoto } from '../lib/images';
 import { openImageSearch } from '../lib/links';
 import { Button, Card, Chip, ErrorBox, Loading, Row, Screen, SectionTitle, Small, Title } from '../ui/components';
-import { EquipmentPicture } from '../ui/EquipmentPicture';
+import { MachinePicture } from '../ui/MachinePicture';
 import { colors, radius } from '../ui/theme';
 
 type Status = CatalogAnswer | 'unanswered';
@@ -41,7 +41,7 @@ export default function CatalogScreen() {
   if (!data) return <Screen><Loading /></Screen>;
 
   const status = (key: string): Status => (data.have.has(key) ? 'have' : data.declined.has(key) ? 'no' : 'unanswered');
-  const queue = EQUIPMENT_CATALOG.filter((i) => status(i.key) === 'unanswered' && !skipped.includes(i.key));
+  const queue = CATALOG_IN_ORDER.filter((i) => status(i.key) === 'unanswered' && !skipped.includes(i.key));
   const current = queue[0];
   const answered = EQUIPMENT_CATALOG.filter((i) => status(i.key) !== 'unanswered').length;
   const haveCount = EQUIPMENT_CATALOG.filter((i) => status(i.key) === 'have').length;
@@ -70,7 +70,7 @@ export default function CatalogScreen() {
       {current ? (
         <Card style={{ borderColor: colors.primary, gap: 10 }}>
           <Small color={colors.textFaint}>DO YOU HAVE THIS? · {current.section.toUpperCase()}</Small>
-          <EquipmentPicture catalogKey={current.key} height={190} />
+          <MachinePicture catalogKey={current.key} category={current.category} height={240} />
           <Text style={{ color: colors.text, fontSize: 24, fontWeight: '800' }}>{current.name}</Text>
           <Details item={current} />
           <Row>
@@ -99,6 +99,10 @@ export default function CatalogScreen() {
       )}
       {action.error ? <ErrorBox message={action.error} /> : null}
 
+      <Small color={colors.textFaint}>
+        Line drawings: Everkinetic (everkinetic.com) by Greg Priday, CC BY-SA 4.0, cropped and resized.
+      </Small>
+
       <Card>
         <Title>Machine not in the list?</Title>
         <Small>Photograph the sticker or instruction placard on it — the AI reads it and adds the machine.</Small>
@@ -120,7 +124,7 @@ export default function CatalogScreen() {
                     onPress={() => setExpanded(open ? null : item.key)}
                     style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10 }}
                   >
-                    <EquipmentPicture catalogKey={item.key} width={72} height={54} />
+                    <MachinePicture catalogKey={item.key} category={item.category} width={72} height={54} />
                     <Text style={{ color: s === 'no' ? colors.textFaint : colors.text, fontSize: 15, flex: 1 }}>
                       {s === 'unanswered' ? '? ' : ''}
                       {item.name}
@@ -132,7 +136,7 @@ export default function CatalogScreen() {
                 </Row>
                 {open ? (
                   <View style={{ gap: 8 }}>
-                    <EquipmentPicture catalogKey={item.key} height={180} />
+                    <MachinePicture catalogKey={item.key} category={item.category} height={220} />
                     <Details item={item} />
                   </View>
                 ) : null}

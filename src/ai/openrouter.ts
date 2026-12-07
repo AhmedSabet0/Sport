@@ -46,10 +46,10 @@ export interface ChatResponse {
   usage?: { prompt_tokens?: number; completion_tokens?: number; total_tokens?: number; cost?: number };
 }
 
-const APP_TITLE = 'Sport AI';
-const APP_URL = 'https://github.com/AhmedSabet0/sport';
+export const APP_TITLE = 'Sport AI';
+export const APP_URL = 'https://github.com/AhmedSabet0/sport';
 
-function errorKindForStatus(status: number): AiErrorKind {
+export function errorKindForStatus(status: number): AiErrorKind {
   if (status === 401 || status === 403) return 'auth';
   if (status === 402) return 'credits';
   if (status === 429) return 'rate_limit';
@@ -57,7 +57,7 @@ function errorKindForStatus(status: number): AiErrorKind {
   return 'server';
 }
 
-function friendlyMessage(kind: AiErrorKind, detail: string): string {
+export function friendlyMessage(kind: AiErrorKind, detail: string): string {
   switch (kind) {
     case 'auth':
       return 'OpenRouter rejected the API key. Check it in Settings.';
@@ -72,7 +72,7 @@ function friendlyMessage(kind: AiErrorKind, detail: string): string {
   }
 }
 
-function extractErrorDetail(body: unknown, fallback: string): string {
+export function extractErrorDetail(body: unknown, fallback: string): string {
   if (body && typeof body === 'object' && 'error' in body) {
     const err = (body as { error: unknown }).error;
     if (typeof err === 'string') return err;
@@ -167,6 +167,7 @@ export interface ModelInfo {
   id: string;
   name: string;
   inputModalities: string[];
+  outputModalities: string[];
   promptPricePerM: number | null;
   completionPricePerM: number | null;
   contextLength: number | null;
@@ -193,16 +194,20 @@ export async function listModels(baseUrl: string, fetchImpl?: typeof fetch): Pro
         id?: string;
         name?: string;
         context_length?: number;
-        architecture?: { input_modalities?: string[]; modality?: string };
+        architecture?: { input_modalities?: string[]; output_modalities?: string[]; modality?: string };
         pricing?: { prompt?: unknown; completion?: unknown };
       };
       const modalities =
         m.architecture?.input_modalities ??
         (m.architecture?.modality ? m.architecture.modality.split('->')[0].split('+') : ['text']);
+      const outputs =
+        m.architecture?.output_modalities ??
+        (m.architecture?.modality?.includes('->') ? m.architecture.modality.split('->')[1].split('+') : ['text']);
       return {
         id: m.id ?? '',
         name: m.name ?? m.id ?? '',
         inputModalities: modalities,
+        outputModalities: outputs,
         promptPricePerM: price(m.pricing?.prompt),
         completionPricePerM: price(m.pricing?.completion),
         contextLength: typeof m.context_length === 'number' ? m.context_length : null,
