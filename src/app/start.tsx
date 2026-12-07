@@ -24,6 +24,7 @@ import {
 } from '../domain/workout';
 import { loadAiContext } from '../lib/ai';
 import { useAction, useFocusQuery } from '../lib/hooks';
+import { openHowToVideo } from '../lib/links';
 import {
   Badge,
   Body,
@@ -204,6 +205,7 @@ export default function StartScreen() {
                   {e.notes ? <Small color={colors.info}>{e.notes}</Small> : null}
                 </View>
                 {e.exerciseId && knownIds.has(e.exerciseId) ? null : <Badge label="new" color={colors.info} background={colors.infoDim} />}
+                <IconButton icon="logo-youtube" accessibilityLabel={`How to do ${e.name}`} onPress={() => openHowToVideo(e.name)} />
                 <IconButton icon="close" accessibilityLabel={`Remove ${e.name}`} onPress={() => removeExercise(i)} />
               </Row>
             </Card>

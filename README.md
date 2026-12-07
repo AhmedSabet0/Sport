@@ -11,11 +11,11 @@ API key, so you can pick any model.
 
 | Feature | How |
 | --- | --- |
-| **Gym checklist** | No photos needed: the app shows ~45 common machines one by one (with how to recognize each) and you answer “I have it” / “Don’t have”. Answers can be changed any time. |
+| **Gym checklist** | No photos needed: the app shows 46 common machines one by one, each with a placard-style drawing (a person using it, the trained muscle in green) and a short “how to recognize it”, plus a *See real photos* link. You answer “I have it” / “Don’t have”; answers can be changed any time. |
 | **Label scan** | A machine that is not in the checklist? Photograph its sticker, brand plate or instruction placard; a vision model reads it and adds the machine with its exercises. Matches to checklist items are merged, not duplicated. You can also photograph the whole machine. |
 | **Workout of the day** | Press Start, pick a focus (Push, Pull, Legs, Chest/bench day, Back, Shoulders, Full arm, Upper, Lower, Full body, Core, or describe it), your time and energy. The AI builds today's session from your equipment and what you trained in the last days; *Quick build* does it offline without AI. Preview, remove anything, then start. |
 | **Weekly AI plan (optional)** | A fixed weekly split from your goal, level, days per week, session length, notes (injuries) and **only your equipment**. |
-| **Workout logger** | Big +/- steppers for kg and reps, last session shown under each exercise, a progression tip (double progression), automatic rest timer with vibration, live PR badges, screen stays awake. |
+| **Workout logger** | A ▶ button on every exercise opens technique videos. Big +/- steppers for kg and reps, last session shown under each exercise, a progression tip (double progression), automatic rest timer with vibration, live PR badges, screen stays awake. |
 | **Progress tracking** | Estimated 1RM trend per exercise (Epley), weekly hard sets per muscle vs the 10-20 range, adherence to your plan, body weight with a 7-day average. |
 | **AI coach review** | The app computes the numbers on-device; the AI reads them and tells you if you are progressing, on a plateau or regressing, and what to change next week. English or Egyptian Arabic. |
 | **Your data stays local** | SQLite on the phone. Export/restore a JSON backup from Settings. |

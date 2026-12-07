@@ -15,6 +15,8 @@ import {
 import { EQUIPMENT_CATEGORIES, MUSCLES, labelize, type EquipmentCategory, type Muscle } from '../../domain/types';
 import { useAction, useDb, useFocusQuery } from '../../lib/hooks';
 import { deletePhoto } from '../../lib/images';
+import { openHowToVideo, openImageSearch } from '../../lib/links';
+import { EquipmentPicture } from '../../ui/EquipmentPicture';
 import {
   Button,
   Card,
@@ -155,7 +157,16 @@ function EquipmentDetail({ id }: { id: number }) {
       <Stack.Screen options={{ title: equipment.name }} />
       {equipment.photoUri ? (
         <Image source={{ uri: equipment.photoUri }} style={{ width: '100%', aspectRatio: 4 / 3, borderRadius: radius.lg }} />
-      ) : null}
+      ) : (
+        <EquipmentPicture catalogKey={equipment.catalogKey} category={equipment.category} height={190} />
+      )}
+      <Button
+        title="See real photos"
+        icon="images-outline"
+        variant="ghost"
+        compact
+        onPress={() => openImageSearch(`${equipment.name} gym equipment`)}
+      />
       {equipment.notes ? <Small>{equipment.notes}</Small> : null}
 
       <Field label="Name" value={name} onChangeText={setName} />
@@ -177,6 +188,7 @@ function EquipmentDetail({ id }: { id: number }) {
                 {e.isCompound ? ' · compound' : ''}
               </Small>
             </View>
+            <IconButton icon="logo-youtube" accessibilityLabel={`How to do ${e.name}`} onPress={() => openHowToVideo(e.name)} />
             <IconButton icon="stats-chart" accessibilityLabel={`Progress for ${e.name}`} onPress={() => router.push(`/exercise/${e.id}`)} />
             <IconButton icon="trash-outline" color={colors.danger} accessibilityLabel={`Remove ${e.name}`} onPress={() => removeExercise(e.id, e.name)} />
           </Row>

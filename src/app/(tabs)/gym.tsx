@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Image, Text, View } from 'react-native';
+import { Image, View } from 'react-native';
 import { getCatalogState } from '../../db/catalog';
 import type { Db } from '../../db/db';
 import { listEquipment } from '../../db/equipment';
@@ -7,6 +7,7 @@ import { EQUIPMENT_CATALOG } from '../../domain/catalog';
 import { labelize } from '../../domain/types';
 import { useFocusQuery } from '../../lib/hooks';
 import { Button, Card, EmptyState, ErrorBox, Loading, Row, Screen, SectionTitle, Small, Title } from '../../ui/components';
+import { EquipmentPicture } from '../../ui/EquipmentPicture';
 import { colors, radius } from '../../ui/theme';
 
 async function loadGym(db: Db) {
@@ -63,20 +64,9 @@ export default function GymScreen() {
         <Card key={e.id} onPress={() => router.push(`/equipment/${e.id}`)} style={{ paddingVertical: 12 }}>
           <Row style={{ alignItems: 'flex-start' }}>
             {e.photoUri ? (
-              <Image source={{ uri: e.photoUri }} style={{ width: 56, height: 56, borderRadius: radius.md }} />
+              <Image source={{ uri: e.photoUri }} style={{ width: 72, height: 54, borderRadius: radius.md }} />
             ) : (
-              <View
-                style={{
-                  width: 56,
-                  height: 56,
-                  borderRadius: radius.md,
-                  backgroundColor: colors.surfaceAlt,
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <Text style={{ fontSize: 24 }}>🏋️</Text>
-              </View>
+              <EquipmentPicture catalogKey={e.catalogKey} category={e.category} width={72} height={54} />
             )}
             <View style={{ flex: 1, gap: 4 }}>
               <Title>{e.name}</Title>

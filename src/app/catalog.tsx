@@ -1,20 +1,41 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { answerCatalogItem, getCatalogState, type CatalogAnswer } from '../db/catalog';
 import { CATALOG_SECTIONS, EQUIPMENT_CATALOG, type CatalogItem } from '../domain/catalog';
 import { labelize } from '../domain/types';
 import { useAction, useFocusQuery } from '../lib/hooks';
 import { deletePhoto } from '../lib/images';
+import { openImageSearch } from '../lib/links';
 import { Button, Card, Chip, ErrorBox, Loading, Row, Screen, SectionTitle, Small, Title } from '../ui/components';
+import { EquipmentPicture } from '../ui/EquipmentPicture';
 import { colors, radius } from '../ui/theme';
 
 type Status = CatalogAnswer | 'unanswered';
+
+function Details({ item }: { item: CatalogItem }) {
+  return (
+    <>
+      <Text style={{ color: colors.textDim, fontSize: 15, lineHeight: 21 }}>{item.hint}</Text>
+      <Small>Trains: {item.muscles.map(labelize).join(', ')}</Small>
+      <Small color={colors.textFaint}>e.g. {item.exercises.slice(0, 3).map((e) => e.name).join(' · ')}</Small>
+      <Button
+        title="See real photos"
+        icon="images-outline"
+        variant="ghost"
+        compact
+        onPress={() => openImageSearch(`${item.name} gym equipment`)}
+      />
+    </>
+  );
+}
 
 export default function CatalogScreen() {
   const { data, error, reload, db } = useFocusQuery(getCatalogState);
   const action = useAction();
   const [skipped, setSkipped] = useState<string[]>([]);
+  const [expanded, setExpanded] = useState<string | null>(null);
 
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   if (!data) return <Screen><Loading /></Screen>;
@@ -49,10 +70,9 @@ export default function CatalogScreen() {
       {current ? (
         <Card style={{ borderColor: colors.primary, gap: 10 }}>
           <Small color={colors.textFaint}>DO YOU HAVE THIS? · {current.section.toUpperCase()}</Small>
+          <EquipmentPicture catalogKey={current.key} height={190} />
           <Text style={{ color: colors.text, fontSize: 24, fontWeight: '800' }}>{current.name}</Text>
-          <Text style={{ color: colors.textDim, fontSize: 15, lineHeight: 21 }}>{current.hint}</Text>
-          <Small>Trains: {current.muscles.map(labelize).join(', ')}</Small>
-          <Small color={colors.textFaint}>e.g. {current.exercises.slice(0, 3).map((e) => e.name).join(' · ')}</Small>
+          <Details item={current} />
           <Row>
             <Button
               title="Don't have"
@@ -71,7 +91,7 @@ export default function CatalogScreen() {
           <Title>{answered === total ? 'Checklist done ✅' : 'Nothing left to ask right now'}</Title>
           <Small>
             {skipped.length
-              ? `You skipped ${skipped.length}. They are marked “?” in the list below.`
+              ? `You skipped ${skipped.length}. They are marked “?” in the list below — tap one to see its picture.`
               : 'Your gym is set up. You can change any answer below.'}
           </Small>
           <Button title="Build today's workout" icon="flash" onPress={() => router.push('/start')} />
@@ -90,24 +110,33 @@ export default function CatalogScreen() {
           <SectionTitle title={section} />
           {EQUIPMENT_CATALOG.filter((i) => i.section === section).map((item) => {
             const s = status(item.key);
+            const open = expanded === item.key;
             return (
-              <Row
-                key={item.key}
-                style={{
-                  backgroundColor: colors.surface,
-                  borderRadius: radius.md,
-                  paddingHorizontal: 12,
-                  paddingVertical: 8,
-                  justifyContent: 'space-between',
-                }}
-              >
-                <Text style={{ color: s === 'no' ? colors.textFaint : colors.text, fontSize: 15, flex: 1 }}>
-                  {s === 'unanswered' ? '? ' : ''}
-                  {item.name}
-                </Text>
-                <Chip label="Have" selected={s === 'have'} onPress={s === 'have' ? undefined : () => void answer(item, 'have')} />
-                <Chip label="No" selected={s === 'no'} onPress={s === 'no' ? undefined : () => void answer(item, 'no')} />
-              </Row>
+              <View key={item.key} style={{ backgroundColor: colors.surface, borderRadius: radius.md, padding: 8, gap: 8 }}>
+                <Row>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={`Show ${item.name}`}
+                    onPress={() => setExpanded(open ? null : item.key)}
+                    style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10 }}
+                  >
+                    <EquipmentPicture catalogKey={item.key} width={72} height={54} />
+                    <Text style={{ color: s === 'no' ? colors.textFaint : colors.text, fontSize: 15, flex: 1 }}>
+                      {s === 'unanswered' ? '? ' : ''}
+                      {item.name}
+                    </Text>
+                    <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={16} color={colors.textFaint} />
+                  </Pressable>
+                  <Chip label="Have" selected={s === 'have'} onPress={s === 'have' ? undefined : () => void answer(item, 'have')} />
+                  <Chip label="No" selected={s === 'no'} onPress={s === 'no' ? undefined : () => void answer(item, 'no')} />
+                </Row>
+                {open ? (
+                  <View style={{ gap: 8 }}>
+                    <EquipmentPicture catalogKey={item.key} height={180} />
+                    <Details item={item} />
+                  </View>
+                ) : null}
+              </View>
             );
           })}
         </View>
