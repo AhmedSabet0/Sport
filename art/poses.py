@@ -196,11 +196,11 @@ def base(s, y0, y1, w=0.62, spine=True):
 SCENES = {}
 
 
-def scene(name, main="", also="", az=38, el=12, cover=0, lens=70, margin=1.07):
-    """Registers a scene: name is the exercise name, or 'cover:<catalog key>' for a machine picture."""
+def scene(name, main="", also="", az=38, el=12, cover=0, lens=70, margin=1.07, figure=False):
+    """Registers a scene: an exercise name, 'cover:<catalog key>' (machine) or 'body:<muscle>' (figure=True)."""
     def deco(fn):
         if name in SCENES:
             raise ValueError(f"duplicate scene {name}")
-        SCENES[name] = dict(fn=fn, main=main.split(), also=also.split(), az=az, el=el, cover=cover, lens=lens, margin=margin)
+        SCENES[name] = dict(fn=fn, main=main.split(), also=also.split(), az=az, el=el, cover=cover, lens=lens, margin=margin, figure=figure)
         return fn
     return deco

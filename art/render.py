@@ -1,8 +1,10 @@
 """Renders the machine and exercise pictures.
 
 python render.py preview OUT.jpg [name ...]     contact sheet at low quality (both positions)
+python render.py index OUT.json                  which of the two frames is the best still picture
 python render.py final OUTDIR [--shard i/n] [name ...]   840x840 WebP files, <slug>-a.webp and <slug>-b.webp
 """
+import json
 import os
 import re
 import sys
@@ -50,12 +52,20 @@ def backdrop(im):
 
 def shot(sc, t, size, samples, path, pts):
     st = build(Studio(size[0], size[1], samples), sc, t)
+    if sc["figure"]:
+        st.finish(sc["az"], sc["el"], sc["margin"], sc["lens"], path, floor=False)
+        return Image.open(path).convert("RGBA")
     st.finish(sc["az"], sc["el"], sc["margin"], sc["lens"], path, extra=pts)
     return backdrop(Image.open(path).convert("RGBA"))
 
 
 def main():
     mode, out, *rest = sys.argv[1:]
+    if mode == "index":
+        with open(out, "w") as f:
+            json.dump({slug(n): "b" if sc["cover"] else "a" for n, sc in sorted(SCENES.items()) if not sc["figure"]}, f, indent=1)
+            f.write("\n")
+        return
     shard = None
     if "--shard" in rest:
         i = rest.index("--shard")
@@ -77,9 +87,14 @@ def main():
             t0 = time.time()
             try:
                 pts = points(sc)
-                for t in frames:
+                for t in frames[:1] if sc["figure"] else frames:
                     tt = float(sc["cover"]) if t is None else t
-                    cells.append((n, tt, shot(sc, tt, (W, HH), 10, tmp, pts)))
+                    im = shot(sc, tt, (W, HH), 10, tmp, pts)
+                    if sc["figure"]:
+                        bg = Image.new("RGB", im.size, (19, 26, 35))
+                        bg.paste(im, (0, 0), im)
+                        im = bg
+                    cells.append((n, tt, im))
                 print(f"{n}: {time.time() - t0:.1f}s", flush=True)
             except Exception as e:  # noqa: BLE001
                 import traceback
@@ -102,8 +117,12 @@ def main():
         sc = SCENES[n]
         t0 = time.time()
         pts = points(sc)
+        if sc["figure"]:
+            shot(sc, 0.0, (560, 560), int(os.environ.get("SAMPLES", 96)), tmp, pts).save(f"{out}/{slug(n)}.webp", quality=84, method=6)
+            print(f"{n}: {time.time() - t0:.0f}s", flush=True)
+            continue
         for k, t in (("a", 0.0), ("b", 1.0)):
-            shot(sc, t, (840, 840), int(os.environ.get("SAMPLES", 96)), tmp, pts).save(f"{out}/{slug(n)}-{k}.webp", quality=84, method=6)
+            shot(sc, t, (int(os.environ.get("SIZE", 840)),) * 2, int(os.environ.get("SAMPLES", 96)), tmp, pts).save(f"{out}/{slug(n)}-{k}.webp", quality=84, method=6)
         print(f"{n}: {time.time() - t0:.0f}s", flush=True)
 
 

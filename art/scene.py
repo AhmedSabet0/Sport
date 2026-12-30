@@ -494,6 +494,7 @@ class Studio:
         self.light(key, mid, 215 * k * k, 1.9 * k, (1.0, 0.98, 0.95))
         self.light(fill, mid, 45 * k * k, 3.0 * k, (0.92, 0.96, 1.0))
         self.light(rim, mid, 150 * k * k, 1.6 * k, (0.95, 0.98, 1.0))
+        self.scene.render.film_transparent = True
         if floor:
             self._floor(mid, d)
         self.scene.render.filepath = path
