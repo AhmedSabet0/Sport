@@ -45,6 +45,7 @@ export default function WatchScreen() {
   // Outside a workout the watch is only needed while this screen is open.
   useEffect(() => {
     if (!data || training) return;
+    if (data.saved && !isConnected()) void connect(data.saved);
     return () => {
       endScan();
       void disconnect();
@@ -113,7 +114,7 @@ export default function WatchScreen() {
               </Display>
               <View style={{ flex: 1, paddingBottom: 12 }}>
                 <Text style={{ fontWeight: '600', fontSize: 16 }}>{bpm ? zoneOf(bpm, profile).label : 'bpm'}</Text>
-                {bpm ? <Small>{Math.round(effort(bpm, profile) * 100)} % of your range</Small> : null}
+                {bpm ? <Small>{Math.round(effort(bpm, profile) * 100)}% of your range</Small> : null}
               </View>
               {phase === 'connecting' || phase === 'waiting' ? <ActivityIndicator color={colors.work} style={{ marginBottom: 20 }} /> : null}
             </Row>
@@ -121,7 +122,7 @@ export default function WatchScreen() {
               <Ionicons name="watch-outline" size={20} color={phase === 'live' ? colors.good : colors.textDim} />
               <Text style={{ flex: 1, fontSize: 16, lineHeight: 22 }}>
                 <Text style={{ fontWeight: '600' }}>{saved.name}</Text>. {PHASE_TEXT[phase]}
-                {state.battery !== null ? `, battery ${state.battery} %` : ''}
+                {state.battery !== null ? `, battery ${state.battery}%` : ''}
               </Text>
             </Row>
             {state.message ? <Small color={colors.danger}>{state.message}</Small> : null}

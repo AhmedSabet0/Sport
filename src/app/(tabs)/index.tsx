@@ -16,6 +16,7 @@ import type { TrendStatus } from '../../domain/types';
 import { FOCUSES, suggestFocus } from '../../domain/workout';
 import { formatDate, formatDuration, formatTime, relativeDay } from '../../lib/dates';
 import { useAction, useFocusQuery } from '../../lib/hooks';
+import { askForNotifications } from '../../lib/notify';
 import { getApiKey } from '../../lib/secure';
 import { useStore } from '../../lib/store';
 import { refreshLive } from '../../live/engine';
@@ -160,6 +161,7 @@ export default function HomeScreen() {
     action.run(async () => {
       if (!nextDay) return;
       const id = await startSessionFromPlanDay(db, nextDay);
+      await askForNotifications();
       await refreshLive(db);
       router.push(`/workout/${id}`);
     });
