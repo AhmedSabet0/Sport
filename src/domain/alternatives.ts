@@ -63,6 +63,8 @@ export function findAlternatives(source: SwapSource, candidates: SwapCandidate[]
     if (source.isCompound !== undefined && c.isCompound === source.isCompound) score += 8;
     score += 3 * c.secondaryMuscles.filter((m) => source.secondaryMuscles?.includes(m)).length;
     if (c.lastDoneAt) score += 6;
+    // A loaded exercise is a better stand-in for a loaded one than a bodyweight move.
+    if (/bodyweight/i.test(c.equipmentName ?? '')) score -= 5;
     result.push({ exercise: c, match, score, reason: otherMachine ? `${REASONS[match]}, other equipment` : `${REASONS[match]}, same equipment` });
   }
   return result.sort((a, b) => b.score - a.score || a.exercise.name.localeCompare(b.exercise.name));
