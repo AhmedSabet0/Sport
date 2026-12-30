@@ -112,7 +112,7 @@ class WorkoutLiveService : Service() {
       .setSmallIcon(icon)
       .setContentTitle(intent.getStringExtra("title"))
       .setContentText(intent.getStringExtra("text"))
-      .setColor(0xFF4ADE80.toInt())
+      .setColor(0xFFDB3329.toInt())
       .setOngoing(true)
       .setOnlyAlertOnce(true)
       .setSilent(true)
