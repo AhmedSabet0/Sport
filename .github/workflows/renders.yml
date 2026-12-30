@@ -1,0 +1,65 @@
+name: Exercise pictures
+
+# Renders the 3D exercise pictures (art/) with Blender and commits them into
+# assets/exercises on the same branch. Push to the art-render branch, or start
+# it from the Actions tab and merge the result.
+on:
+  workflow_dispatch:
+  push:
+    branches: [art-render]
+    paths: ['art/**', '.github/workflows/renders.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: renders-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6
+          pip install -q -r art/requirements.txt
+      - name: Render
+        working-directory: art
+        env:
+          SIZE: 720
+          SAMPLES: 32
+        run: python render.py final ../out --shard ${{ matrix.shard }}/10
+      - uses: actions/upload-artifact@v7
+        with:
+          name: renders-${{ matrix.shard }}
+          path: out
+          if-no-files-found: error
+
+  commit:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: renders-*
+          path: assets/exercises
+          merge-multiple: true
+      - name: Commit pictures
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/exercises
+          git diff --cached --quiet || git commit -m "Render exercise pictures"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
