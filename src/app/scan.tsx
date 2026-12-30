@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Image, Pressable, Text, TextInput, View } from 'react-native';
+import { Image, Pressable, TextInput, View } from 'react-native';
 import type { ScanMode } from '../ai/prompts';
 import type { EquipmentScan } from '../ai/schemas';
 import { scanEquipmentPhoto } from '../ai/services';
@@ -21,6 +21,7 @@ import {
   type PreparedPhoto,
 } from '../lib/images';
 import { Body, Button, Card, ErrorBox, Field, Loading, Row, Screen, Small } from '../ui/components';
+import { Text } from '../ui/Text';
 import { colors, radius } from '../ui/theme';
 
 type Stage = 'idle' | 'analyzing' | 'review' | 'saving';
@@ -149,7 +150,7 @@ export default function ScanScreen() {
         <Image source={{ uri: photo.uri }} style={{ width: '100%', aspectRatio: 4 / 3, borderRadius: radius.lg }} resizeMode="cover" />
       ) : null}
 
-      {stage === 'analyzing' ? <Loading label="The AI is looking at your equipment…" /> : null}
+      {stage === 'analyzing' ? <Loading label="Looking at your photo" /> : null}
       {error ? <ErrorBox message={error} /> : null}
 
       {stage !== 'analyzing' && stage !== 'saving' ? (
@@ -176,7 +177,7 @@ export default function ScanScreen() {
           {scan.notes ? <Body dim>{scan.notes}</Body> : null}
           {scan.items.length === 0 ? <Body>No equipment recognized. Try a closer, well-lit photo.</Body> : null}
           {scan.items.map((item, i) => (
-            <Card key={`${item.name}-${i}`} style={selected[i] ? { borderColor: colors.primary } : undefined}>
+            <Card key={`${item.name}-${i}`} style={{ borderWidth: 2, borderColor: selected[i] ? colors.good : colors.surface }}>
               <Row style={{ alignItems: 'flex-start' }}>
                 <Pressable
                   accessibilityRole="checkbox"
@@ -187,7 +188,7 @@ export default function ScanScreen() {
                   <Ionicons
                     name={selected[i] ? 'checkbox' : 'square-outline'}
                     size={26}
-                    color={selected[i] ? colors.primary : colors.textFaint}
+                    color={selected[i] ? colors.good : colors.textFaint}
                   />
                 </Pressable>
                 <View style={{ flex: 1, gap: 6 }}>
@@ -199,18 +200,18 @@ export default function ScanScreen() {
                   {item.catalog_key ? (
                     <Small color={colors.info}>
                       {catalogState?.have.has(item.catalog_key)
-                        ? `Already in your gym as “${getCatalogItem(item.catalog_key)?.name}” — new exercises will be added to it`
+                        ? `Already in your gym as “${getCatalogItem(item.catalog_key)?.name}”. New exercises will be added to it.`
                         : `Matches “${getCatalogItem(item.catalog_key)?.name}” in the checklist`}
                     </Small>
                   ) : null}
                   <Small>
-                    {labelize(item.category)} · {Math.round(item.confidence * 100)}% sure
-                    {item.primary_muscles.length ? ` · ${item.primary_muscles.map(labelize).join(', ')}` : ''}
+                    {labelize(item.category)}, {Math.round(item.confidence * 100)}% sure
+                    {item.primary_muscles.length ? `. Trains ${item.primary_muscles.map((m) => labelize(m).toLowerCase()).join(', ')}` : ''}
                   </Small>
                   {item.description ? <Small color={colors.textFaint}>{item.description}</Small> : null}
                   {item.exercises.length ? (
                     <Text style={{ color: colors.textDim, fontSize: 13 }}>
-                      Exercises: {item.exercises.map((e) => e.name).join(' · ')}
+                      Exercises: {item.exercises.map((e) => e.name).join(', ')}
                     </Text>
                   ) : null}
                 </View>

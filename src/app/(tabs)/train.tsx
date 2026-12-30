@@ -1,85 +1,93 @@
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { Alert, View } from 'react-native';
 import type { Db } from '../../db/db';
 import { activatePlan, deletePlan, getActivePlan, getNextPlanDay, listPlans, type PlanDayDetail } from '../../db/plans';
 import { getActiveSession, listSessions, startSession, startSessionFromPlanDay } from '../../db/sessions';
 import { formatDate, formatDuration } from '../../lib/dates';
 import { useAction, useFocusQuery } from '../../lib/hooks';
-import {
-  Badge,
-  Button,
-  Card,
-  EmptyState,
-  ErrorBox,
-  Loading,
-  Row,
-  Screen,
-  SectionTitle,
-  Small,
-  Title,
-} from '../../ui/components';
-import { colors } from '../../ui/theme';
+import { askForNotifications } from '../../lib/notify';
+import { refreshLive } from '../../live/engine';
+import { Badge, Button, ErrorBox, Group, IconButton, ListRow, Loading, Row, Screen, SectionTitle, Small } from '../../ui/components';
+import { ExercisePicture } from '../../ui/Pictures';
+import { Display, Text } from '../../ui/Text';
+import { colors, radius } from '../../ui/theme';
 
 async function loadTrain(db: Db) {
-  const [plan, plans, active, sessions] = await Promise.all([
-    getActivePlan(db),
-    listPlans(db),
-    getActiveSession(db),
-    listSessions(db, 15),
-  ]);
+  const [plan, plans, active, sessions] = await Promise.all([getActivePlan(db), listPlans(db), getActiveSession(db), listSessions(db, 40)]);
   const nextDay = plan ? await getNextPlanDay(db, plan) : null;
-  return { plan, plans, active, sessions, nextDay, now: Date.now() };
+  return { plan, plans, active, sessions, nextDay };
+}
+
+function PlanDay({ day, isNext, open, onToggle, onStart }: { day: PlanDayDetail; isNext: boolean; open: boolean; onToggle: () => void; onStart: () => void }) {
+  return (
+    <View style={{ backgroundColor: colors.surface, borderRadius: radius.lg, overflow: 'hidden' }}>
+      <ListRow
+        first
+        title={day.name}
+        detail={`${day.exercises.length} exercises${day.focus ? `, ${day.focus}` : ''}`}
+        onPress={onToggle}
+        right={isNext ? <Badge label="Next" color="#FFFFFF" background={colors.work} /> : undefined}
+      />
+      {open ? (
+        <View style={{ paddingHorizontal: 16, paddingBottom: 16, gap: 10 }}>
+          {day.exercises.map((e) => (
+            <Row key={e.id} style={{ gap: 12 }}>
+              <ExercisePicture name={e.exerciseName} muscle={e.primaryMuscle} size={52} />
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontSize: 15, fontWeight: '600' }}>{e.exerciseName}</Text>
+                <Small>
+                  {e.sets} × {e.repMin === e.repMax ? e.repMin : `${e.repMin}-${e.repMax}`}
+                </Small>
+              </View>
+            </Row>
+          ))}
+          <Button title={`Start ${day.name}`} icon="play" variant={isNext ? 'work' : 'secondary'} onPress={onStart} />
+        </View>
+      ) : null}
+    </View>
+  );
 }
 
 export default function TrainScreen() {
   const { data, error, loading, reload, db } = useFocusQuery(loadTrain);
   const action = useAction();
+  const [openDay, setOpenDay] = useState<number | null>(null);
 
   if (!data) return <Screen bottomInset={false}>{error ? <ErrorBox message={error} onRetry={reload} /> : <Loading />}</Screen>;
-  const { plan, plans, active, sessions, nextDay, now } = data;
+  const { plan, plans, active, sessions, nextDay } = data;
 
-  const guardActive = (then: () => void) => {
-    if (!active) return then();
-    Alert.alert('Workout in progress', `Finish or discard "${active.name}" first.`, [
-      { text: 'Open it', onPress: () => router.push(`/workout/${active.id}`) },
-      { text: 'Cancel', style: 'cancel' },
-    ]);
+  const begin = (create: () => Promise<number>) => {
+    if (active) {
+      Alert.alert(`“${active.name}” is still open`, 'Finish or delete it first.', [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Open it', onPress: () => router.push(`/workout/${active.id}`) },
+      ]);
+      return;
+    }
+    void action.run(async () => {
+      const id = await create();
+      await askForNotifications();
+      await refreshLive(db);
+      router.push(`/workout/${id}`);
+    });
   };
 
-  const startDay = (day: PlanDayDetail) =>
-    guardActive(() =>
-      void action.run(async () => {
-        const id = await startSessionFromPlanDay(db, day);
-        router.push(`/workout/${id}`);
-      }),
-    );
-
-  const startEmpty = () =>
-    guardActive(() =>
-      void action.run(async () => {
-        const id = await startSession(db, { name: 'Free workout', exercises: [] });
-        router.push(`/workout/${id}`);
-      }),
-    );
-
   const otherPlans = plans.filter((p) => !p.isActive);
+  const past = sessions.filter((s) => s.finishedAt !== null);
 
   return (
     <Screen bottomInset={false} refreshing={loading} onRefresh={reload}>
       {active ? (
-        <Card onPress={() => router.push(`/workout/${active.id}`)} style={{ borderColor: colors.primary }}>
-          <Badge label="IN PROGRESS" color={colors.onPrimary} background={colors.primary} />
-          <Title>{active.name}</Title>
-          <Small>Running for {formatDuration(now - active.startedAt)} · tap to resume</Small>
-        </Card>
-      ) : null}
-      {action.error ? <ErrorBox message={action.error} /> : null}
-
-      <Button title="Start workout" icon="play" onPress={() => guardActive(() => router.push('/start'))} />
+        <Button title={`Continue ${active.name}`} icon="play" variant="work" onPress={() => router.push(`/workout/${active.id}`)} />
+      ) : (
+        <Button title="Start workout" icon="play" variant="work" onPress={() => router.push('/start')} />
+      )}
       <Row>
-        <Button title="Weekly AI plan" icon="sparkles" variant="secondary" style={{ flex: 1 }} onPress={() => router.push('/plan/generate')} />
-        <Button title="Empty workout" icon="add" variant="ghost" style={{ flex: 1 }} onPress={startEmpty} />
+        <Button title="Empty workout" variant="secondary" style={{ flex: 1 }} onPress={() => begin(() => startSession(db, { name: 'Free workout', exercises: [] }))} />
+        <Button title={plan ? 'New weekly plan' : 'Weekly plan'} icon="sparkles" variant="secondary" style={{ flex: 1 }} onPress={() => router.push('/plan/generate')} />
       </Row>
+      {action.error ? <ErrorBox message={action.error} /> : null}
 
       {plan ? (
         <>
@@ -87,83 +95,64 @@ export default function TrainScreen() {
           {plan.notes ? <Small>{plan.notes}</Small> : null}
           {plan.days.map((day) => {
             const isNext = nextDay?.id === day.id;
-            return (
-              <Card key={day.id} style={isNext ? { borderColor: colors.primary } : undefined}>
-                <Row style={{ justifyContent: 'space-between' }}>
-                  <View style={{ flex: 1 }}>
-                    <Title>{day.name}</Title>
-                    {day.focus ? <Small>{day.focus}</Small> : null}
-                  </View>
-                  {isNext ? <Badge label="NEXT" color={colors.primary} background={colors.primaryDim} /> : null}
-                </Row>
-                {day.exercises.map((e) => (
-                  <Small key={e.id}>
-                    • {e.exerciseName} — {e.sets}×{e.repMin === e.repMax ? e.repMin : `${e.repMin}-${e.repMax}`}, rest{' '}
-                    {e.restSeconds}s
-                  </Small>
-                ))}
-                <Button
-                  title={`Start ${day.name}`}
-                  icon="play"
-                  variant={isNext ? 'primary' : 'secondary'}
-                  compact
-                  onPress={() => startDay(day)}
-                />
-              </Card>
-            );
+            const open = openDay === null ? isNext : openDay === day.id;
+            return <PlanDay key={day.id} day={day} isNext={isNext} open={open} onToggle={() => setOpenDay(open ? -1 : day.id)} onStart={() => begin(() => startSessionFromPlanDay(db, day))} />;
           })}
         </>
-      ) : (
-        <EmptyState
-          icon="calendar-outline"
-          title="No weekly plan (optional)"
-          body="You can pick a workout each time with Start, or let the AI build a fixed weekly plan from your gym, goal and schedule."
-        />
-      )}
+      ) : null}
 
       {otherPlans.length ? (
         <>
           <SectionTitle title="Other plans" />
-          {otherPlans.map((p) => (
-            <Card key={p.id}>
-              <Row style={{ justifyContent: 'space-between' }}>
-                <View style={{ flex: 1 }}>
-                  <Title>{p.name}</Title>
-                  <Small>Created {formatDate(p.createdAt)}</Small>
-                </View>
-                <Button title="Use" compact variant="secondary" onPress={() => void action.run(async () => { await activatePlan(db, p.id); await reload(); })} />
-                <Button
-                  title="Delete"
-                  compact
-                  variant="danger"
-                  onPress={() =>
-                    Alert.alert('Delete plan?', p.name, [
-                      { text: 'Cancel', style: 'cancel' },
-                      { text: 'Delete', style: 'destructive', onPress: () => void action.run(async () => { await deletePlan(db, p.id); await reload(); }) },
-                    ])
-                  }
-                />
-              </Row>
-            </Card>
-          ))}
+          <Group>
+            {otherPlans.map((p, i) => (
+              <ListRow
+                key={p.id}
+                first={i === 0}
+                title={p.name}
+                detail={`Made on ${formatDate(p.createdAt)}`}
+                right={
+                  <Row>
+                    <Button title="Use" compact variant="secondary" onPress={() => void action.run(async () => { await activatePlan(db, p.id); await reload(); })} />
+                    <IconButton
+                      icon="trash-outline"
+                      accessibilityLabel={`Delete ${p.name}`}
+                      onPress={() =>
+                        Alert.alert('Delete plan?', p.name, [
+                          { text: 'Cancel', style: 'cancel' },
+                          { text: 'Delete', style: 'destructive', onPress: () => void action.run(async () => { await deletePlan(db, p.id); await reload(); }) },
+                        ])
+                      }
+                    />
+                  </Row>
+                }
+              />
+            ))}
+          </Group>
         </>
       ) : null}
 
-      <SectionTitle title="History" />
-      {sessions.length === 0 ? <Small>No workouts logged yet.</Small> : null}
-      {sessions.map((s) => (
-        <Card key={s.id} onPress={() => router.push(`/workout/${s.id}`)} style={{ paddingVertical: 12 }}>
-          <Row style={{ justifyContent: 'space-between' }}>
-            <Title>{s.name}</Title>
-            {s.finishedAt ? null : <Badge label="OPEN" color={colors.warning} background={colors.warningDim} />}
-          </Row>
-          <Small>
-            {formatDate(s.startedAt)}
-            {s.finishedAt ? ` · ${formatDuration(s.finishedAt - s.startedAt)}` : ''} · {s.setCount} sets ·{' '}
-            {Math.round(s.volume).toLocaleString()} kg volume
-          </Small>
-        </Card>
-      ))}
+      <SectionTitle title="Past workouts" />
+      {past.length === 0 ? <Small>Your finished workouts will be here.</Small> : null}
+      {past.length ? (
+        <Group>
+          {past.map((s, i) => (
+            <ListRow
+              key={s.id}
+              first={i === 0}
+              title={s.name}
+              detail={`${formatDate(s.startedAt)}, ${formatDuration((s.finishedAt ?? s.startedAt) - s.startedAt)}, ${s.setCount} sets`}
+              right={
+                <View style={{ alignItems: 'flex-end' }}>
+                  <Display size={22}>{Math.round(s.volume).toLocaleString()}</Display>
+                  <Text style={{ fontSize: 13, lineHeight: 15, color: colors.textDim }}>kg lifted</Text>
+                </View>
+              }
+              onPress={() => router.push(`/workout/${s.id}`)}
+            />
+          ))}
+        </Group>
+      ) : null}
     </Screen>
   );
 }

@@ -1,5 +1,5 @@
 import type { Db, SqlValue } from './db';
-import { SCHEMA_VERSION } from './schema';
+import { REPAIR_DURATIONS, SCHEMA_VERSION } from './schema';
 
 /** Insert order respects foreign keys; deletes run in reverse. */
 export const BACKUP_TABLES = [
@@ -13,6 +13,7 @@ export const BACKUP_TABLES = [
   'sessions',
   'session_exercises',
   'set_logs',
+  'hr_samples',
   'body_metrics',
   'ai_reports',
 ] as const;
@@ -72,6 +73,7 @@ export async function importAll(db: Db, raw: unknown): Promise<Record<string, nu
         counts[table] += 1;
       }
     }
+    if (raw.schemaVersion < 3) await db.runAsync(REPAIR_DURATIONS);
   });
   return counts;
 }

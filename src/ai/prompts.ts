@@ -76,6 +76,7 @@ export interface PlanPromptInput {
   language: AiLanguage;
   equipment: { id: number; name: string; category: string }[];
   exercises: { id: number; name: string; equipmentId: number | null; primaryMuscle: string }[];
+  avoid?: string[];
   request?: string;
 }
 
@@ -91,6 +92,7 @@ Hard rules:
 - Balance the week: train chest, back, shoulders, quads, hamstrings and glutes at least twice a week when the schedule allows; aim for roughly 10-20 hard sets per muscle per week for hypertrophy.
 - Order each day: big compound lifts first, isolation and core last.
 - Respect the athlete's notes (injuries, preferences) and the extra request.
+- Never use an exercise listed in "never_use", or the same exercise under another name.
 - Muscles must be from: ${MUSCLE_LIST}.
 - Names in English. Write "notes" fields in ${languageInstruction(input.language)}.
 Reply with JSON only, in exactly this shape:
@@ -114,6 +116,7 @@ Reply with JSON only, in exactly this shape:
       equipment_id: e.equipmentId,
       muscle: e.primaryMuscle,
     })),
+    never_use: input.avoid?.length ? input.avoid : undefined,
     extra_request: input.request?.trim() || undefined,
   };
 
@@ -132,6 +135,7 @@ export interface WorkoutPromptInput {
   energy: string;
   equipment: { id: number; name: string; category: string }[];
   exercises: { id: number; name: string; equipmentId: number | null; primaryMuscle: string }[];
+  avoid?: string[];
   recentMuscles: { muscle: string; sets: number; daysAgo: number }[];
   recentExercises: { id: number; name: string; daysAgo: number; lastSets: string }[];
 }
@@ -151,6 +155,7 @@ Hard rules:
 - Goal "${profile.goal}": strength = 3-6 reps and 2-4 min rest on main lifts; hypertrophy = 6-12 reps on compounds, 10-20 on isolation, 60-120 s rest; fat_loss = 8-15 reps and shorter rest; general_fitness = 8-12 reps.
 - Level "${profile.level}": beginners mostly compound and machine-guided movements.
 - Respect the athlete's notes (injuries, preferences) and the extra request.
+- Never use an exercise listed in "never_use", or the same exercise under another name.
 - Muscles must be from: ${MUSCLE_LIST}.
 - "notes" per exercise: one short coaching cue. Top-level "notes": one or two sentences on today's intent. Write notes in ${languageInstruction(input.language)}; names in English.
 Reply with JSON only, in exactly this shape:
@@ -165,6 +170,7 @@ Reply with JSON only, in exactly this shape:
       notes: profile.notes || undefined,
     },
     focus: input.focus.label,
+    never_use: input.avoid?.length ? input.avoid : undefined,
     extra_request: input.request?.trim() || undefined,
     minutes: input.minutes,
     energy: input.energy,

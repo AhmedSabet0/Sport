@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Line, Path } from 'react-native-svg';
 import type { Point } from '../domain/analysis';
 import { formatShortDate } from '../lib/dates';
+import { Text } from './Text';
 import { colors } from './theme';
 
 export interface ChartSeries {
@@ -25,10 +26,12 @@ export function LineChart({
   series,
   height = 180,
   formatY = (v) => v.toFixed(0),
+  formatX = formatShortDate,
 }: {
   series: ChartSeries[];
   height?: number;
   formatY?: (value: number) => string;
+  formatX?: (time: number) => string;
 }) {
   const [width, setWidth] = useState(0);
   const all = series.flatMap((s) => s.points);
@@ -88,12 +91,12 @@ export function LineChart({
             )}
           </Svg>
           {gridValues.map((g) => (
-            <Text key={`label-${g}`} style={[styles.yLabel, { top: y(g) - 8 }]}>
+            <Text key={`label-${g}`} style={[styles.yLabel, { top: y(g) - 9 }]}>
               {formatY(g)}
             </Text>
           ))}
-          <Text style={[styles.xLabel, { left: padLeft }]}>{formatShortDate(tMin)}</Text>
-          {tMax !== tMin ? <Text style={[styles.xLabel, { right: padRight }]}>{formatShortDate(tMax)}</Text> : null}
+          <Text style={[styles.xLabel, { left: padLeft }]}>{formatX(tMin)}</Text>
+          {tMax !== tMin ? <Text style={[styles.xLabel, { right: padRight }]}>{formatX(tMax)}</Text> : null}
         </>
       ) : null}
     </View>
@@ -103,6 +106,6 @@ export function LineChart({
 const styles = StyleSheet.create({
   empty: { alignItems: 'center', justifyContent: 'center' },
   emptyText: { color: colors.textFaint },
-  yLabel: { position: 'absolute', left: 0, width: 40, textAlign: 'right', color: colors.textFaint, fontSize: 10 },
-  xLabel: { position: 'absolute', bottom: 2, color: colors.textFaint, fontSize: 10 },
+  yLabel: { position: 'absolute', left: 0, width: 40, textAlign: 'right', color: colors.textFaint, fontSize: 12 },
+  xLabel: { position: 'absolute', bottom: 2, color: colors.textFaint, fontSize: 12 },
 });

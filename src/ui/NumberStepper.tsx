@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { colors, radius } from './theme';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text, TextInput } from './Text';
+import { colors, fonts, radius } from './theme';
 
 function format(value: number, decimals: number): string {
   if (!Number.isFinite(value)) return '';
@@ -67,18 +68,16 @@ export function NumberStepper({
 
 const styles = StyleSheet.create({
   wrapper: { alignItems: 'center', gap: 4, flex: 1 },
-  label: { color: colors.textDim, fontSize: 12, fontWeight: '600' },
+  label: { color: colors.textDim, fontSize: 14 },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: colors.surfaceAlt,
     borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: colors.border,
     alignSelf: 'stretch',
   },
-  btn: { width: 40, height: 44, alignItems: 'center', justifyContent: 'center' },
-  btnText: { color: colors.primary, fontSize: 22, fontWeight: '700' },
-  input: { flex: 1, color: colors.text, fontSize: 18, fontWeight: '700', textAlign: 'center', paddingVertical: 8 },
+  btn: { width: 44, height: 54, alignItems: 'center', justifyContent: 'center' },
+  btnText: { color: colors.text, fontSize: 26, fontWeight: '500' },
+  input: { flex: 1, minWidth: 0, fontFamily: fonts.display, fontSize: 28, fontWeight: '700', textAlign: 'center', paddingVertical: 4, paddingHorizontal: 0 },
   unit: { color: colors.textFaint, fontSize: 11 },
 });

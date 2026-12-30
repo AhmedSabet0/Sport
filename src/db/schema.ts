@@ -1,5 +1,20 @@
 import type { Db } from './db';
 
+/**
+ * Workouts that were left running for hours (the longest real one is 4 h) get their end moved back to
+ * the last logged set. Also runs after restoring a backup from an older version.
+ */
+export const REPAIR_DURATIONS = `
+  UPDATE sessions SET
+    auto_finished = 1,
+    finished_at = COALESCE(
+      (SELECT MAX(sl.completed_at) + 60000
+       FROM set_logs sl JOIN session_exercises se ON se.id = sl.session_exercise_id
+       WHERE se.session_id = sessions.id AND sl.completed_at BETWEEN sessions.started_at AND sessions.started_at + 14400000),
+      started_at)
+  WHERE finished_at IS NOT NULL AND finished_at - started_at > 14400000;
+`;
+
 /** Each entry upgrades the schema by one version. Never edit a shipped migration; append a new one. */
 export const MIGRATIONS: string[] = [
   `
@@ -140,6 +155,25 @@ export const MIGRATIONS: string[] = [
       WHEN 'Treadmill' THEN 'treadmill'
     END
   WHERE source = 'preset' AND catalog_key IS NULL;
+  `,
+  // v3: workouts that end by themselves, swapped-out exercises, heart rate.
+  `
+  ALTER TABLE sessions ADD COLUMN last_activity_at INTEGER;
+  ALTER TABLE sessions ADD COLUMN auto_finished INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE exercises ADD COLUMN avoided INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE set_logs ADD COLUMN hr_start INTEGER;
+  ALTER TABLE set_logs ADD COLUMN hr_peak INTEGER;
+  ALTER TABLE set_logs ADD COLUMN hr_drop INTEGER;
+
+  CREATE TABLE hr_samples (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    session_id INTEGER NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+    at INTEGER NOT NULL,
+    bpm INTEGER NOT NULL
+  );
+  CREATE INDEX idx_hr_samples_session ON hr_samples(session_id, at);
+
+  ${REPAIR_DURATIONS}
   `,
 ];
 

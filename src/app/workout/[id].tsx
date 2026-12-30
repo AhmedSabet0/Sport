@@ -2,47 +2,69 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Haptics from 'expo-haptics';
 import { useKeepAwake } from 'expo-keep-awake';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
-import { Alert, Pressable, Text, Vibration, View } from 'react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { Alert, Pressable, View } from 'react-native';
 import type { Db } from '../../db/db';
+import { listExercises, setExerciseAvoided } from '../../db/equipment';
 import {
   deleteSession,
   deleteSet,
-  finishSession,
   getExerciseHistory,
+  getHrSamples,
   getSessionDetail,
   logSet,
   removeSessionExercise,
+  reopenSession,
+  swapSessionExercise,
   type SessionExerciseDetail,
 } from '../../db/sessions';
+import { getSavedWatch } from '../../db/settings';
+import type { SwapCandidate } from '../../domain/alternatives';
 import { detectPR, type ExerciseSession } from '../../domain/analysis';
+import { lighterWeight, summarizeHeart, type HeartProfile } from '../../domain/heart';
 import { suggestNext, type Suggestion } from '../../domain/progression';
+import { clockState, elapsedMs, lastActivity, type ClockInput } from '../../domain/sessionClock';
 import { estimate1RM, formatSet, metricKindFor, performanceValue, totalVolume } from '../../domain/strength';
-import { labelize } from '../../domain/types';
-import { formatClock, formatDate, formatDuration } from '../../lib/dates';
-import { exerciseImageQuery, openHowToVideo, openImageSearch } from '../../lib/links';
+import { formatClock, formatDate, formatDuration, formatTime } from '../../lib/dates';
 import { useAction, useFocusQuery } from '../../lib/hooks';
+import { useStore } from '../../lib/store';
 import {
-  Badge,
-  Button,
-  Card,
-  EmptyState,
-  ErrorBox,
-  IconButton,
-  Loading,
-  Row,
-  Screen,
-  Small,
-  Stat,
-  Title,
-} from '../../ui/components';
+  addRest,
+  applyAdvice,
+  dismissAdvice,
+  endWorkout,
+  loadHeartProfile,
+  manualPulse,
+  refreshLive,
+  setLogged,
+  skipRest,
+  stillTraining,
+} from '../../live/engine';
+import { liveStore, type GivenAdvice } from '../../live/store';
+import { Badge, Button, Card, EmptyState, ErrorBox, IconButton, Loading, Row, Screen, SetPlates, Small, Stat, Title } from '../../ui/components';
+import { HowTo } from '../../ui/HowTo';
+import { LineChart } from '../../ui/LineChart';
 import { NumberStepper } from '../../ui/NumberStepper';
+import { ExercisePicture } from '../../ui/Pictures';
+import { ManualPulseSheet, PulseBadge, ZoneBars } from '../../ui/Pulse';
+import { Sheet } from '../../ui/Sheet';
+import { SwapSheet } from '../../ui/SwapSheet';
+import { Display, Text } from '../../ui/Text';
 import { colors, radius } from '../../ui/theme';
+
+const REOPEN_WITHIN_MS = 3 * 60 * 60 * 1000;
 
 interface ExerciseContext {
   history: ExerciseSession[];
   suggestion: Suggestion;
   previousBest: number;
+}
+
+interface Input {
+  weight: number;
+  reps: number;
+  /** When the user last touched it; newer coach advice wins over it. */
+  at: number;
 }
 
 async function loadWorkout(db: Db, sessionId: number) {
@@ -66,7 +88,14 @@ async function loadWorkout(db: Db, sessionId: number) {
       previousBest: performanceValue(previousSets, kind),
     };
   }
-  return { ...detail, contexts };
+  const finished = detail.session.finishedAt !== null;
+  const [library, savedWatch, heart, pulse] = await Promise.all([
+    listExercises(db),
+    getSavedWatch(db),
+    loadHeartProfile(db, sessionId),
+    finished ? getHrSamples(db, sessionId) : Promise.resolve([]),
+  ]);
+  return { ...detail, contexts, library, savedWatch, heart, pulse };
 }
 
 function KeepAwake() {
@@ -74,7 +103,17 @@ function KeepAwake() {
   return null;
 }
 
-function defaultInput(ex: SessionExerciseDetail, ctx: ExerciseContext | undefined) {
+function targetText(ex: SessionExerciseDetail): string | null {
+  if (!ex.targetSets || !ex.targetRepMin) return null;
+  const reps = !ex.targetRepMax || ex.targetRepMin === ex.targetRepMax ? ex.targetRepMin : `${ex.targetRepMin}-${ex.targetRepMax}`;
+  return `${ex.targetSets} × ${reps}`;
+}
+
+function isDone(ex: SessionExerciseDetail): boolean {
+  return ex.targetSets ? ex.sets.length >= ex.targetSets : false;
+}
+
+function defaultInput(ex: SessionExerciseDetail, ctx: ExerciseContext | undefined): Omit<Input, 'at'> {
   const lastLogged = ex.sets[ex.sets.length - 1];
   if (lastLogged) return { weight: lastLogged.weight, reps: lastLogged.reps };
   const lastSession = ctx?.history[0]?.sets;
@@ -82,107 +121,215 @@ function defaultInput(ex: SessionExerciseDetail, ctx: ExerciseContext | undefine
   return { weight: ctx?.suggestion.weight ?? fallbackWeight, reps: ctx?.suggestion.reps ?? ex.targetRepMin ?? 8 };
 }
 
-function ExerciseBlock({
+function SetLine({ index, set, pr, onDelete }: { index: number; set: SessionExerciseDetail['sets'][number]; pr: boolean; onDelete: () => void }) {
+  return (
+    <Row style={{ minHeight: 36 }}>
+      <Text style={{ color: colors.textFaint, width: 20, fontSize: 15 }}>{index + 1}</Text>
+      <Display size={22} style={{ flex: 1 }}>
+        {set.weight > 0 ? `${set.weight} kg` : 'Bodyweight'} × {set.reps}
+      </Display>
+      {set.hrPeak ? (
+        <Row style={{ gap: 4 }}>
+          <Ionicons name="heart" size={14} color={colors.textFaint} />
+          <Small>{set.hrPeak}</Small>
+        </Row>
+      ) : null}
+      {pr ? <Badge label="Record" color={colors.good} background={colors.goodDim} /> : null}
+      <IconButton icon="close" size={18} accessibilityLabel={`Delete set ${index + 1}`} onPress={onDelete} />
+    </Row>
+  );
+}
+
+function OpenExercise({
   ex,
   ctx,
   input,
+  lowered,
+  active,
+  busy,
   onInput,
   onLog,
   onDeleteSet,
-  onRemove,
-  busy,
+  onSwap,
+  onShow,
+  onMenu,
 }: {
   ex: SessionExerciseDetail;
   ctx: ExerciseContext | undefined;
-  input: { weight: number; reps: number };
-  onInput: (value: { weight: number; reps: number }) => void;
+  input: Omit<Input, 'at'>;
+  lowered: boolean;
+  active: boolean;
+  busy: boolean;
+  onInput: (value: Omit<Input, 'at'>) => void;
   onLog: () => void;
   onDeleteSet: (setId: number) => void;
-  onRemove: () => void;
-  busy: boolean;
+  onSwap: () => void;
+  onShow: () => void;
+  onMenu: () => void;
 }) {
-  const target =
-    ex.targetSets && ex.targetRepMin
-      ? `${ex.targetSets} × ${ex.targetRepMin === ex.targetRepMax || !ex.targetRepMax ? ex.targetRepMin : `${ex.targetRepMin}-${ex.targetRepMax}`}`
-      : null;
   const last = ctx?.history[0];
   const kind = metricKindFor([...(ctx?.history.flatMap((h) => h.sets) ?? []), ...ex.sets]);
-  const done = ex.targetSets ? ex.sets.length >= ex.targetSets : false;
-
+  const target = targetText(ex);
   return (
-    <Card style={done ? { borderColor: colors.primaryDim } : undefined}>
-      <Row style={{ alignItems: 'flex-start' }}>
-        <Pressable style={{ flex: 1 }} onPress={() => router.push(`/exercise/${ex.exerciseId}`)}>
-          <Title>{ex.exerciseName}</Title>
-          <Small>
-            {labelize(ex.primaryMuscle)}
-            {ex.equipmentName ? ` · ${ex.equipmentName}` : ''}
-            {target ? ` · ${target}` : ''}
-            {ex.restSeconds ? ` · rest ${ex.restSeconds}s` : ''}
-          </Small>
+    <Card style={{ gap: 12, padding: 14 }}>
+      <Row style={{ gap: 14, alignItems: 'flex-start' }}>
+        <Pressable accessibilityRole="button" accessibilityLabel={`How to do ${ex.exerciseName}`} onPress={onShow}>
+          <ExercisePicture name={ex.exerciseName} muscle={ex.primaryMuscle} size={124} moving={active} />
         </Pressable>
-        {done ? <Ionicons name="checkmark-circle" size={22} color={colors.primary} /> : null}
-        <IconButton
-          icon="images-outline"
-          accessibilityLabel={`Pictures of ${ex.exerciseName}`}
-          onPress={() => openImageSearch(exerciseImageQuery(ex.exerciseName))}
-        />
-        <IconButton icon="logo-youtube" accessibilityLabel={`How to do ${ex.exerciseName}`} onPress={() => openHowToVideo(ex.exerciseName)} />
-        <IconButton icon="ellipsis-vertical" accessibilityLabel={`Options for ${ex.exerciseName}`} onPress={onRemove} />
-      </Row>
-
-      {ex.notes ? <Small color={colors.info}>🗣 {ex.notes}</Small> : null}
-      {last ? <Small color={colors.textFaint}>Last time: {last.sets.map(formatSet).join(', ')}</Small> : null}
-      {ctx ? (
-        <View style={{ backgroundColor: colors.infoDim, borderRadius: radius.sm, padding: 8 }}>
-          <Text style={{ color: colors.info, fontSize: 13 }}>💡 {ctx.suggestion.message}</Text>
+        <View style={{ flex: 1, gap: 4 }}>
+          <Text style={{ fontSize: 19, fontWeight: '700', lineHeight: 23 }}>{ex.exerciseName}</Text>
+          {ex.equipmentName ? <Small>{ex.equipmentName}</Small> : null}
+          {target ? <Display size={24}>{target}</Display> : null}
         </View>
+        <IconButton icon="ellipsis-vertical" accessibilityLabel={`More for ${ex.exerciseName}`} onPress={onMenu} />
+      </Row>
+      {ex.targetSets ? <SetPlates done={ex.sets.length} total={ex.targetSets} size="large" /> : null}
+      {active ? (
+        <Row>
+          <Button title="Swap" icon="swap-horizontal" compact variant="secondary" onPress={onSwap} />
+          <Button title="How to" icon="help-circle-outline" compact variant="secondary" onPress={onShow} />
+        </Row>
       ) : null}
+
+      {active && ctx ? <Text style={{ fontSize: 15, lineHeight: 21, color: colors.info }}>{ctx.suggestion.message}</Text> : null}
+      {last ? <Small>Last time: {last.sets.map(formatSet).join(', ')}</Small> : null}
+      {ex.notes ? <Small>{ex.notes}</Small> : null}
 
       {ex.sets.map((s, i) => {
         const value = kind === 'reps' ? s.reps : estimate1RM(s.weight, s.reps);
-        const isPR = (ctx?.previousBest ?? 0) > 0 && value > (ctx?.previousBest ?? 0);
-        return (
-          <Row key={s.id} style={{ paddingVertical: 2 }}>
-            <Text style={{ color: colors.textFaint, width: 24 }}>{i + 1}</Text>
-            <Text style={{ color: colors.text, fontSize: 16, fontWeight: '700', flex: 1 }}>
-              {s.weight > 0 ? `${s.weight} kg` : 'Bodyweight'} × {s.reps}
-            </Text>
-            {isPR ? <Badge label="PR" color={colors.onPrimary} background={colors.primary} /> : null}
-            <IconButton icon="close" size={18} accessibilityLabel="Delete set" onPress={() => onDeleteSet(s.id)} />
-          </Row>
-        );
+        const best = ctx?.previousBest ?? 0;
+        return <SetLine key={s.id} index={i} set={s} pr={best > 0 && value > best} onDelete={() => onDeleteSet(s.id)} />;
       })}
 
-      <Row style={{ alignItems: 'flex-end' }}>
-        <NumberStepper
-          label="kg"
-          value={input.weight}
-          step={2.5}
-          decimals={2}
-          max={1000}
-          onChange={(weight) => onInput({ ...input, weight })}
-        />
-        <NumberStepper label="reps" value={input.reps} step={1} min={1} max={100} onChange={(reps) => onInput({ ...input, reps })} />
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Log set"
-          disabled={busy}
-          onPress={onLog}
-          style={({ pressed }) => ({
-            width: 52,
-            height: 46,
-            borderRadius: radius.md,
-            backgroundColor: colors.primary,
-            alignItems: 'center',
-            justifyContent: 'center',
-            opacity: pressed || busy ? 0.6 : 1,
-          })}
-        >
-          <Ionicons name="checkmark" size={26} color={colors.onPrimary} />
-        </Pressable>
+      <Row style={{ gap: 10 }}>
+        <NumberStepper label={lowered ? 'kg, lowered 10 %' : 'kg'} value={input.weight} step={2.5} decimals={2} max={1000} onChange={(weight) => onInput({ ...input, weight })} />
+        <NumberStepper label="Reps" value={input.reps} step={1} min={1} max={100} onChange={(reps) => onInput({ ...input, reps })} />
       </Row>
+      <Button title={`Log set ${ex.sets.length + 1}`} icon="checkmark" variant={active ? 'work' : 'secondary'} onPress={onLog} disabled={busy} />
     </Card>
+  );
+}
+
+function ClosedExercise({ ex, onPress }: { ex: SessionExerciseDetail; onPress: () => void }) {
+  const done = isDone(ex);
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`Open ${ex.exerciseName}`}
+      onPress={onPress}
+      style={({ pressed }) => ({
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 12,
+        backgroundColor: pressed ? colors.surfaceAlt : colors.surface,
+        borderRadius: radius.lg,
+        padding: 10,
+      })}
+    >
+      <ExercisePicture name={ex.exerciseName} muscle={ex.primaryMuscle} size={64} style={{ opacity: done ? 0.55 : 1 }} />
+      <View style={{ flex: 1, gap: 6 }}>
+        <Text style={{ fontSize: 17, fontWeight: '600', lineHeight: 21, color: done ? colors.textDim : colors.text }}>{ex.exerciseName}</Text>
+        {ex.targetSets ? <SetPlates done={ex.sets.length} total={ex.targetSets} /> : <Small>{ex.sets.length} sets</Small>}
+      </View>
+      {done ? <Ionicons name="checkmark-circle" size={24} color={colors.good} /> : <Small>{targetText(ex) ?? ''}</Small>}
+    </Pressable>
+  );
+}
+
+const ADVICE_ICON = { stop: 'hand-left', rest_more: 'timer', ready: 'flash', lighten: 'trending-down', high_start: 'thermometer' } as const;
+
+function AdviceBanner({ advice }: { advice: GivenAdvice }) {
+  const good = advice.kind === 'ready';
+  const tone = good ? { fg: colors.good, bg: colors.goodDim } : advice.kind === 'stop' ? { fg: '#FFFFFF', bg: colors.work } : { fg: colors.warning, bg: colors.warningDim };
+  const text = advice.kind === 'stop' ? '#FFFFFF' : colors.text;
+  const acts = advice.addRest !== undefined || advice.weightFactor !== undefined;
+  const done = [advice.addRest ? `added ${advice.addRest} seconds of rest` : null, advice.weightFactor ? 'lowered the next weight by 10 %' : null].filter(Boolean).join(' and ');
+  return (
+    <View accessibilityLiveRegion="polite" style={{ backgroundColor: tone.bg, borderRadius: radius.lg, padding: 14, gap: 8 }}>
+      <Row style={{ alignItems: 'flex-start', gap: 12 }}>
+        <Ionicons name={ADVICE_ICON[advice.kind]} size={24} color={tone.fg} />
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={{ fontSize: 17, fontWeight: '700', color: text }}>{advice.title}</Text>
+          <Text style={{ fontSize: 15, lineHeight: 21, color: text }}>
+            {advice.body}
+            {advice.applied && done ? ` I ${done}.` : ''}
+          </Text>
+        </View>
+        <IconButton icon="close" color={text} accessibilityLabel="Close advice" onPress={() => dismissAdvice()} />
+      </Row>
+      {acts && !advice.applied ? <Button title="Do it" compact onPress={applyAdvice} /> : null}
+      {advice.applied && advice.weightFactor ? <Button title="Keep my weight" compact variant="secondary" onPress={() => dismissAdvice(true)} /> : null}
+    </View>
+  );
+}
+
+function RestBar({ now, next }: { now: number; next: string }) {
+  const { rest } = useStore(liveStore);
+  if (!rest) return null;
+  const left = Math.max(0, (rest.end - now) / 1000);
+  return (
+    <View style={{ gap: 10 }}>
+      <View style={{ height: 6, borderRadius: 3, backgroundColor: colors.border, overflow: 'hidden' }}>
+        <View style={{ height: 6, backgroundColor: colors.work, width: `${Math.min(100, (left / Math.max(1, rest.total)) * 100)}%` }} />
+      </View>
+      <Row style={{ gap: 12 }}>
+        <Display size={44} style={{ minWidth: 92 }}>
+          {formatClock(left)}
+        </Display>
+        <View style={{ flex: 1 }}>
+          <Text style={{ fontWeight: '600', fontSize: 16 }}>Rest</Text>
+          <Small>{next}</Small>
+        </View>
+        <Button title="+30 s" compact variant="secondary" onPress={() => addRest(30)} />
+        <Button title="Skip" compact onPress={skipRest} />
+      </Row>
+    </View>
+  );
+}
+
+function Summary({
+  exercises,
+  contexts,
+  pulse,
+  heart,
+}: {
+  exercises: SessionExerciseDetail[];
+  contexts: Record<number, ExerciseContext>;
+  pulse: { at: number; bpm: number }[];
+  heart: HeartProfile;
+}) {
+  const summary = useMemo(() => summarizeHeart(pulse, heart), [pulse, heart]);
+  const records = exercises.flatMap((ex) => {
+    const pr = detectPR(contexts[ex.id]?.history.flatMap((h) => h.sets) ?? [], ex.sets);
+    return pr ? [{ name: ex.exerciseName, ...pr }] : [];
+  });
+  return (
+    <>
+      <Card>
+        <Title>{records.length ? (records.length === 1 ? 'One new record' : `${records.length} new records`) : 'Workout saved'}</Title>
+        {records.map((p) => (
+          <Row key={p.name} style={{ alignItems: 'flex-start' }}>
+            <Ionicons name="trophy" size={18} color={colors.good} />
+            <Text style={{ flex: 1, fontSize: 15, lineHeight: 21 }}>
+              {p.name}: {p.kind === 'e1rm' ? `${p.before.toFixed(1)} to ${p.after.toFixed(1)} kg estimated max` : `${p.before} to ${p.after} reps`}
+            </Text>
+          </Row>
+        ))}
+        {records.length ? null : <Small>No new record this time. Showing up is what builds them.</Small>}
+      </Card>
+      {summary ? (
+        <Card style={{ gap: 14 }}>
+          <Title>Pulse</Title>
+          <Row>
+            <Stat label="Average" value={String(summary.avg)} />
+            <Stat label="Highest" value={String(summary.max)} />
+            <Stat label="Load" value={String(summary.load)} />
+          </Row>
+          <LineChart series={[{ points: pulse.map((p) => ({ t: p.at, v: p.bpm })), color: colors.work, dots: false }]} height={150} formatX={formatTime} />
+          <ZoneBars summary={summary} />
+        </Card>
+      ) : null}
+    </>
   );
 }
 
@@ -190,51 +337,81 @@ export default function WorkoutScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const sessionId = Number(id);
   const { data, error, reload, db } = useFocusQuery((d) => loadWorkout(d, sessionId));
+  const live = useStore(liveStore);
   const action = useAction();
-  const [inputs, setInputs] = useState<Record<number, { weight: number; reps: number }>>({});
+  const [inputs, setInputs] = useState<Record<number, Input>>({});
   const [now, setNow] = useState(() => Date.now());
-  const [rest, setRestState] = useState<{ end: number; total: number } | null>(null);
-  // The interval reads the timer from a ref so it never needs to restart when the timer changes.
-  const restRef = useRef<{ end: number; total: number } | null>(null);
-  const setRest = (value: { end: number; total: number } | null) => {
-    restRef.current = value;
-    setRestState(value);
-  };
+  const [openDraft, setOpen] = useState<number | null>(null);
+  const [swapping, setSwapping] = useState<number | null>(null);
+  const [showing, setShowing] = useState<number | null>(null);
+  const [pulseOpen, setPulseOpen] = useState(false);
 
   const isActive = !!data && data.session.finishedAt === null;
+  const resting = live.rest !== null;
 
   useEffect(() => {
     if (!isActive) return;
-    const timer = setInterval(() => {
-      const t = Date.now();
-      setNow(t);
-      const current = restRef.current;
-      if (current && t >= current.end) {
-        restRef.current = null;
-        setRestState(null);
-        Vibration.vibrate([0, 250, 120, 250]);
-        void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-      }
-    }, 500);
+    const timer = setInterval(() => setNow(Date.now()), resting ? 250 : 1000);
     return () => clearInterval(timer);
-  }, [isActive]);
+  }, [isActive, resting]);
+
+  // The engine ended this workout while it was on the screen.
+  useEffect(() => {
+    if (isActive && live.sessionId === null) void reload();
+  }, [isActive, live.sessionId, reload]);
 
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   if (data === undefined) return <Screen><Loading /></Screen>;
   if (data === null) return <Screen><ErrorBox message="This workout no longer exists." /></Screen>;
 
-  const { session, exercises, contexts } = data;
+  const { session, exercises, contexts, library, savedWatch, heart, pulse } = data;
   const allSets = exercises.flatMap((e) => e.sets);
-  const elapsed = (session.finishedAt ?? now) - session.startedAt;
+  const clock: ClockInput = {
+    startedAt: session.startedAt,
+    finishedAt: session.finishedAt,
+    lastActivityAt: session.lastActivityAt,
+    lastSetAt: allSets.length ? Math.max(...allSets.map((s) => s.completedAt)) : null,
+  };
+  const elapsed = elapsedMs(clock, now);
+  const paused = clockState(clock, now) === 'idle';
+  const planned = exercises.reduce((n, e) => n + (e.targetSets ?? e.sets.length), 0);
+  const firstUnfinished = exercises.find((e) => !isDone(e)) ?? null;
+  const openId = openDraft ?? (isActive ? (firstUnfinished?.id ?? null) : null);
+
+  const inputFor = (ex: SessionExerciseDetail): { value: Omit<Input, 'at'>; lowered: boolean } => {
+    const own = inputs[ex.id];
+    const base = own ?? defaultInput(ex, contexts[ex.id]);
+    const lighter = live.lighter?.sessionExerciseId === ex.id && (!own || own.at < live.lighter.at) ? live.lighter : null;
+    return lighter && base.weight > 0
+      ? { value: { weight: lighterWeight(base.weight, lighter.factor), reps: base.reps }, lowered: true }
+      : { value: base, lowered: false };
+  };
+
+  const nextAfter = (ex: SessionExerciseDetail, done: number): string => {
+    if (ex.targetSets && done < ex.targetSets) return `Set ${done + 1} of ${ex.targetSets}, ${ex.exerciseName}`;
+    const next = exercises.find((e) => e.id !== ex.id && !isDone(e));
+    return next ? `Next: ${next.exerciseName}` : 'That was the last set of the plan';
+  };
 
   const log = (ex: SessionExerciseDetail) =>
     action.run(async () => {
-      const input = inputs[ex.id] ?? defaultInput(ex, contexts[ex.id]);
-      await logSet(db, ex.id, input);
+      const { value } = inputFor(ex);
+      const setId = await logSet(db, ex.id, value);
       void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+      const done = ex.sets.length + 1;
+      setInputs(({ [ex.id]: _used, ...rest }) => rest);
       if (isActive) {
-        const seconds = ex.restSeconds ?? 90;
-        setRest({ end: Date.now() + seconds * 1000, total: seconds });
+        const more = exercises.some((e) => (e.id === ex.id ? !ex.targetSets || done < ex.targetSets : !isDone(e)));
+        await setLogged(db, {
+          setId,
+          sessionExerciseId: ex.id,
+          restSeconds: more ? (ex.restSeconds ?? 90) : 0,
+          repMin: ex.targetRepMin,
+          sets: [...ex.sets, value],
+          next: nextAfter(ex, done),
+        });
+        // Move on by itself once the planned sets are done.
+        if (ex.targetSets && done === ex.targetSets) setOpen(null);
       }
       await reload();
     });
@@ -245,11 +422,22 @@ export default function WorkoutScreen() {
       await reload();
     });
 
-  const exerciseOptions = (ex: SessionExerciseDetail) =>
+  const swap = (pick: SwapCandidate, never: boolean) => {
+    const target = exercises.find((e) => e.id === swapping);
+    setSwapping(null);
+    if (!target) return;
+    void action.run(async () => {
+      const newId = await swapSessionExercise(db, target.id, pick.id);
+      if (never) await setExerciseAvoided(db, target.exerciseId, true);
+      setInputs(({ [target.id]: _old, ...rest }) => rest);
+      setOpen(newId);
+      await reload();
+    });
+  };
+
+  const menu = (ex: SessionExerciseDetail) =>
     Alert.alert(ex.exerciseName, undefined, [
-      { text: 'Pictures of the exercise', onPress: () => openImageSearch(exerciseImageQuery(ex.exerciseName)) },
-      { text: 'How to do it (video)', onPress: () => openHowToVideo(ex.exerciseName) },
-      { text: 'View progress', onPress: () => router.push(`/exercise/${ex.exerciseId}`) },
+      { text: 'Progress and history', onPress: () => router.push(`/exercise/${ex.exerciseId}`) },
       {
         text: 'Remove from workout',
         style: 'destructive',
@@ -262,20 +450,28 @@ export default function WorkoutScreen() {
       { text: 'Cancel', style: 'cancel' },
     ]);
 
-  const finish = () =>
-    Alert.alert('Finish workout?', `${allSets.length} sets logged in ${formatDuration(elapsed)}.`, [
+  const finishNow = () =>
+    void action.run(async () => {
+      if (allSets.length === 0) {
+        await deleteSession(db, session.id);
+        await refreshLive(db);
+        router.back();
+        return;
+      }
+      await endWorkout(db, session.id);
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      setOpen(null);
+      await reload();
+    });
+
+  const finish = () => {
+    const left = planned - allSets.length;
+    if (allSets.length > 0 && left <= 0) return finishNow();
+    Alert.alert(allSets.length ? 'Finish workout?' : 'Nothing logged yet', allSets.length ? `${left} planned ${left === 1 ? 'set is' : 'sets are'} left.` : 'The empty workout will be removed.', [
       { text: 'Keep going', style: 'cancel' },
-      {
-        text: 'Finish',
-        onPress: () =>
-          void action.run(async () => {
-            await finishSession(db, session.id);
-            setRest(null);
-            void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-            await reload();
-          }),
-      },
+      { text: allSets.length ? 'Finish' : 'Remove', style: allSets.length ? 'default' : 'destructive', onPress: finishNow },
     ]);
+  };
 
   const discard = () =>
     Alert.alert('Delete this workout?', 'All sets logged in it will be removed.', [
@@ -286,99 +482,164 @@ export default function WorkoutScreen() {
         onPress: () =>
           void action.run(async () => {
             await deleteSession(db, session.id);
+            await refreshLive(db);
             router.back();
           }),
       },
     ]);
 
-  const prs = exercises.flatMap((ex) => {
-    const previous = contexts[ex.id]?.history.flatMap((h) => h.sets) ?? [];
-    const pr = detectPR(previous, ex.sets);
-    return pr ? [{ name: ex.exerciseName, ...pr }] : [];
-  });
+  const reopen = () =>
+    void action.run(async () => {
+      await reopenSession(db, session.id);
+      await refreshLive(db);
+      await reload();
+    });
 
-  const restLeft = rest ? Math.max(0, (rest.end - now) / 1000) : 0;
+  const addExercise = () => router.push({ pathname: '/exercise-picker', params: { sessionId: String(session.id) } });
+  const shown = exercises.find((e) => e.id === showing) ?? null;
+  const swapped = exercises.find((e) => e.id === swapping) ?? null;
+  const restNext = live.rest && firstUnfinished ? `Next: ${firstUnfinished.exerciseName}` : 'Last set done';
+  const canReopen = !isActive && session.finishedAt !== null && now - session.finishedAt < REOPEN_WITHIN_MS && live.sessionId === null;
 
   return (
     <Screen
-      footer={
+      header={
         isActive ? (
-          <Row>
-            <Button title="Add exercise" icon="add" variant="secondary" style={{ flex: 1 }} onPress={() => router.push({ pathname: '/exercise-picker', params: { sessionId: String(session.id) } })} />
-            <Button title="Finish" icon="flag" style={{ flex: 1 }} onPress={finish} disabled={action.busy} />
+          <Row style={{ paddingHorizontal: 18, paddingVertical: 10, backgroundColor: colors.surface, gap: 22, borderBottomWidth: 1, borderBottomColor: colors.border }}>
+            <View>
+              <Display size={26} color={paused ? colors.textFaint : colors.text}>
+                {formatDuration(elapsed)}
+              </Display>
+              <Text style={{ fontSize: 13, lineHeight: 15, color: colors.textDim }}>{paused ? 'Paused' : 'Time'}</Text>
+            </View>
+            <View>
+              <Display size={26}>
+                {allSets.length}/{planned}
+              </Display>
+              <Text style={{ fontSize: 13, lineHeight: 15, color: colors.textDim }}>Sets</Text>
+            </View>
+            <View style={{ flex: 1 }} />
+            <PulseBadge profile={heart} hasWatch={savedWatch !== null} onPress={() => (savedWatch ? router.push('/watch') : setPulseOpen(true))} />
           </Row>
         ) : null
       }
+      footer={
+        isActive ? (
+          <>
+            <RestBar now={now} next={restNext} />
+            {live.rest ? null : (
+              <Row>
+                <Button title="Add exercise" icon="add" variant="secondary" style={{ flex: 1 }} onPress={addExercise} />
+                <Button title="Finish" icon="flag-outline" style={{ flex: 1 }} onPress={finish} disabled={action.busy} />
+              </Row>
+            )}
+          </>
+        ) : null
+      }
     >
-      <Stack.Screen options={{ title: session.name }} />
+      <Stack.Screen
+        options={{
+          title: session.name,
+          headerRight: isActive
+            ? () => (
+                <Pressable accessibilityRole="button" onPress={finish} hitSlop={10} style={{ paddingHorizontal: 8, paddingVertical: 6 }}>
+                  <Text style={{ fontSize: 17, fontWeight: '700', color: colors.work }}>Finish</Text>
+                </Pressable>
+              )
+            : undefined,
+        }}
+      />
       {isActive ? <KeepAwake /> : null}
 
-      {rest ? (
-        <Card style={{ borderColor: colors.info, flexDirection: 'row', alignItems: 'center' }}>
-          <Ionicons name="timer-outline" size={24} color={colors.info} />
-          <View style={{ flex: 1 }}>
-            <Text style={{ color: colors.text, fontSize: 22, fontWeight: '800' }}>Rest {formatClock(restLeft)}</Text>
-            <View style={{ height: 4, backgroundColor: colors.surfaceAlt, borderRadius: 2, marginTop: 6 }}>
-              <View style={{ height: 4, borderRadius: 2, backgroundColor: colors.info, width: `${Math.min(100, (restLeft / rest.total) * 100)}%` }} />
-            </View>
-          </View>
-          <Button title="+30s" compact variant="secondary" onPress={() => setRest({ end: rest.end + 30000, total: rest.total + 30 })} />
-          <Button title="Skip" compact variant="ghost" onPress={() => setRest(null)} />
+      {isActive && paused ? (
+        <Card>
+          <Title>Still training?</Title>
+          <Small>No set for {formatDuration(now - lastActivity(clock))}. The clock is paused, and the workout ends by itself after an hour.</Small>
+          <Row>
+            <Button
+              title="Still training"
+              variant="secondary"
+              style={{ flex: 1 }}
+              onPress={() =>
+                void action.run(async () => {
+                  await stillTraining(db, session.id);
+                  await reload();
+                })
+              }
+            />
+            <Button title="Finish" style={{ flex: 1 }} onPress={finishNow} />
+          </Row>
         </Card>
       ) : null}
-
-      <Row style={{ alignItems: 'stretch' }}>
-        <Stat label={isActive ? 'Elapsed' : 'Duration'} value={formatDuration(elapsed)} sub={formatDate(session.startedAt)} />
-        <Stat label="Sets" value={String(allSets.length)} />
-        <Stat label="Volume" value={`${Math.round(totalVolume(allSets)).toLocaleString()}`} sub="kg" />
-      </Row>
-
-      {session.notes ? (
-        <Card style={{ borderColor: colors.info }}>
-          <Small color={colors.info}>Coach</Small>
-          <Text style={{ color: colors.text, fontSize: 15, lineHeight: 21 }}>{session.notes}</Text>
-        </Card>
-      ) : null}
+      {isActive && live.advice ? <AdviceBanner advice={live.advice} /> : null}
 
       {!isActive ? (
-        <Card style={{ borderColor: colors.primary }}>
-          <Title>Workout complete 🎉</Title>
-          {prs.length ? (
-            prs.map((p) => (
-              <Small key={p.name}>
-                🏆 {p.name}: {p.kind === 'e1rm' ? `est. 1RM ${p.before.toFixed(1)} → ${p.after.toFixed(1)} kg` : `${p.before} → ${p.after} reps`}
-              </Small>
-            ))
-          ) : (
-            <Small>No new records this time. Consistency is what builds them.</Small>
-          )}
-        </Card>
+        <>
+          <Row style={{ paddingVertical: 4 }}>
+            <Stat label="Time" value={formatDuration(elapsed)} />
+            <Stat label="Sets" value={String(allSets.length)} />
+            <Stat label="Lifted" value={`${Math.round(totalVolume(allSets)).toLocaleString()} kg`} />
+          </Row>
+          <Small>
+            {formatDate(session.startedAt)}, {formatTime(session.startedAt)} to {formatTime(session.finishedAt ?? now)}.
+            {session.autoFinished ? ' You did not press Finish, so it ended at your last set.' : ''}
+          </Small>
+          {canReopen ? <Button title="Continue this workout" icon="play" variant="secondary" onPress={reopen} disabled={action.busy} /> : null}
+          <Summary exercises={exercises} contexts={contexts} pulse={pulse} heart={heart} />
+        </>
+      ) : session.notes ? (
+        <Text style={{ fontSize: 16, lineHeight: 23, color: colors.textDim }}>{session.notes}</Text>
       ) : null}
 
       {action.error ? <ErrorBox message={action.error} /> : null}
+      {exercises.length === 0 ? <EmptyState icon="barbell-outline" title="No exercises yet" body="Add the first one to start logging sets." /> : null}
 
-      {exercises.length === 0 ? (
-        <EmptyState icon="barbell-outline" title="No exercises yet" body="Add exercises from your gym to start logging sets." />
-      ) : null}
+      {exercises.map((ex) => {
+        if (ex.id !== openId) return <ClosedExercise key={ex.id} ex={ex} onPress={() => setOpen(ex.id)} />;
+        const { value, lowered } = inputFor(ex);
+        return (
+          <OpenExercise
+            key={ex.id}
+            ex={ex}
+            ctx={contexts[ex.id]}
+            input={value}
+            lowered={lowered}
+            active={isActive}
+            busy={action.busy}
+            onInput={(v) => setInputs((current) => ({ ...current, [ex.id]: { ...v, at: Date.now() } }))}
+            onLog={() => void log(ex)}
+            onDeleteSet={(setId) => void removeSet(setId)}
+            onSwap={() => setSwapping(ex.id)}
+            onShow={() => setShowing(ex.id)}
+            onMenu={() => menu(ex)}
+          />
+        );
+      })}
 
-      {exercises.map((ex) => (
-        <ExerciseBlock
-          key={ex.id}
-          ex={ex}
-          ctx={contexts[ex.id]}
-          input={inputs[ex.id] ?? defaultInput(ex, contexts[ex.id])}
-          onInput={(value) => setInputs((current) => ({ ...current, [ex.id]: value }))}
-          onLog={() => void log(ex)}
-          onDeleteSet={(setId) => void removeSet(setId)}
-          onRemove={() => exerciseOptions(ex)}
-          busy={action.busy}
-        />
-      ))}
+      <Button title="Delete workout" variant="ghost" compact onPress={discard} />
 
-      {!isActive ? (
-        <Button title="Add exercise" icon="add" variant="secondary" onPress={() => router.push({ pathname: '/exercise-picker', params: { sessionId: String(session.id) } })} />
-      ) : null}
-      <Button title="Delete workout" icon="trash-outline" variant="ghost" onPress={discard} />
+      <SwapSheet
+        source={swapped ? { id: swapped.exerciseId, name: swapped.exerciseName, primaryMuscle: swapped.primaryMuscle, secondaryMuscles: swapped.secondaryMuscles, isCompound: swapped.isCompound, equipmentId: swapped.equipmentId } : null}
+        candidates={library}
+        exclude={exercises.map((e) => e.exerciseId)}
+        onPick={swap}
+        onClose={() => setSwapping(null)}
+      />
+      <Sheet visible={shown !== null} title={shown?.exerciseName ?? ''} onClose={() => setShowing(null)}>
+        {shown ? <HowTo name={shown.exerciseName} muscle={shown.primaryMuscle} secondary={shown.secondaryMuscles} /> : null}
+      </Sheet>
+      <ManualPulseSheet
+        visible={pulseOpen}
+        onClose={() => setPulseOpen(false)}
+        onSave={(bpm) => {
+          setPulseOpen(false);
+          void manualPulse(bpm);
+        }}
+        onConnect={() => {
+          setPulseOpen(false);
+          router.push('/watch');
+        }}
+      />
     </Screen>
   );
 }

@@ -104,6 +104,8 @@ export interface Exercise {
   equipmentId: number | null;
   isCompound: boolean;
   archived: boolean;
+  /** The user asked never to get this one suggested again. */
+  avoided: boolean;
   createdAt: number;
 }
 
@@ -143,6 +145,10 @@ export interface Session {
   name: string;
   startedAt: number;
   finishedAt: number | null;
+  /** Last thing logged or tapped in it; the clock pauses when this gets old. */
+  lastActivityAt: number | null;
+  /** True when the app ended it because it was forgotten. */
+  autoFinished: boolean;
   notes: string | null;
 }
 
@@ -166,6 +172,9 @@ export interface SetLog {
   reps: number;
   rpe: number | null;
   completedAt: number;
+  hrStart: number | null;
+  hrPeak: number | null;
+  hrDrop: number | null;
 }
 
 export interface BodyMetric {

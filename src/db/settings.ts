@@ -8,6 +8,8 @@ import {
   type AiConfig,
   type Profile,
 } from '../domain/types';
+import { isPlausibleBpm } from '../domain/heart';
+import { sanitizeNotificationPrefs, type NotificationPrefs } from '../domain/reminders';
 import type { Db } from './db';
 
 export async function getSetting<T>(db: Db, key: string): Promise<T | null> {
@@ -82,4 +84,55 @@ export async function saveAiConfig(db: Db, config: AiConfig): Promise<AiConfig> 
   const clean = sanitizeAiConfig(config);
   await setSetting(db, 'ai_config', clean);
   return clean;
+}
+
+export async function getNotificationPrefs(db: Db): Promise<NotificationPrefs> {
+  return sanitizeNotificationPrefs(await getSetting<unknown>(db, 'notifications'));
+}
+
+export async function saveNotificationPrefs(db: Db, prefs: NotificationPrefs): Promise<NotificationPrefs> {
+  const clean = sanitizeNotificationPrefs(prefs);
+  await setSetting(db, 'notifications', clean);
+  return clean;
+}
+
+export interface SavedWatchSetting {
+  id: string;
+  name: string;
+}
+
+export async function getSavedWatch(db: Db): Promise<SavedWatchSetting | null> {
+  const raw = await getSetting<Partial<SavedWatchSetting>>(db, 'watch');
+  return raw && typeof raw.id === 'string' && raw.id ? { id: raw.id, name: typeof raw.name === 'string' && raw.name ? raw.name : 'Watch' } : null;
+}
+
+export async function saveWatch(db: Db, watch: SavedWatchSetting | null): Promise<void> {
+  await setSetting(db, 'watch', watch);
+}
+
+export interface HeartSettings {
+  /** Measured or typed in; null until known. */
+  resting: number | null;
+  /** Typed in by the user; null = from age and from what was seen in workouts. */
+  max: number | null;
+  /** Pulse before the first set of recent workouts. */
+  starts: number[];
+  /** true: the coach changes rest and weight by itself; false: it only suggests. */
+  auto: boolean;
+}
+
+export async function getHeartSettings(db: Db): Promise<HeartSettings> {
+  const raw = (await getSetting<Partial<Record<keyof HeartSettings, unknown>>>(db, 'heart')) ?? {};
+  const bpm = (value: unknown) => (isPlausibleBpm(value) ? Math.round(value) : null);
+  return {
+    resting: bpm(raw.resting),
+    max: bpm(raw.max),
+    starts: Array.isArray(raw.starts) ? raw.starts.filter(isPlausibleBpm).slice(-20) : [],
+    auto: raw.auto !== false,
+  };
+}
+
+export async function saveHeartSettings(db: Db, patch: Partial<HeartSettings>): Promise<HeartSettings> {
+  await setSetting(db, 'heart', { ...(await getHeartSettings(db)), ...patch });
+  return getHeartSettings(db);
 }

@@ -1,152 +1,261 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
-import { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { memo, useCallback, useMemo, useState } from 'react';
+import { Pressable, SectionList, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { answerCatalogItem, getCatalogState, type CatalogAnswer } from '../db/catalog';
 import { CATALOG_IN_ORDER, CATALOG_SECTIONS, EQUIPMENT_CATALOG, type CatalogItem } from '../domain/catalog';
 import { labelize } from '../domain/types';
 import { useAction, useFocusQuery } from '../lib/hooks';
 import { deletePhoto } from '../lib/images';
-import { machineImageQuery, openImageSearch } from '../lib/links';
-import { Button, Card, Chip, ErrorBox, Loading, Row, Screen, SectionTitle, Small, Title } from '../ui/components';
-import { MachinePicture } from '../ui/MachinePicture';
+import { Button, Chip, ErrorBox, Loading, Row, Screen, Small } from '../ui/components';
+import { ExercisePicture, MachinePicture } from '../ui/Pictures';
+import { Sheet } from '../ui/Sheet';
+import { Display, Text } from '../ui/Text';
 import { colors, radius } from '../ui/theme';
 
 type Status = CatalogAnswer | 'unanswered';
 
+/** How to recognise the machine, and what you would do on it. */
 function Details({ item }: { item: CatalogItem }) {
   return (
-    <>
-      <Text style={{ color: colors.textDim, fontSize: 15, lineHeight: 21 }}>{item.hint}</Text>
-      <Small>Trains: {item.muscles.map(labelize).join(', ')}</Small>
-      <Small color={colors.textFaint}>e.g. {item.exercises.slice(0, 3).map((e) => e.name).join(' · ')}</Small>
-      <Button
-        title="More pictures (web)"
-        icon="images-outline"
-        variant="ghost"
-        compact
-        onPress={() => openImageSearch(machineImageQuery(item.name))}
-      />
-    </>
+    <View style={{ gap: 14 }}>
+      <Text style={{ fontSize: 17, lineHeight: 24 }}>{item.hint}</Text>
+      <Small>Trains {item.muscles.map((m) => labelize(m).toLowerCase()).join(', ')}.</Small>
+      {item.exercises.length > 1 ? (
+        <View style={{ gap: 8 }}>
+          <Text style={{ fontWeight: '600', fontSize: 16 }}>What you can do with it</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+            {item.exercises.slice(0, 6).map((e) => (
+              <View key={e.name} style={{ width: '31%', gap: 4 }}>
+                <ExercisePicture name={e.name} muscle={e.primaryMuscle} style={{ borderRadius: radius.md }} />
+                <Text style={{ fontSize: 13, lineHeight: 16, color: colors.textDim }}>{e.name}</Text>
+              </View>
+            ))}
+          </View>
+        </View>
+      ) : null}
+    </View>
   );
+}
+
+/** One tap adds or removes the machine; the picture carries the tick. */
+const Tile = memo(function Tile({ item, status, onToggle, onInfo }: { item: CatalogItem; status: Status; onToggle: (item: CatalogItem, status: Status) => void; onInfo: (item: CatalogItem) => void }) {
+  const have = status === 'have';
+  return (
+    <View style={{ width: '48.5%', gap: 6 }}>
+      <Pressable
+        accessibilityRole="checkbox"
+        accessibilityState={{ checked: have }}
+        accessibilityLabel={item.name}
+        onPress={() => onToggle(item, status)}
+        style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
+      >
+        <MachinePicture catalogKey={item.key} style={{ borderWidth: 3, borderColor: have ? colors.good : 'transparent' }} />
+        <View
+          style={{
+            position: 'absolute',
+            top: 10,
+            right: 10,
+            width: 30,
+            height: 30,
+            borderRadius: 15,
+            alignItems: 'center',
+            justifyContent: 'center',
+            backgroundColor: have ? colors.good : 'rgba(255,255,255,0.9)',
+            borderWidth: have ? 0 : 2,
+            borderColor: colors.border,
+          }}
+        >
+          {have ? <Ionicons name="checkmark" size={20} color="#FFFFFF" /> : null}
+        </View>
+      </Pressable>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`About ${item.name}`}
+        onPress={() => onInfo(item)}
+        hitSlop={4}
+        style={{ flexDirection: 'row', gap: 6, alignItems: 'flex-start' }}
+      >
+        <Text style={{ flex: 1, fontSize: 16, lineHeight: 20, fontWeight: '600', color: status === 'no' ? colors.textFaint : colors.text }}>{item.name}</Text>
+        <Ionicons name="information-circle-outline" size={20} color={colors.textFaint} />
+      </Pressable>
+    </View>
+  );
+});
+
+interface PairRow {
+  key: string;
+  items: CatalogItem[];
 }
 
 export default function CatalogScreen() {
   const { data, error, reload, db } = useFocusQuery(getCatalogState);
   const action = useAction();
+  const insets = useSafeAreaInsets();
   const [skipped, setSkipped] = useState<string[]>([]);
-  const [expanded, setExpanded] = useState<string | null>(null);
+  const [modeDraft, setMode] = useState<'one' | 'all' | null>(null);
+  const [info, setInfo] = useState<CatalogItem | null>(null);
+  const [section, setSection] = useState<string | null>(null);
+
+  const run = action.run;
+  const answer = useCallback(
+    (item: CatalogItem, value: CatalogAnswer) =>
+      run(async () => {
+        const orphanPhotos = await answerCatalogItem(db, item, value);
+        orphanPhotos.forEach(deletePhoto);
+        await reload();
+      }),
+    [run, db, reload],
+  );
+  const toggle = useCallback((item: CatalogItem, status: Status) => void answer(item, status === 'have' ? 'no' : 'have'), [answer]);
+
+  const sections = useMemo(
+    () =>
+      CATALOG_SECTIONS.filter((s) => section === null || s === section).map((title) => {
+        const items = EQUIPMENT_CATALOG.filter((i) => i.section === title);
+        const rows: PairRow[] = [];
+        for (let i = 0; i < items.length; i += 2) rows.push({ key: items[i].key, items: items.slice(i, i + 2) });
+        return { title, data: rows };
+      }),
+    [section],
+  );
 
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   if (!data) return <Screen><Loading /></Screen>;
 
   const status = (key: string): Status => (data.have.has(key) ? 'have' : data.declined.has(key) ? 'no' : 'unanswered');
-  const queue = CATALOG_IN_ORDER.filter((i) => status(i.key) === 'unanswered' && !skipped.includes(i.key));
-  const current = queue[0];
-  const answered = EQUIPMENT_CATALOG.filter((i) => status(i.key) !== 'unanswered').length;
-  const haveCount = EQUIPMENT_CATALOG.filter((i) => status(i.key) === 'have').length;
   const total = EQUIPMENT_CATALOG.length;
+  const unanswered = CATALOG_IN_ORDER.filter((i) => status(i.key) === 'unanswered');
+  const current = unanswered.find((i) => !skipped.includes(i.key)) ?? null;
+  const mode = modeDraft ?? (current ? 'one' : 'all');
 
-  const answer = (item: CatalogItem, value: CatalogAnswer) =>
-    action.run(async () => {
-      const orphanPhotos = await answerCatalogItem(db, item, value);
-      orphanPhotos.forEach(deletePhoto);
-      await reload();
-    });
+  const header = (
+    <View style={{ gap: 12 }}>
+      <Row>
+        <Chip label="One by one" selected={mode === 'one'} onPress={() => setMode('one')} />
+        <Chip label="All machines" selected={mode === 'all'} onPress={() => setMode('all')} />
+      </Row>
+      <View style={{ gap: 6 }}>
+        <View style={{ height: 8, borderRadius: 4, backgroundColor: colors.border, overflow: 'hidden' }}>
+          <View style={{ height: 8, backgroundColor: colors.text, width: `${((total - unanswered.length) / total) * 100}%` }} />
+        </View>
+        <Small>
+          {unanswered.length ? `${unanswered.length} left to answer.` : 'All answered.'} {data.have.size} in your gym.
+        </Small>
+      </View>
+      {action.error ? <ErrorBox message={action.error} /> : null}
+    </View>
+  );
 
-  const scanLabel = () => router.push({ pathname: '/scan', params: { source: 'camera', mode: 'label' } });
+  if (mode === 'one') {
+    return (
+      <Screen
+        footer={
+          current ? (
+            <>
+              <Row>
+                <Button title="Don’t have it" variant="secondary" style={{ flex: 1 }} onPress={() => void answer(current, 'no')} disabled={action.busy} />
+                <Button title="I have it" icon="checkmark" style={{ flex: 1 }} onPress={() => void answer(current, 'have')} disabled={action.busy} />
+              </Row>
+              <Button title="Not sure, ask me later" variant="ghost" compact onPress={() => setSkipped((s) => [...s, current.key])} />
+            </>
+          ) : (
+            <Button title="Start a workout" variant="work" icon="play" onPress={() => router.push('/start')} />
+          )
+        }
+      >
+        {header}
+        {current ? (
+          <View style={{ gap: 14 }}>
+            <MachinePicture key={current.key} catalogKey={current.key} moving />
+            <Display size={32}>{current.name}</Display>
+            <Details item={current} />
+          </View>
+        ) : (
+          <View style={{ gap: 8, paddingVertical: 16 }}>
+            <Display size={30}>{unanswered.length ? 'That’s all for now' : 'Your gym is ready'}</Display>
+            <Small>
+              {unanswered.length
+                ? `You left ${unanswered.length} for later. They are under “All machines”.`
+                : 'Workouts are now built only from what you have. Change it any time under “All machines”.'}
+            </Small>
+          </View>
+        )}
+      </Screen>
+    );
+  }
 
   return (
-    <Screen>
-      <View style={{ gap: 6 }}>
-        <Small>
-          {answered} of {total} answered · {haveCount} in your gym
-        </Small>
-        <View style={{ height: 6, borderRadius: 3, backgroundColor: colors.surfaceAlt, overflow: 'hidden' }}>
-          <View style={{ height: 6, backgroundColor: colors.primary, width: `${(answered / total) * 100}%` }} />
-        </View>
-      </View>
-
-      {current ? (
-        <Card style={{ borderColor: colors.primary, gap: 10 }}>
-          <Small color={colors.textFaint}>DO YOU HAVE THIS? · {current.section.toUpperCase()}</Small>
-          <MachinePicture catalogKey={current.key} name={current.name} />
-          <Text style={{ color: colors.text, fontSize: 24, fontWeight: '800' }}>{current.name}</Text>
-          <Details item={current} />
-          <Row>
-            <Button
-              title="Don't have"
-              icon="close"
-              variant="secondary"
-              style={{ flex: 1 }}
-              onPress={() => void answer(current, 'no')}
-              disabled={action.busy}
-            />
-            <Button title="I have it" icon="checkmark" style={{ flex: 1 }} onPress={() => void answer(current, 'have')} disabled={action.busy} />
-          </Row>
-          <Button title="Not sure — ask me later" variant="ghost" compact onPress={() => setSkipped((s) => [...s, current.key])} />
-        </Card>
-      ) : (
-        <Card style={{ borderColor: colors.primary }}>
-          <Title>{answered === total ? 'Checklist done ✅' : 'Nothing left to ask right now'}</Title>
-          <Small>
-            {skipped.length
-              ? `You skipped ${skipped.length}. They are marked “?” in the list below — tap one to see its picture.`
-              : 'Your gym is set up. You can change any answer below.'}
-          </Small>
-          <Button title="Build today's workout" icon="flash" onPress={() => router.push('/start')} />
-        </Card>
-      )}
-      {action.error ? <ErrorBox message={action.error} /> : null}
-
-      <Pressable accessibilityRole="link" onPress={() => router.push('/credits')}>
-        <Small color={colors.textFaint}>
-          Drawings: Everkinetic, CC BY-SA 4.0 · Photos: openly licensed, credited on each picture. Tap for all picture credits.
-        </Small>
-      </Pressable>
-
-      <Card>
-        <Title>Machine not in the list?</Title>
-        <Small>Photograph the sticker or instruction placard on it — the AI reads it and adds the machine.</Small>
-        <Button title="Photograph a label" icon="pricetag-outline" variant="secondary" onPress={scanLabel} />
-      </Card>
-
-      {CATALOG_SECTIONS.map((section) => (
-        <View key={section} style={{ gap: 6 }}>
-          <SectionTitle title={section} />
-          {EQUIPMENT_CATALOG.filter((i) => i.section === section).map((item) => {
-            const s = status(item.key);
-            const open = expanded === item.key;
-            return (
-              <View key={item.key} style={{ backgroundColor: colors.surface, borderRadius: radius.md, padding: 8, gap: 8 }}>
-                <Row>
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel={`Show ${item.name}`}
-                    onPress={() => setExpanded(open ? null : item.key)}
-                    style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10 }}
-                  >
-                    <MachinePicture catalogKey={item.key} width={72} />
-                    <Text style={{ color: s === 'no' ? colors.textFaint : colors.text, fontSize: 15, flex: 1 }}>
-                      {s === 'unanswered' ? '? ' : ''}
-                      {item.name}
-                    </Text>
-                    <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={16} color={colors.textFaint} />
-                  </Pressable>
-                  <Chip label="Have" selected={s === 'have'} onPress={s === 'have' ? undefined : () => void answer(item, 'have')} />
-                  <Chip label="No" selected={s === 'no'} onPress={s === 'no' ? undefined : () => void answer(item, 'no')} />
-                </Row>
-                {open ? (
-                  <View style={{ gap: 8 }}>
-                    <MachinePicture catalogKey={item.key} name={item.name} />
-                    <Details item={item} />
-                  </View>
-                ) : null}
-              </View>
-            );
-          })}
-        </View>
-      ))}
-    </Screen>
+    <View style={{ flex: 1, backgroundColor: colors.bg }}>
+      <SectionList
+        sections={sections}
+        keyExtractor={(row) => row.key}
+        initialNumToRender={4}
+        windowSize={7}
+        removeClippedSubviews
+        stickySectionHeadersEnabled={false}
+        contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + 32, gap: 18 }}
+        ListHeaderComponent={
+          <View style={{ gap: 14 }}>
+            {header}
+            <Text style={{ fontSize: 16, lineHeight: 22 }}>Tap a picture if your gym has it. Tap the name to see what it is.</Text>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+              <Chip label="Everything" selected={section === null} onPress={() => setSection(null)} />
+              {CATALOG_SECTIONS.map((s) => (
+                <Chip key={s} label={s} selected={section === s} onPress={() => setSection(section === s ? null : s)} />
+              ))}
+            </View>
+          </View>
+        }
+        renderSectionHeader={({ section: s }) => <Display size={24}>{s.title}</Display>}
+        renderItem={({ item: row }) => (
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            {row.items.map((item) => (
+              <Tile key={item.key} item={item} status={status(item.key)} onToggle={toggle} onInfo={setInfo} />
+            ))}
+          </View>
+        )}
+        ListFooterComponent={
+          <Button title="My machine is not here" icon="camera-outline" variant="secondary" onPress={() => router.push({ pathname: '/scan', params: { source: 'camera', mode: 'label' } })} />
+        }
+      />
+      <Sheet
+        visible={info !== null}
+        title={info?.name ?? ''}
+        onClose={() => setInfo(null)}
+        footer={
+          info ? (
+            <Row>
+              <Button
+                title="Don’t have it"
+                variant="secondary"
+                style={{ flex: 1 }}
+                onPress={() => {
+                  void answer(info, 'no');
+                  setInfo(null);
+                }}
+              />
+              <Button
+                title="I have it"
+                icon="checkmark"
+                style={{ flex: 1 }}
+                onPress={() => {
+                  void answer(info, 'have');
+                  setInfo(null);
+                }}
+              />
+            </Row>
+          ) : null
+        }
+      >
+        {info ? (
+          <>
+            <MachinePicture catalogKey={info.key} moving />
+            <Details item={info} />
+          </>
+        ) : null}
+      </Sheet>
+    </View>
   );
 }

@@ -1,0 +1,14 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_HEALTH" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+  <!-- Install-time permission that qualifies the app for the "health" service type. -->
+  <uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS" />
+
+  <application>
+    <service
+      android:name=".WorkoutLiveService"
+      android:exported="false"
+      android:foregroundServiceType="health|connectedDevice" />
+  </application>
+</manifest>

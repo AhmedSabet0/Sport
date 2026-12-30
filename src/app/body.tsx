@@ -5,7 +5,7 @@ import type { Db } from '../db/db';
 import { bodyWeightTrend, movingAverage } from '../domain/analysis';
 import { dateKeyToMs, isValidDateKey, toDateKey } from '../lib/dates';
 import { useAction, useFocusQuery } from '../lib/hooks';
-import { Button, Card, ErrorBox, Field, IconButton, Loading, Row, Screen, SectionTitle, Small, Stat, Title } from '../ui/components';
+import { Button, Card, ErrorBox, Field, Group, IconButton, ListRow, Loading, Row, Screen, SectionTitle, Small, Stat, Title } from '../ui/components';
 import { LineChart } from '../ui/LineChart';
 import { NumberStepper } from '../ui/NumberStepper';
 import { colors } from '../ui/theme';
@@ -60,36 +60,35 @@ export default function BodyScreen() {
 
   return (
     <Screen>
-      <Card>
-        <Title>Log a weigh-in</Title>
-        <Small>Best: same time each morning, before eating. Logging the same date again replaces it.</Small>
-        <NumberStepper label="Weight (kg)" value={weight} step={0.1} decimals={1} min={20} max={400} onChange={setWeight} />
+      <Card style={{ gap: 12 }}>
+        <Title>Today’s weight</Title>
+        <Small>Best in the morning, before eating. Saving the same date again replaces it.</Small>
+        <NumberStepper label="kg" value={weight} step={0.1} decimals={1} min={20} max={400} onChange={setWeight} />
         <Row style={{ alignItems: 'flex-start' }}>
           <View style={{ flex: 1 }}>
             <Field label="Date" value={date} onChangeText={setDate} placeholder="YYYY-MM-DD" autoCapitalize="none" />
           </View>
           <View style={{ flex: 1 }}>
-            <Field label="Body fat % (opt.)" value={bodyFat} onChangeText={setBodyFat} keyboardType="decimal-pad" />
+            <Field label="Body fat %" value={bodyFat} onChangeText={setBodyFat} keyboardType="decimal-pad" />
           </View>
           <View style={{ flex: 1 }}>
-            <Field label="Waist cm (opt.)" value={waist} onChangeText={setWaist} keyboardType="decimal-pad" />
+            <Field label="Waist cm" value={waist} onChangeText={setWaist} keyboardType="decimal-pad" />
           </View>
         </Row>
-        <Button title="Save" icon="checkmark" onPress={save} loading={action.busy} />
+        <Button title="Save weight" onPress={save} loading={action.busy} />
         {action.error ? <ErrorBox message={action.error} /> : null}
       </Card>
 
       {metrics.length ? (
         <>
-          <Row style={{ alignItems: 'stretch' }}>
-            <Stat label="7-day avg" value={trend.average7 !== null ? trend.average7.toFixed(1) : '—'} sub="kg" />
-            <Stat
-              label="Trend (4 weeks)"
-              value={trend.direction === 'insufficient_data' ? '—' : `${trend.kgPerWeek >= 0 ? '+' : ''}${trend.kgPerWeek.toFixed(2)}`}
-              sub={trend.direction === 'insufficient_data' ? 'need 3+ entries over a week' : `kg/week · ${trend.direction}`}
-            />
-          </Row>
-          <Card>
+          <Card style={{ gap: 14 }}>
+            <Row style={{ alignItems: 'flex-start' }}>
+              <Stat label="7-day average" value={trend.average7 !== null ? `${trend.average7.toFixed(1)} kg` : '–'} />
+              <Stat
+                label={trend.direction === 'insufficient_data' ? 'Needs 3 entries in a week' : 'Per week'}
+                value={trend.direction === 'insufficient_data' ? '–' : `${trend.kgPerWeek >= 0 ? '+' : ''}${trend.kgPerWeek.toFixed(2)} kg`}
+              />
+            </Row>
             <LineChart
               series={[
                 { points, color: colors.textFaint },
@@ -97,23 +96,26 @@ export default function BodyScreen() {
               ]}
               formatY={(v) => v.toFixed(1)}
             />
-            <Small color={colors.textFaint}>Grey dots: weigh-ins · blue line: 7-day average</Small>
+            <Small color={colors.textFaint}>Dots are your weigh-ins, the blue line is the 7-day average.</Small>
           </Card>
         </>
       ) : null}
 
       <SectionTitle title="Entries" />
       {metrics.length === 0 ? <Small>No entries yet.</Small> : null}
-      {[...metrics].reverse().map((m) => (
-        <Row key={m.id} style={{ justifyContent: 'space-between' }}>
-          <Small>{m.date}</Small>
-          <Small color={colors.text}>
-            {m.weight} kg{m.bodyFat !== null ? ` · ${m.bodyFat}% fat` : ''}
-            {m.waist !== null ? ` · ${m.waist} cm` : ''}
-          </Small>
-          <IconButton icon="trash-outline" size={18} accessibilityLabel={`Delete ${m.date}`} onPress={() => remove(m.id, `${m.date}: ${m.weight} kg`)} />
-        </Row>
-      ))}
+      {metrics.length ? (
+        <Group>
+          {[...metrics].reverse().map((m, i) => (
+            <ListRow
+              key={m.id}
+              first={i === 0}
+              title={`${m.weight} kg`}
+              detail={[m.date, m.bodyFat !== null ? `${m.bodyFat}% fat` : null, m.waist !== null ? `waist ${m.waist} cm` : null].filter(Boolean).join(', ')}
+              right={<IconButton icon="trash-outline" size={18} accessibilityLabel={`Delete ${m.date}`} onPress={() => remove(m.id, `${m.date}: ${m.weight} kg`)} />}
+            />
+          ))}
+        </Group>
+      ) : null}
     </Screen>
   );
 }

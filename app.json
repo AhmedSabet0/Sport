@@ -2,12 +2,12 @@
   "expo": {
     "name": "Sport AI",
     "slug": "sport",
-    "version": "0.6.0",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "sport",
-    "userInterfaceStyle": "dark",
-    "backgroundColor": "#0B0F14",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F3F5F9",
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.ahmedsabet.sport"
@@ -15,12 +15,17 @@
     "android": {
       "package": "com.ahmedsabet.sport",
       "adaptiveIcon": {
-        "backgroundColor": "#0B0F14",
+        "backgroundColor": "#EEF1F6",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.USE_EXACT_ALARM",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.VIBRATE"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -35,6 +40,75 @@
           "cameraPermission": "Sport AI uses the camera to photograph gym equipment so the AI can recognize it.",
           "photosPermission": "Sport AI reads photos you pick so the AI can recognize gym equipment.",
           "microphonePermission": false
+        }
+      ],
+      [
+        "expo-font",
+        {
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "Barlow",
+                "fontDefinitions": [
+                  {
+                    "path": "node_modules/@expo-google-fonts/barlow/400Regular/Barlow_400Regular.ttf",
+                    "weight": 400
+                  },
+                  {
+                    "path": "node_modules/@expo-google-fonts/barlow/500Medium/Barlow_500Medium.ttf",
+                    "weight": 500
+                  },
+                  {
+                    "path": "node_modules/@expo-google-fonts/barlow/600SemiBold/Barlow_600SemiBold.ttf",
+                    "weight": 600
+                  },
+                  {
+                    "path": "node_modules/@expo-google-fonts/barlow/700Bold/Barlow_700Bold.ttf",
+                    "weight": 700
+                  }
+                ]
+              },
+              {
+                "fontFamily": "Barlow Condensed",
+                "fontDefinitions": [
+                  {
+                    "path": "node_modules/@expo-google-fonts/barlow-condensed/600SemiBold/BarlowCondensed_600SemiBold.ttf",
+                    "weight": 600
+                  },
+                  {
+                    "path": "node_modules/@expo-google-fonts/barlow-condensed/700Bold/BarlowCondensed_700Bold.ttf",
+                    "weight": 700
+                  }
+                ]
+              }
+            ]
+          },
+          "ios": {
+            "fonts": [
+              "node_modules/@expo-google-fonts/barlow/400Regular/Barlow_400Regular.ttf",
+              "node_modules/@expo-google-fonts/barlow/500Medium/Barlow_500Medium.ttf",
+              "node_modules/@expo-google-fonts/barlow/600SemiBold/Barlow_600SemiBold.ttf",
+              "node_modules/@expo-google-fonts/barlow/700Bold/Barlow_700Bold.ttf",
+              "node_modules/@expo-google-fonts/barlow-condensed/600SemiBold/BarlowCondensed_600SemiBold.ttf",
+              "node_modules/@expo-google-fonts/barlow-condensed/700Bold/BarlowCondensed_700Bold.ttf"
+            ]
+          }
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#DB3329",
+          "enableRemoteNotifications": false
+        }
+      ],
+      [
+        "react-native-ble-manager",
+        {
+          "isBleRequired": false,
+          "neverForLocation": true,
+          "bluetoothAlwaysPermission": "Sport AI reads your pulse from your watch while you train."
         }
       ]
     ]

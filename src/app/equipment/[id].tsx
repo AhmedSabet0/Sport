@@ -1,6 +1,6 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Image, Text, View } from 'react-native';
+import { Alert } from 'react-native';
 import type { Db } from '../../db/db';
 import {
   createEquipment,
@@ -15,24 +15,25 @@ import {
 import { EQUIPMENT_CATEGORIES, MUSCLES, labelize, type EquipmentCategory, type Muscle } from '../../domain/types';
 import { useAction, useDb, useFocusQuery } from '../../lib/hooks';
 import { deletePhoto } from '../../lib/images';
-import { exerciseImageQuery, machineImageQuery, openHowToVideo, openImageSearch } from '../../lib/links';
-import { MachinePicture } from '../../ui/MachinePicture';
 import {
   Button,
   Card,
   ChipGroup,
   ErrorBox,
   Field,
+  Group,
   IconButton,
+  ListRow,
   Loading,
   MultiChipGroup,
-  Row,
   Screen,
   SectionTitle,
   Small,
   Title,
 } from '../../ui/components';
-import { colors, radius } from '../../ui/theme';
+import { ExercisePicture, MachinePicture } from '../../ui/Pictures';
+import { Text } from '../../ui/Text';
+import { colors } from '../../ui/theme';
 
 function NewEquipmentForm() {
   const db = useDb();
@@ -92,6 +93,7 @@ function EquipmentDetail({ id }: { id: number }) {
   const [draft, setDraft] = useState<{ name?: string; category?: EquipmentCategory; muscles?: Muscle[] }>({});
   const [newExercise, setNewExercise] = useState('');
   const [newMuscleDraft, setNewMuscle] = useState<Muscle | null>(null);
+  const [editing, setEditing] = useState(false);
 
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   if (!data) return <Screen><Loading /></Screen>;
@@ -155,46 +157,23 @@ function EquipmentDetail({ id }: { id: number }) {
   return (
     <Screen>
       <Stack.Screen options={{ title: equipment.name }} />
-      {equipment.photoUri ? (
-        <Image source={{ uri: equipment.photoUri }} style={{ width: '100%', aspectRatio: 4 / 3, borderRadius: radius.lg }} />
-      ) : (
-        <MachinePicture catalogKey={equipment.catalogKey} name={equipment.name} />
-      )}
-      <Button
-        title="More pictures (web)"
-        icon="images-outline"
-        variant="ghost"
-        compact
-        onPress={() => openImageSearch(machineImageQuery(equipment.name))}
-      />
+      <MachinePicture catalogKey={equipment.catalogKey} photoUri={equipment.photoUri} muscle={equipment.muscles[0]} moving />
       {equipment.notes ? <Small>{equipment.notes}</Small> : null}
 
-      <Field label="Name" value={name} onChangeText={setName} />
-      <Small>Category</Small>
-      <ChipGroup options={EQUIPMENT_CATEGORIES} value={category} onChange={setCategory} />
-      <Small>Muscles</Small>
-      <MultiChipGroup options={MUSCLES} values={muscles} onChange={setMuscles} />
-      {dirty ? <Button title="Save changes" icon="save-outline" onPress={saveChanges} loading={action.busy} /> : null}
-
-      <SectionTitle title={`Exercises (${data.exercises.length})`} />
-      {data.exercises.map((e) => (
-        <Card key={e.id} style={{ paddingVertical: 12 }}>
-          <Row>
-            <View style={{ flex: 1 }}>
-              <Title>{e.name}</Title>
-              <Small>
-                {labelize(e.primaryMuscle)}
-                {e.secondaryMuscles.length ? ` + ${e.secondaryMuscles.map(labelize).join(', ')}` : ''}
-                {e.isCompound ? ' · compound' : ''}
-              </Small>
-            </View>
-            <IconButton icon="images-outline" accessibilityLabel={`Pictures of ${e.name}`} onPress={() => openImageSearch(exerciseImageQuery(e.name))} />
-            <IconButton icon="logo-youtube" accessibilityLabel={`How to do ${e.name}`} onPress={() => openHowToVideo(e.name)} />
-            <IconButton icon="stats-chart" accessibilityLabel={`Progress for ${e.name}`} onPress={() => router.push(`/exercise/${e.id}`)} />
-            <IconButton icon="trash-outline" color={colors.danger} accessibilityLabel={`Remove ${e.name}`} onPress={() => removeExercise(e.id, e.name)} />
-          </Row>
-        </Card>
-      ))}
+      <SectionTitle title="Exercises" />
+      <Group>
+        {data.exercises.map((e, i) => (
+          <ListRow
+            key={e.id}
+            first={i === 0}
+            left={<ExercisePicture name={e.name} muscle={e.primaryMuscle} size={72} />}
+            title={e.name}
+            detail={e.avoided ? 'Never suggested' : [e.primaryMuscle, ...e.secondaryMuscles].map((m) => labelize(m)).join(', ')}
+            onPress={() => router.push(`/exercise/${e.id}`)}
+            right={<IconButton icon="trash-outline" accessibilityLabel={`Remove ${e.name}`} onPress={() => removeExercise(e.id, e.name)} />}
+          />
+        ))}
+      </Group>
 
       <Card>
         <Title>Add an exercise</Title>
@@ -204,8 +183,21 @@ function EquipmentDetail({ id }: { id: number }) {
         <Button title="Add exercise" icon="add" variant="secondary" onPress={addExercise} />
       </Card>
 
+      {editing || dirty ? (
+        <Card style={{ gap: 12 }}>
+          <Title>Edit</Title>
+          <Field label="Name" value={name} onChangeText={setName} />
+          <Small>Category</Small>
+          <ChipGroup options={EQUIPMENT_CATEGORIES} value={category} onChange={setCategory} />
+          <Small>Muscles</Small>
+          <MultiChipGroup options={MUSCLES} values={muscles} onChange={setMuscles} />
+          {dirty ? <Button title="Save changes" icon="save-outline" onPress={saveChanges} loading={action.busy} /> : null}
+        </Card>
+      ) : (
+        <Button title="Edit name and muscles" icon="create-outline" variant="secondary" onPress={() => setEditing(true)} />
+      )}
       {action.error ? <ErrorBox message={action.error} /> : null}
-      <Button title="Delete equipment" icon="trash" variant="danger" onPress={remove} />
+      <Button title="I don’t have this any more" icon="trash-outline" variant="danger" onPress={remove} />
     </Screen>
   );
 }

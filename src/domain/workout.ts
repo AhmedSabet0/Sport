@@ -2,18 +2,18 @@ import { DAY_MS, type MuscleSetRow } from './analysis';
 import type { Goal, Muscle } from './types';
 
 export const FOCUSES = [
-  { key: 'push', label: 'Push', emoji: '💪', muscles: ['chest', 'shoulders', 'triceps'] },
-  { key: 'pull', label: 'Pull', emoji: '🧗', muscles: ['back', 'biceps', 'forearms'] },
-  { key: 'legs', label: 'Legs', emoji: '🦵', muscles: ['quads', 'hamstrings', 'glutes', 'calves'] },
-  { key: 'chest', label: 'Chest (bench day)', emoji: '🏋️', muscles: ['chest', 'triceps'] },
-  { key: 'back', label: 'Back', emoji: '🦅', muscles: ['back', 'biceps'] },
-  { key: 'shoulders', label: 'Shoulders', emoji: '🎯', muscles: ['shoulders'] },
-  { key: 'arms', label: 'Full arm', emoji: '💥', muscles: ['biceps', 'triceps', 'forearms'] },
-  { key: 'upper', label: 'Upper body', emoji: '⬆️', muscles: ['chest', 'back', 'shoulders', 'biceps', 'triceps'] },
-  { key: 'lower', label: 'Lower body', emoji: '⬇️', muscles: ['quads', 'hamstrings', 'glutes', 'calves', 'abs'] },
-  { key: 'full_body', label: 'Full body', emoji: '🔥', muscles: ['quads', 'chest', 'back', 'hamstrings', 'shoulders', 'abs'] },
-  { key: 'core', label: 'Abs & core', emoji: '🧱', muscles: ['abs'] },
-] as const satisfies readonly { key: string; label: string; emoji: string; muscles: readonly Muscle[] }[];
+  { key: 'push', label: 'Push', muscles: ['chest', 'shoulders', 'triceps'] },
+  { key: 'pull', label: 'Pull', muscles: ['back', 'biceps', 'forearms'] },
+  { key: 'legs', label: 'Legs', muscles: ['quads', 'hamstrings', 'glutes', 'calves'] },
+  { key: 'chest', label: 'Chest', muscles: ['chest', 'triceps'] },
+  { key: 'back', label: 'Back', muscles: ['back', 'biceps'] },
+  { key: 'shoulders', label: 'Shoulders', muscles: ['shoulders'] },
+  { key: 'arms', label: 'Arms', muscles: ['biceps', 'triceps', 'forearms'] },
+  { key: 'upper', label: 'Upper body', muscles: ['chest', 'back', 'shoulders', 'biceps', 'triceps'] },
+  { key: 'lower', label: 'Lower body', muscles: ['quads', 'hamstrings', 'glutes', 'calves', 'abs'] },
+  { key: 'full_body', label: 'Full body', muscles: ['quads', 'chest', 'back', 'hamstrings', 'shoulders', 'abs'] },
+  { key: 'core', label: 'Abs', muscles: ['abs'] },
+] as const satisfies readonly { key: string; label: string; muscles: readonly Muscle[] }[];
 
 export type FocusKey = (typeof FOCUSES)[number]['key'];
 export type Focus = (typeof FOCUSES)[number];
@@ -31,6 +31,8 @@ export interface CandidateExercise {
   primaryMuscle: Muscle;
   isCompound: boolean;
   equipmentId: number | null;
+  /** The user asked never to get this one again. */
+  avoided?: boolean;
   /** When it was last logged, if ever. */
   lastDoneAt: number | null;
 }
@@ -89,7 +91,7 @@ export function buildQuickWorkout(
 ): WorkoutDraft {
   const budget = setBudget(options.minutes, options.energy);
   const muscles = focus.muscles as readonly Muscle[];
-  const pool = candidates.filter((c) => muscles.includes(c.primaryMuscle));
+  const pool = candidates.filter((c) => !c.avoided && muscles.includes(c.primaryMuscle));
   const rank = (a: CandidateExercise, b: CandidateExercise) =>
     (b.lastDoneAt ?? -1) - (a.lastDoneAt ?? -1) || a.name.localeCompare(b.name);
   const used = new Set<number>();
@@ -174,4 +176,22 @@ export function focusFatigue(focus: Focus, recent: MuscleRecency[]): number {
   const muscles = focus.muscles as readonly Muscle[];
   const tired = muscles.filter((m) => recent.some((r) => r.muscle === m && r.daysAgo < 2 && r.sets >= 3));
   return tired.length / muscles.length;
+}
+
+/**
+ * What to train today: the split whose muscles have rested longest. Only the three classic days are
+ * compared, so the advice stays easy to follow. Null when there is no history yet.
+ */
+export function suggestFocus(rows: MuscleSetRow[], now: number): { key: FocusKey; restDays: number | null } | null {
+  if (rows.length === 0) return null;
+  const last = new Map<Muscle, number>();
+  for (const r of rows) last.set(r.primaryMuscle, Math.max(last.get(r.primaryMuscle) ?? 0, r.completedAt));
+  const options = (['push', 'pull', 'legs'] as const).map((key) => {
+    const focus = getFocus(key) as Focus;
+    const times = (focus.muscles as readonly Muscle[]).map((m) => last.get(m)).filter((t): t is number => t !== undefined);
+    return { key, at: times.length ? Math.max(...times) : null };
+  });
+  options.sort((a, b) => (a.at ?? 0) - (b.at ?? 0));
+  const best = options[0];
+  return { key: best.key, restDays: best.at === null ? null : Math.floor((now - best.at) / DAY_MS) };
 }

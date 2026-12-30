@@ -31,8 +31,11 @@ interface ExerciseRow {
   equipment_id: number | null;
   is_compound: number;
   archived: number;
+  avoided: number;
   created_at: number;
   equipment_name?: string | null;
+  catalog_key?: string | null;
+  photo_uri?: string | null;
 }
 
 export interface EquipmentWithCount extends Equipment {
@@ -41,6 +44,8 @@ export interface EquipmentWithCount extends Equipment {
 
 export interface ExerciseWithEquipment extends Exercise {
   equipmentName: string | null;
+  catalogKey: string | null;
+  photoUri: string | null;
 }
 
 function mapEquipment(row: EquipmentRow): EquipmentWithCount {
@@ -68,8 +73,11 @@ function mapExercise(row: ExerciseRow): ExerciseWithEquipment {
     equipmentId: row.equipment_id,
     isCompound: toBool(row.is_compound),
     archived: toBool(row.archived),
+    avoided: toBool(row.avoided),
     createdAt: row.created_at,
     equipmentName: row.equipment_name ?? null,
+    catalogKey: row.catalog_key ?? null,
+    photoUri: row.photo_uri ?? null,
   };
 }
 
@@ -282,7 +290,7 @@ export async function isPhotoInUse(db: Db, uri: string): Promise<boolean> {
 }
 
 const EXERCISE_SELECT = `
-  SELECT x.*, e.name AS equipment_name
+  SELECT x.*, e.name AS equipment_name, e.catalog_key, e.photo_uri
   FROM exercises x
   LEFT JOIN equipment e ON e.id = x.equipment_id`;
 
@@ -313,6 +321,11 @@ export async function createExercise(
   now = Date.now(),
 ): Promise<number> {
   return findOrCreateExercise(db, input, now);
+}
+
+/** "Never suggest this again" (or undo it). Avoided exercises stay in the library and in the history. */
+export async function setExerciseAvoided(db: Db, id: number, avoided: boolean): Promise<void> {
+  await db.runAsync('UPDATE exercises SET avoided = ? WHERE id = ?', [avoided ? 1 : 0, id]);
 }
 
 export async function setExerciseArchived(db: Db, id: number, archived: boolean): Promise<void> {

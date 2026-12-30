@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import type { CoachReport } from '../ai/schemas';
 import { generateCoachReport } from '../ai/services';
 import type { Db } from '../db/db';
@@ -10,6 +10,7 @@ import { formatDate, formatTime } from '../lib/dates';
 import { useAction, useFocusQuery } from '../lib/hooks';
 import { loadProgress } from '../lib/progress';
 import { Body, Button, Card, Chip, ErrorBox, Loading, Row, Screen, SectionTitle, Small, StatusBadge, Title } from '../ui/components';
+import { Text } from '../ui/Text';
 import { colors } from '../ui/theme';
 
 function parse(report: AiReport): CoachReport | null {
@@ -44,7 +45,7 @@ function ReportView({ report }: { report: AiReport }) {
 
       {content.wins.length ? (
         <Card>
-          <Title>✅ Wins</Title>
+          <Title>Going well</Title>
           {content.wins.map((w, i) => (
             <Text key={i} style={[{ color: colors.text, fontSize: 15, lineHeight: 21 }, align]}>• {w}</Text>
           ))}
@@ -53,7 +54,7 @@ function ReportView({ report }: { report: AiReport }) {
 
       {content.concerns.length ? (
         <Card>
-          <Title>⚠️ Watch out</Title>
+          <Title>Watch out</Title>
           {content.concerns.map((c, i) => (
             <Text key={i} style={[{ color: colors.text, fontSize: 15, lineHeight: 21 }, align]}>• {c}</Text>
           ))}
@@ -62,10 +63,10 @@ function ReportView({ report }: { report: AiReport }) {
 
       {content.recommendations.length ? (
         <Card>
-          <Title>🎯 Do this next week</Title>
+          <Title>Do this next week</Title>
           {content.recommendations.map((r, i) => (
             <View key={i} style={{ gap: 2 }}>
-              <Text style={[{ color: colors.primary, fontSize: 15, fontWeight: '700' }, align]}>{r.title}</Text>
+              <Text style={[{ color: colors.text, fontSize: 16, fontWeight: '700' }, align]}>{r.title}</Text>
               {r.detail ? <Text style={[{ color: colors.textDim, fontSize: 14, lineHeight: 20 }, align]}>{r.detail}</Text> : null}
             </View>
           ))}
@@ -109,10 +110,9 @@ export default function ReportScreen() {
   return (
     <Screen footer={<Button title={data.length ? 'New review' : 'Review my progress'} icon="sparkles" onPress={generate} loading={action.busy} />}>
       <Body dim>
-        The app measures your progress (estimated 1RM trend per exercise, weekly sets, consistency, body weight). The AI reads
-        those numbers and coaches you on what to change.
+        The app measures your strength, weekly sets, regularity and body weight. The AI reads those numbers and tells you what to change.
       </Body>
-      {action.busy ? <Loading label="Your coach is reviewing your training…" /> : null}
+      {action.busy ? <Loading label="Reviewing your training" /> : null}
       {action.error ? <ErrorBox message={action.error} /> : null}
       {current ? <ReportView report={current} /> : null}
 

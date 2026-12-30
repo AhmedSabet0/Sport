@@ -1,5 +1,4 @@
 import { router } from 'expo-router';
-import { View } from 'react-native';
 import type { CoachReport } from '../../ai/schemas';
 import { DAY_MS, movingAverage } from '../../domain/analysis';
 import { labelize, type Muscle, type TrendStatus } from '../../domain/types';
@@ -12,6 +11,8 @@ import {
   Card,
   EmptyState,
   ErrorBox,
+  Group,
+  ListRow,
   Loading,
   Row,
   Screen,
@@ -19,9 +20,10 @@ import {
   Small,
   Stat,
   StatusBadge,
-  Title,
 } from '../../ui/components';
 import { LineChart } from '../../ui/LineChart';
+import { ExercisePicture } from '../../ui/Pictures';
+import { Display } from '../../ui/Text';
 import { colors } from '../../ui/theme';
 
 const MAIN_MUSCLES: Muscle[] = ['chest', 'back', 'shoulders', 'biceps', 'triceps', 'quads', 'hamstrings', 'glutes', 'calves', 'abs'];
@@ -46,44 +48,42 @@ export default function ProgressScreen() {
 
   return (
     <Screen bottomInset={false} refreshing={loading} onRefresh={reload}>
-      <Card onPress={() => router.push('/report')} style={{ borderColor: colors.info }}>
+      <Card style={{ gap: 14 }}>
         <Row style={{ justifyContent: 'space-between' }}>
-          <Title>🤖 AI coach</Title>
-          {report?.status ? <StatusBadge status={report.status as TrendStatus} /> : null}
+          <Display size={26}>Are you getting stronger?</Display>
+          <StatusBadge status={snapshot.overallStatus} />
+        </Row>
+        <Row style={{ alignItems: 'flex-start' }}>
+          <Stat label="Going up" value={String(snapshot.counts.progressing)} />
+          <Stat label="Plateau" value={String(snapshot.counts.plateau)} />
+          <Stat label="Going down" value={String(snapshot.counts.regressing)} />
         </Row>
         <Small>
-          {parsed?.headline
-            ? `${parsed.headline} · ${relativeDay(report!.createdAt, now).toLowerCase()}`
-            : 'Ask the AI to review your training and tell you if you are progressing.'}
+          Exercises over the last 8 weeks. {snapshot.counts.insufficient_data ? `${snapshot.counts.insufficient_data} more need a few workouts before they count.` : ''}
         </Small>
-        <Button title={report ? 'Open coach review' : 'Get my first review'} icon="sparkles" compact variant="secondary" onPress={() => router.push('/report')} />
       </Card>
 
-      <SectionTitle title="Overall" action={<StatusBadge status={snapshot.overallStatus} />} />
-      <Small>
-        Based on the trend of each exercise over the last 8 weeks: {snapshot.counts.progressing} progressing,{' '}
-        {snapshot.counts.plateau} on a plateau, {snapshot.counts.regressing} going down, {snapshot.counts.insufficient_data}{' '}
-        need more data.
-      </Small>
-      <Row style={{ alignItems: 'stretch' }}>
-        <Stat label="Last 7 days" value={`${snapshot.sessions.last7}/${snapshot.sessions.targetPerWeek}`} sub="workouts" />
-        <Stat label="Last 28 days" value={String(snapshot.sessions.last28)} sub="workouts" />
-        <Stat label="Adherence" value={`${snapshot.sessions.consistencyPct}%`} sub="of plan" />
-      </Row>
+      <Group>
+        <ListRow
+          first
+          title="AI coach"
+          detail={parsed?.headline ? `${parsed.headline} (${relativeDay(report!.createdAt, now).toLowerCase()})` : 'Get a review of your training and what to change'}
+          onPress={() => router.push('/report')}
+          right={report?.status ? <StatusBadge status={report.status as TrendStatus} /> : undefined}
+        />
+        <ListRow title="Workouts in the last 7 days" right={<Display size={24}>{`${snapshot.sessions.last7} of ${snapshot.sessions.targetPerWeek}`}</Display>} />
+        <ListRow title="Workouts in the last 28 days" right={<Display size={24}>{String(snapshot.sessions.last28)}</Display>} />
+      </Group>
 
-      <SectionTitle title="Body weight" action={<Button title="Log" icon="add" compact variant="secondary" onPress={() => router.push('/body')} />} />
+      <SectionTitle title="Body weight" action={<Button title="Add" compact variant="secondary" onPress={() => router.push('/body')} />} />
       {bodyPoints.length === 0 ? (
         <Small>No weigh-ins yet. Weigh yourself in the morning, a few times a week.</Small>
       ) : (
         <Card>
-          <Row style={{ alignItems: 'stretch' }}>
-            <Stat label="Latest" value={bw.latest !== null ? `${bw.latest}` : '—'} sub="kg" />
-            <Stat label="7-day avg" value={bw.average7 !== null ? bw.average7.toFixed(1) : '—'} sub="kg" />
-            <Stat
-              label="Trend"
-              value={bw.direction === 'insufficient_data' ? '—' : `${bw.kgPerWeek >= 0 ? '+' : ''}${bw.kgPerWeek.toFixed(2)}`}
-              sub={bw.direction === 'insufficient_data' ? 'need more data' : `kg/week · ${bw.direction}`}
-            />
+          <Row style={{ alignItems: 'flex-start' }}>
+            <Stat label="Latest, kg" value={bw.latest !== null ? `${bw.latest}` : '–'} />
+            <Stat label="7-day average" value={bw.average7 !== null ? bw.average7.toFixed(1) : '–'} />
+            <Stat label="Per week" value={bw.direction === 'insufficient_data' ? '–' : `${bw.kgPerWeek >= 0 ? '+' : ''}${bw.kgPerWeek.toFixed(2)}`} />
           </Row>
           <LineChart
             height={150}
@@ -96,8 +96,8 @@ export default function ProgressScreen() {
         </Card>
       )}
 
-      <SectionTitle title="Sets per muscle (7 days)" />
-      <Small>Grey band = 10-20 hard sets per week, a common target for muscle growth.</Small>
+      <SectionTitle title="Sets per muscle, last 7 days" />
+      <Small>The grey band is 10 to 20 sets, a common target for muscle growth.</Small>
       <Card>
         {MAIN_MUSCLES.map((m) => (
           <BarRow key={m} label={labelize(m)} value={snapshot.weeklySets[m]} max={25} bandFrom={10} bandTo={20} />
@@ -108,20 +108,21 @@ export default function ProgressScreen() {
       {snapshot.exercises.length === 0 ? (
         <EmptyState icon="stats-chart-outline" title="Nothing logged yet" body="Finish a few workouts and your progress shows up here." />
       ) : null}
-      {snapshot.exercises.map((e) => (
-        <Card key={e.exerciseId} onPress={() => router.push(`/exercise/${e.exerciseId}`)} style={{ paddingVertical: 12 }}>
-          <Row style={{ justifyContent: 'space-between' }}>
-            <View style={{ flex: 1 }}>
-              <Title>{e.name}</Title>
-              <Small>
-                {labelize(e.primaryMuscle)} · {e.sessions} workouts
-                {e.status !== 'insufficient_data' ? ` · ${e.pctPerWeek >= 0 ? '+' : ''}${e.pctPerWeek.toFixed(1)}%/week` : ''}
-              </Small>
-            </View>
-            <StatusBadge status={e.status} />
-          </Row>
-        </Card>
-      ))}
+      {snapshot.exercises.length ? (
+        <Group>
+          {snapshot.exercises.map((e, i) => (
+            <ListRow
+              key={e.exerciseId}
+              first={i === 0}
+              left={<ExercisePicture name={e.name} muscle={e.primaryMuscle} size={56} />}
+              title={e.name}
+              detail={e.status !== 'insufficient_data' ? `${e.pctPerWeek >= 0 ? '+' : ''}${e.pctPerWeek.toFixed(1)}% a week, ${e.sessions} workouts` : `${e.sessions} workouts`}
+              onPress={() => router.push(`/exercise/${e.exerciseId}`)}
+              right={<StatusBadge status={e.status} />}
+            />
+          ))}
+        </Group>
+      ) : null}
     </Screen>
   );
 }

@@ -1,0 +1,702 @@
+{
+ "45-degree-glute-extension": {
+  "cover": "b",
+  "grip": true
+ },
+ "ab-wheel-rollout": {
+  "cover": "b",
+  "grip": true
+ },
+ "air-bike-sprints": {
+  "cover": "a",
+  "grip": true
+ },
+ "assisted-dip": {
+  "cover": "a",
+  "grip": true
+ },
+ "assisted-pull-up": {
+  "cover": "a",
+  "grip": true
+ },
+ "back-extension": {
+  "cover": "b",
+  "grip": true
+ },
+ "band-lateral-walk": {
+  "cover": "b",
+  "grip": false
+ },
+ "band-pull-apart": {
+  "cover": "b",
+  "grip": false
+ },
+ "barbell-back-squat": {
+  "cover": "b",
+  "grip": false
+ },
+ "barbell-bench-press": {
+  "cover": "a",
+  "grip": false
+ },
+ "barbell-bent-over-row": {
+  "cover": "b",
+  "grip": false
+ },
+ "barbell-curl": {
+  "cover": "b",
+  "grip": false
+ },
+ "barbell-deadlift": {
+  "cover": "a",
+  "grip": false
+ },
+ "barbell-front-squat": {
+  "cover": "b",
+  "grip": false
+ },
+ "barbell-hip-thrust": {
+  "cover": "b",
+  "grip": false
+ },
+ "barbell-overhead-press": {
+  "cover": "a",
+  "grip": false
+ },
+ "barbell-romanian-deadlift": {
+  "cover": "a",
+  "grip": false
+ },
+ "barbell-split-squat": {
+  "cover": "b",
+  "grip": false
+ },
+ "battle-rope-waves": {
+  "cover": "a",
+  "grip": true
+ },
+ "belt-squat": {
+  "cover": "b",
+  "grip": true
+ },
+ "bench-dip": {
+  "cover": "a",
+  "grip": false
+ },
+ "bodyweight-walking-lunge": {
+  "cover": "b",
+  "grip": false
+ },
+ "box-jump": {
+  "cover": "b",
+  "grip": false
+ },
+ "box-step-up": {
+  "cover": "b",
+  "grip": false
+ },
+ "bulgarian-split-squat": {
+  "cover": "b",
+  "grip": false
+ },
+ "cable-crossover-fly": {
+  "cover": "a",
+  "grip": true
+ },
+ "cable-crunch": {
+  "cover": "b",
+  "grip": false
+ },
+ "cable-curl": {
+  "cover": "b",
+  "grip": true
+ },
+ "cable-face-pull": {
+  "cover": "b",
+  "grip": false
+ },
+ "cable-fly": {
+  "cover": "a",
+  "grip": true
+ },
+ "cable-lateral-raise": {
+  "cover": "b",
+  "grip": true
+ },
+ "cable-overhead-triceps-extension": {
+  "cover": "b",
+  "grip": false
+ },
+ "cable-reverse-fly": {
+  "cover": "b",
+  "grip": true
+ },
+ "cable-rope-pushdown": {
+  "cover": "b",
+  "grip": false
+ },
+ "cable-triceps-pushdown": {
+  "cover": "b",
+  "grip": true
+ },
+ "cable-woodchop": {
+  "cover": "b",
+  "grip": true
+ },
+ "captain-chair-leg-raise": {
+  "cover": "b",
+  "grip": true
+ },
+ "chest-supported-dumbbell-row": {
+  "cover": "b",
+  "grip": false
+ },
+ "chest-supported-t-bar-row": {
+  "cover": "b",
+  "grip": true
+ },
+ "chin-up": {
+  "cover": "b",
+  "grip": false
+ },
+ "close-grip-bench-press": {
+  "cover": "a",
+  "grip": false
+ },
+ "close-grip-lat-pulldown": {
+  "cover": "a",
+  "grip": true
+ },
+ "crunch": {
+  "cover": "b",
+  "grip": false
+ },
+ "decline-barbell-bench-press": {
+  "cover": "a",
+  "grip": false
+ },
+ "decline-crunch": {
+  "cover": "b",
+  "grip": false
+ },
+ "decline-sit-up": {
+  "cover": "a",
+  "grip": false
+ },
+ "dumbbell-bench-press": {
+  "cover": "a",
+  "grip": false
+ },
+ "dumbbell-curl": {
+  "cover": "b",
+  "grip": false
+ },
+ "dumbbell-lateral-raise": {
+  "cover": "b",
+  "grip": false
+ },
+ "dumbbell-preacher-curl": {
+  "cover": "b",
+  "grip": false
+ },
+ "dumbbell-pullover": {
+  "cover": "a",
+  "grip": false
+ },
+ "dumbbell-romanian-deadlift": {
+  "cover": "b",
+  "grip": false
+ },
+ "dumbbell-shoulder-press": {
+  "cover": "a",
+  "grip": false
+ },
+ "dumbbell-shrug": {
+  "cover": "b",
+  "grip": false
+ },
+ "ez-bar-curl": {
+  "cover": "b",
+  "grip": false
+ },
+ "ez-bar-preacher-curl": {
+  "cover": "b",
+  "grip": false
+ },
+ "ez-bar-reverse-curl": {
+  "cover": "b",
+  "grip": false
+ },
+ "ez-bar-skull-crusher": {
+  "cover": "a",
+  "grip": false
+ },
+ "elliptical-session": {
+  "cover": "a",
+  "grip": true
+ },
+ "fixed-barbell-curl": {
+  "cover": "b",
+  "grip": false
+ },
+ "fixed-barbell-skull-crusher": {
+  "cover": "a",
+  "grip": false
+ },
+ "fixed-barbell-upright-row": {
+  "cover": "b",
+  "grip": false
+ },
+ "flat-dumbbell-fly": {
+  "cover": "a",
+  "grip": false
+ },
+ "foam-roll-quads": {
+  "cover": "a",
+  "grip": false
+ },
+ "ghd-back-extension": {
+  "cover": "b",
+  "grip": false
+ },
+ "ghd-sit-up": {
+  "cover": "a",
+  "grip": false
+ },
+ "glute-bridge": {
+  "cover": "b",
+  "grip": false
+ },
+ "glute-ham-raise": {
+  "cover": "b",
+  "grip": false
+ },
+ "goblet-squat": {
+  "cover": "b",
+  "grip": false
+ },
+ "hack-squat": {
+  "cover": "b",
+  "grip": true
+ },
+ "hammer-curl": {
+  "cover": "b",
+  "grip": false
+ },
+ "hanging-knee-raise": {
+  "cover": "b",
+  "grip": false
+ },
+ "heavy-bag-rounds": {
+  "cover": "b",
+  "grip": false
+ },
+ "hip-abduction-machine": {
+  "cover": "b",
+  "grip": true
+ },
+ "hip-adduction-machine": {
+  "cover": "a",
+  "grip": true
+ },
+ "incline-barbell-bench-press": {
+  "cover": "a",
+  "grip": false
+ },
+ "incline-dumbbell-curl": {
+  "cover": "a",
+  "grip": false
+ },
+ "incline-dumbbell-press": {
+  "cover": "a",
+  "grip": false
+ },
+ "jump-rope-intervals": {
+  "cover": "b",
+  "grip": true
+ },
+ "kettlebell-farmer-carry": {
+  "cover": "a",
+  "grip": false
+ },
+ "kettlebell-goblet-squat": {
+  "cover": "b",
+  "grip": false
+ },
+ "kettlebell-swing": {
+  "cover": "b",
+  "grip": false
+ },
+ "landmine-press": {
+  "cover": "b",
+  "grip": false
+ },
+ "landmine-row": {
+  "cover": "b",
+  "grip": true
+ },
+ "landmine-squat": {
+  "cover": "b",
+  "grip": false
+ },
+ "lat-pulldown": {
+  "cover": "a",
+  "grip": true
+ },
+ "leg-extension": {
+  "cover": "b",
+  "grip": true
+ },
+ "leg-press": {
+  "cover": "a",
+  "grip": true
+ },
+ "leg-press-calf-raise": {
+  "cover": "b",
+  "grip": true
+ },
+ "low-to-high-cable-fly": {
+  "cover": "a",
+  "grip": true
+ },
+ "lying-leg-curl": {
+  "cover": "b",
+  "grip": true
+ },
+ "lying-leg-raise": {
+  "cover": "b",
+  "grip": false
+ },
+ "machine-back-extension": {
+  "cover": "b",
+  "grip": false
+ },
+ "machine-biceps-curl": {
+  "cover": "b",
+  "grip": true
+ },
+ "machine-chest-press": {
+  "cover": "a",
+  "grip": true
+ },
+ "machine-crunch": {
+  "cover": "b",
+  "grip": true
+ },
+ "machine-decline-chest-press": {
+  "cover": "a",
+  "grip": true
+ },
+ "machine-glute-kickback": {
+  "cover": "b",
+  "grip": true
+ },
+ "machine-high-row": {
+  "cover": "b",
+  "grip": true
+ },
+ "machine-hip-thrust": {
+  "cover": "b",
+  "grip": true
+ },
+ "machine-incline-chest-press": {
+  "cover": "a",
+  "grip": true
+ },
+ "machine-lateral-raise": {
+  "cover": "b",
+  "grip": true
+ },
+ "machine-overhead-triceps-extension": {
+  "cover": "b",
+  "grip": true
+ },
+ "machine-preacher-curl": {
+  "cover": "b",
+  "grip": true
+ },
+ "machine-pullover": {
+  "cover": "b",
+  "grip": true
+ },
+ "machine-row": {
+  "cover": "b",
+  "grip": true
+ },
+ "machine-shoulder-press": {
+  "cover": "a",
+  "grip": true
+ },
+ "machine-shrug": {
+  "cover": "b",
+  "grip": true
+ },
+ "machine-torso-rotation": {
+  "cover": "b",
+  "grip": true
+ },
+ "machine-triceps-extension": {
+  "cover": "b",
+  "grip": true
+ },
+ "machine-v-squat": {
+  "cover": "b",
+  "grip": true
+ },
+ "medicine-ball-russian-twist": {
+  "cover": "b",
+  "grip": false
+ },
+ "medicine-ball-slam": {
+  "cover": "a",
+  "grip": false
+ },
+ "one-arm-dumbbell-row": {
+  "cover": "a",
+  "grip": false
+ },
+ "overhead-dumbbell-triceps-extension": {
+  "cover": "a",
+  "grip": false
+ },
+ "parallel-bar-dip": {
+  "cover": "a",
+  "grip": true
+ },
+ "pec-deck-fly": {
+  "cover": "a",
+  "grip": true
+ },
+ "pendulum-squat": {
+  "cover": "b",
+  "grip": true
+ },
+ "plank": {
+  "cover": "a",
+  "grip": false
+ },
+ "plate-loaded-chest-press": {
+  "cover": "a",
+  "grip": true
+ },
+ "plate-loaded-decline-press": {
+  "cover": "a",
+  "grip": true
+ },
+ "plate-loaded-high-row": {
+  "cover": "b",
+  "grip": true
+ },
+ "plate-loaded-incline-press": {
+  "cover": "a",
+  "grip": true
+ },
+ "plate-loaded-lat-pulldown": {
+  "cover": "a",
+  "grip": true
+ },
+ "plate-loaded-low-row": {
+  "cover": "b",
+  "grip": true
+ },
+ "plate-loaded-shoulder-press": {
+  "cover": "a",
+  "grip": true
+ },
+ "pull-up": {
+  "cover": "b",
+  "grip": false
+ },
+ "push-up": {
+  "cover": "b",
+  "grip": false
+ },
+ "recumbent-bike-session": {
+  "cover": "a",
+  "grip": true
+ },
+ "reverse-pec-deck": {
+  "cover": "b",
+  "grip": true
+ },
+ "rowing-machine-intervals": {
+  "cover": "b",
+  "grip": true
+ },
+ "seated-cable-row": {
+  "cover": "b",
+  "grip": true
+ },
+ "seated-calf-raise": {
+  "cover": "b",
+  "grip": true
+ },
+ "seated-dip-machine": {
+  "cover": "b",
+  "grip": true
+ },
+ "seated-dumbbell-shoulder-press": {
+  "cover": "a",
+  "grip": false
+ },
+ "seated-leg-curl": {
+  "cover": "b",
+  "grip": true
+ },
+ "seated-leg-press": {
+  "cover": "a",
+  "grip": true
+ },
+ "single-arm-cable-row": {
+  "cover": "b",
+  "grip": true
+ },
+ "single-leg-hip-thrust": {
+  "cover": "b",
+  "grip": false
+ },
+ "ski-erg-intervals": {
+  "cover": "b",
+  "grip": true
+ },
+ "sled-pull": {
+  "cover": "a",
+  "grip": true
+ },
+ "sled-push": {
+  "cover": "a",
+  "grip": true
+ },
+ "smith-machine-hip-thrust": {
+  "cover": "b",
+  "grip": false
+ },
+ "smith-machine-incline-press": {
+  "cover": "a",
+  "grip": false
+ },
+ "smith-machine-shoulder-press": {
+  "cover": "a",
+  "grip": false
+ },
+ "smith-machine-squat": {
+  "cover": "b",
+  "grip": false
+ },
+ "spin-bike-intervals": {
+  "cover": "a",
+  "grip": true
+ },
+ "stability-ball-crunch": {
+  "cover": "b",
+  "grip": false
+ },
+ "stability-ball-leg-curl": {
+  "cover": "b",
+  "grip": false
+ },
+ "stair-climber-session": {
+  "cover": "a",
+  "grip": true
+ },
+ "standing-cable-chest-press": {
+  "cover": "a",
+  "grip": true
+ },
+ "standing-calf-raise": {
+  "cover": "b",
+  "grip": true
+ },
+ "standing-single-leg-curl": {
+  "cover": "b",
+  "grip": true
+ },
+ "stationary-bike-intervals": {
+  "cover": "a",
+  "grip": true
+ },
+ "straight-arm-pulldown": {
+  "cover": "b",
+  "grip": true
+ },
+ "suspension-knee-tuck": {
+  "cover": "b",
+  "grip": false
+ },
+ "suspension-push-up": {
+  "cover": "b",
+  "grip": true
+ },
+ "suspension-row": {
+  "cover": "b",
+  "grip": true
+ },
+ "t-bar-row": {
+  "cover": "b",
+  "grip": true
+ },
+ "trap-bar-deadlift": {
+  "cover": "a",
+  "grip": true
+ },
+ "trap-bar-farmer-carry": {
+  "cover": "a",
+  "grip": true
+ },
+ "trap-bar-shrug": {
+  "cover": "b",
+  "grip": true
+ },
+ "treadmill-incline-walk": {
+  "cover": "a",
+  "grip": true
+ },
+ "wall-ball-shot": {
+  "cover": "a",
+  "grip": false
+ },
+ "wide-grip-cable-row": {
+  "cover": "b",
+  "grip": true
+ },
+ "machine-barbell": {
+  "cover": "a",
+  "grip": false
+ },
+ "machine-chest-press-machine": {
+  "cover": "a",
+  "grip": true
+ },
+ "machine-dumbbells": {
+  "cover": "a",
+  "grip": false
+ },
+ "machine-ez-bar": {
+  "cover": "a",
+  "grip": false
+ },
+ "machine-fixed-barbells": {
+  "cover": "a",
+  "grip": false
+ },
+ "machine-hip-thrust-bench": {
+  "cover": "b",
+  "grip": false
+ },
+ "machine-kettlebells": {
+  "cover": "a",
+  "grip": false
+ },
+ "machine-lat-row-combo": {
+  "cover": "a",
+  "grip": true
+ },
+ "machine-multi-gym": {
+  "cover": "a",
+  "grip": true
+ },
+ "machine-power-tower": {
+  "cover": "a",
+  "grip": true
+ }
+}

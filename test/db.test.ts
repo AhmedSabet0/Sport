@@ -69,10 +69,10 @@ async function seedGym(target: Db) {
 describe('schema', () => {
   it('migrates once and is idempotent', async () => {
     const raw = await createRawTestDb();
-    expect(await migrate(raw)).toBe(2);
-    expect(await migrate(raw)).toBe(2);
+    expect(await migrate(raw)).toBe(3);
+    expect(await migrate(raw)).toBe(3);
     const row = await raw.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
-    expect(row?.user_version).toBe(2);
+    expect(row?.user_version).toBe(3);
     const fk = await raw.getFirstAsync<{ foreign_keys: number }>('PRAGMA foreign_keys');
     expect(fk?.foreign_keys).toBe(1);
   });
@@ -188,7 +188,8 @@ describe('sessions', () => {
     await logSet(db, se2, { weight: 62.5, reps: 8 }, T0 + 3 * DAY + 60000);
 
     const detail = (await getSessionDetail(db, s1))!;
-    expect(detail.session.finishedAt).toBe(T0 + 3600000);
+    // Finished long after the last set: the workout ends a minute after that set, not when the button was pressed.
+    expect(detail.session.finishedAt).toBe(T0 + 180000);
     expect(detail.exercises[0].sets.map((s) => s.setIndex)).toEqual([1, 2]);
     expect(detail.exercises[0]).toMatchObject({ exerciseName: 'Bench Press', targetSets: 3 });
 
@@ -294,7 +295,7 @@ describe('schema v2 upgrade', () => {
     );
     await raw.runAsync("INSERT INTO sessions (name, started_at) VALUES ('Old workout', 5)");
 
-    expect(await migrate(raw)).toBe(2);
+    expect(await migrate(raw)).toBe(3);
     const rows = await raw.getAllAsync<{ name: string; catalog_key: string | null }>('SELECT name, catalog_key FROM equipment ORDER BY id');
     expect(rows).toEqual([
       { name: 'Dumbbells', catalog_key: 'dumbbells' },
@@ -303,7 +304,7 @@ describe('schema v2 upgrade', () => {
     ]);
     expect(await raw.getFirstAsync('SELECT name FROM sessions')).toEqual({ name: 'Old workout' });
     const version = await raw.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
-    expect(version?.user_version).toBe(2);
+    expect(version?.user_version).toBe(3);
   });
 });
 

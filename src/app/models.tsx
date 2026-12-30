@@ -71,10 +71,10 @@ export default function ModelsScreen() {
         <Chip label="Accepts images" selected={visionOnly} onPress={() => setVisionOnly((v) => !v)} />
       </Row>
       {error ? <ErrorBox message={error} /> : null}
-      {!models && !error ? <Loading label="Loading models from OpenRouter…" /> : null}
+      {!models && !error ? <Loading label="Loading models" /> : null}
 
       {filtered.map((m) => (
-        <Card key={m.id} onPress={() => void choose(m.id)} style={m.id === current ? { borderColor: colors.primary } : { paddingVertical: 12 }}>
+        <Card key={m.id} onPress={() => void choose(m.id)} style={{ paddingVertical: 12, borderWidth: 2, borderColor: m.id === current ? colors.text : colors.surface }}>
           <Row style={{ justifyContent: 'space-between' }}>
             <Title>{m.name}</Title>
             {m.inputModalities.includes('image') ? <Badge label="vision" color={colors.info} background={colors.infoDim} /> : null}

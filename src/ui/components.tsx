@@ -8,8 +8,6 @@ import {
   RefreshControl,
   ScrollView,
   StyleSheet,
-  Text,
-  TextInput,
   View,
   type StyleProp,
   type TextInputProps,
@@ -17,6 +15,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { labelize, type TrendStatus } from '../domain/types';
+import { Display, Text, TextInput } from './Text';
 import { colors, radius, spacing, statusStyle } from './theme';
 
 export type IconName = ComponentProps<typeof Ionicons>['name'];
@@ -27,6 +26,7 @@ export function Screen({
   refreshing,
   onRefresh,
   footer,
+  header,
   bottomInset = true,
 }: {
   children: ReactNode;
@@ -34,6 +34,8 @@ export function Screen({
   refreshing?: boolean;
   onRefresh?: () => void;
   footer?: ReactNode;
+  /** Stays in place above the scrolling content. */
+  header?: ReactNode;
   /** Stack screens need the home-indicator inset; tab screens already sit above the tab bar. */
   bottomInset?: boolean;
 }) {
@@ -42,6 +44,7 @@ export function Screen({
   const paddingBottom = (bottomInset ? insets.bottom : 0) + spacing.xl;
   return (
     <KeyboardAvoidingView style={styles.flex} behavior="padding" keyboardVerticalOffset={headerHeight}>
+      {header}
       {scroll ? (
         <ScrollView
           style={styles.flex}
@@ -74,7 +77,8 @@ export function Card({ children, style, onPress }: { children: ReactNode; style?
   return <View style={[styles.card, style]}>{children}</View>;
 }
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
+/** `work` is the one red button of a screen: it starts or logs training. */
+type ButtonVariant = 'work' | 'primary' | 'secondary' | 'ghost' | 'danger';
 
 export function Button({
   title,
@@ -96,9 +100,10 @@ export function Button({
   style?: StyleProp<ViewStyle>;
 }) {
   const palette = {
+    work: { bg: colors.work, fg: '#FFFFFF', border: colors.work },
     primary: { bg: colors.primary, fg: colors.onPrimary, border: colors.primary },
-    secondary: { bg: colors.surfaceAlt, fg: colors.text, border: colors.border },
-    ghost: { bg: 'transparent', fg: colors.primary, border: 'transparent' },
+    secondary: { bg: colors.surface, fg: colors.text, border: colors.border },
+    ghost: { bg: 'transparent', fg: colors.text, border: 'transparent' },
     danger: { bg: colors.dangerDim, fg: colors.danger, border: colors.dangerDim },
   }[variant];
   const inactive = disabled || loading;
@@ -227,8 +232,85 @@ export function MultiChipGroup<T extends string>({
 export function SectionTitle({ title, action }: { title: string; action?: ReactNode }) {
   return (
     <View style={styles.sectionRow}>
-      <Text style={styles.sectionTitle}>{title}</Text>
+      <Display size={22} style={{ flex: 1 }}>
+        {title}
+      </Display>
       {action}
+    </View>
+  );
+}
+
+/** White sheet that holds rows; the rows are separated by hairlines, not by cards. */
+export function Group({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
+  return <View style={[styles.group, style]}>{children}</View>;
+}
+
+/** One line of a Group: something on the left, title and detail, a value or control on the right. */
+export function ListRow({
+  title,
+  detail,
+  detailColor,
+  left,
+  right,
+  onPress,
+  first,
+  accessibilityLabel,
+}: {
+  title: string;
+  detail?: string | null;
+  detailColor?: string;
+  left?: ReactNode;
+  right?: ReactNode;
+  onPress?: () => void;
+  /** Leaves out the line above. */
+  first?: boolean;
+  accessibilityLabel?: string;
+}) {
+  const content = (
+    <>
+      {left}
+      <View style={{ flex: 1, gap: 1 }}>
+        <Text style={styles.rowTitle}>{title}</Text>
+        {detail ? <Text style={[styles.small, detailColor ? { color: detailColor } : null]}>{detail}</Text> : null}
+      </View>
+      {right}
+      {onPress && right === undefined ? <Ionicons name="chevron-forward" size={18} color={colors.textFaint} /> : null}
+    </>
+  );
+  const rowStyle = [styles.listRow, first ? null : styles.listRowLine];
+  if (!onPress) return <View style={rowStyle}>{content}</View>;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel ?? title}
+      onPress={onPress}
+      style={({ pressed }) => [rowStyle, pressed && { backgroundColor: colors.surfaceAlt }]}
+    >
+      {content}
+    </Pressable>
+  );
+}
+
+/**
+ * Sets as plates on a weight stack: done ones are solid, the next one is red, the rest are empty.
+ */
+export function SetPlates({ done, total, size = 'small' }: { done: number; total: number; size?: 'small' | 'large' }) {
+  const count = Math.max(total, done, 1);
+  const height = size === 'large' ? 10 : 6;
+  return (
+    <View accessibilityLabel={`${done} of ${total} sets done`} style={{ flexDirection: 'row', gap: 3 }}>
+      {Array.from({ length: count }, (_, i) => (
+        <View
+          key={i}
+          style={{
+            flex: size === 'large' ? 1 : undefined,
+            width: size === 'large' ? undefined : 16,
+            height,
+            borderRadius: 2,
+            backgroundColor: i < done ? colors.text : i === done ? colors.work : colors.border,
+          }}
+        />
+      ))}
     </View>
   );
 }
@@ -269,7 +351,7 @@ export function StatusBadge({ status }: { status: TrendStatus }) {
 export function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
     <View style={styles.stat}>
-      <Text style={styles.statValue}>{value}</Text>
+      <Display size={26}>{value}</Display>
       <Text style={styles.statLabel}>{label}</Text>
       {sub ? <Text style={styles.statSub}>{sub}</Text> : null}
     </View>
@@ -280,7 +362,9 @@ export function EmptyState({ icon, title, body, action }: { icon: IconName; titl
   return (
     <View style={styles.empty}>
       <Ionicons name={icon} size={36} color={colors.textFaint} />
-      <Text style={styles.emptyTitle}>{title}</Text>
+      <Display size={22} style={{ textAlign: 'center' }}>
+        {title}
+      </Display>
       {body ? <Text style={styles.emptyBody}>{body}</Text> : null}
       {action ? <View style={styles.emptyAction}>{action}</View> : null}
     </View>
@@ -337,14 +421,14 @@ export function BarRow({
         {bandFrom !== undefined && bandTo !== undefined ? (
           <View style={[styles.barBand, { left: pct(bandFrom), width: pct(bandTo - bandFrom) }]} />
         ) : null}
-        <View style={[styles.barFill, { width: pct(value), backgroundColor: inBand ? colors.primary : colors.warning }]} />
+        <View style={[styles.barFill, { width: pct(value), backgroundColor: inBand ? colors.good : colors.warning }]} />
       </View>
       <Text style={styles.barValue}>{valueLabel ?? String(Math.round(value))}</Text>
     </View>
   );
 }
 
-export const styles = StyleSheet.create({
+const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.bg },
   content: { padding: spacing.lg, gap: spacing.md },
   footer: {
@@ -355,18 +439,15 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.bg,
     gap: spacing.sm,
   },
-  card: {
-    backgroundColor: colors.surface,
-    borderRadius: radius.lg,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.border,
-    padding: spacing.lg,
-    gap: spacing.sm,
-  },
+  card: { backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.lg, gap: spacing.sm },
+  group: { backgroundColor: colors.surface, borderRadius: radius.lg, overflow: 'hidden' },
+  listRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.lg, paddingVertical: spacing.md, minHeight: 56 },
+  listRowLine: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
+  rowTitle: { fontSize: 16, fontWeight: '600' },
   pressed: { opacity: 0.7 },
   disabled: { opacity: 0.45 },
   button: {
-    minHeight: 48,
+    minHeight: 50,
     borderRadius: radius.md,
     borderWidth: 1,
     paddingHorizontal: spacing.lg,
@@ -376,14 +457,14 @@ export const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   buttonCompact: { minHeight: 36, paddingHorizontal: spacing.md },
-  buttonText: { fontSize: 16, fontWeight: '700' },
+  buttonText: { fontSize: 17, fontWeight: '600' },
   buttonTextCompact: { fontSize: 14 },
   iconButton: { padding: spacing.xs },
   field: { gap: spacing.xs },
   label: { color: colors.textDim, fontSize: 13, fontWeight: '600' },
   hint: { color: colors.textFaint, fontSize: 12 },
   input: {
-    backgroundColor: colors.surfaceAlt,
+    backgroundColor: colors.surface,
     borderColor: colors.border,
     borderWidth: 1,
     borderRadius: radius.md,
@@ -397,30 +478,27 @@ export const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: 7,
     borderRadius: radius.pill,
-    backgroundColor: colors.surfaceAlt,
+    backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
   },
-  chipSelected: { backgroundColor: colors.primaryDim, borderColor: colors.primary },
+  chipSelected: { backgroundColor: colors.primary, borderColor: colors.primary },
   chipText: { color: colors.textDim, fontSize: 14, fontWeight: '600' },
-  chipTextSelected: { color: colors.primary },
-  sectionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: spacing.sm },
-  sectionTitle: { color: colors.text, fontSize: 18, fontWeight: '800' },
-  title: { color: colors.text, fontSize: 17, fontWeight: '700' },
-  body: { color: colors.text, fontSize: 15, lineHeight: 21 },
+  chipTextSelected: { color: colors.onPrimary },
+  sectionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: spacing.md, gap: spacing.sm },
+  title: { color: colors.text, fontSize: 18, fontWeight: '600' },
+  body: { color: colors.text, fontSize: 16, lineHeight: 23 },
   dim: { color: colors.textDim },
   dimText: { color: colors.textDim, fontSize: 14 },
-  small: { color: colors.textDim, fontSize: 13, lineHeight: 18 },
+  small: { color: colors.textDim, fontSize: 14, lineHeight: 19 },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   badge: { paddingHorizontal: 10, paddingVertical: 3, borderRadius: radius.pill, alignSelf: 'flex-start' },
   badgeText: { fontSize: 12, fontWeight: '700' },
-  stat: { flex: 1, backgroundColor: colors.surfaceAlt, borderRadius: radius.md, padding: spacing.md, gap: 2 },
-  statValue: { color: colors.text, fontSize: 20, fontWeight: '800' },
-  statLabel: { color: colors.textDim, fontSize: 12, fontWeight: '600' },
-  statSub: { color: colors.textFaint, fontSize: 11 },
+  stat: { flex: 1, gap: 0 },
+  statLabel: { color: colors.textDim, fontSize: 14 },
+  statSub: { color: colors.textFaint, fontSize: 13 },
   empty: { alignItems: 'center', padding: spacing.xl, gap: spacing.sm },
-  emptyTitle: { color: colors.text, fontSize: 17, fontWeight: '700', textAlign: 'center' },
-  emptyBody: { color: colors.textDim, fontSize: 14, textAlign: 'center', lineHeight: 20 },
+  emptyBody: { color: colors.textDim, fontSize: 15, textAlign: 'center', lineHeight: 21 },
   emptyAction: { marginTop: spacing.sm, alignSelf: 'stretch' },
   error: {
     flexDirection: 'row',
