@@ -16,6 +16,7 @@ import {
   type LiveState,
   type SetHeartRecord,
 } from '../src/domain/heart';
+import { recoveryTrend } from '../src/domain/snapshot';
 
 const S = 1000;
 const T0 = 1_800_000_000_000;
@@ -149,6 +150,17 @@ describe('advice without a watch', () => {
     expect(lighterWeight(12)).toBe(11);
     expect(lighterWeight(2)).toBe(2);
     expect(lighterWeight(0)).toBe(0);
+  });
+});
+
+describe('recovery over the weeks', () => {
+  const DAY = 86_400_000;
+  const sets = (from: number, drop: number, n = 12) => Array.from({ length: n }, (_, i) => ({ at: T0 - (from + (i % 10)) * DAY, peak: 150, drop }));
+
+  it('compares the last two weeks with the weeks before', () => {
+    expect(recoveryTrend([...sets(1, 34), ...sets(20, 28)], T0)).toEqual({ dropNow: 34, dropBefore: 28, peakNow: 150, peakBefore: 150 });
+    expect(recoveryTrend(sets(1, 34), T0)).toBeNull();
+    expect(recoveryTrend([...sets(1, 34, 5), ...sets(20, 28)], T0)).toBeNull();
   });
 });
 

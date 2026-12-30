@@ -1,3 +1,4 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import type { CoachReport } from '../../ai/schemas';
 import { DAY_MS, movingAverage } from '../../domain/analysis';
@@ -72,6 +73,19 @@ export default function ProgressScreen() {
           right={report?.status ? <StatusBadge status={report.status as TrendStatus} /> : undefined}
         />
         <ListRow title="Workouts in the last 7 days" right={<Display size={24}>{`${snapshot.sessions.last7} of ${snapshot.sessions.targetPerWeek}`}</Display>} />
+        {snapshot.recovery ? (
+          <ListRow
+            title="Recovery between sets"
+            detail={`Your pulse falls ${snapshot.recovery.dropNow} beats in a minute. Before it was ${snapshot.recovery.dropBefore}.`}
+            right={
+              <Ionicons
+                name={snapshot.recovery.dropNow >= snapshot.recovery.dropBefore ? 'trending-up' : 'trending-down'}
+                size={24}
+                color={snapshot.recovery.dropNow >= snapshot.recovery.dropBefore ? colors.good : colors.warning}
+              />
+            }
+          />
+        ) : null}
         <ListRow title="Workouts in the last 28 days" right={<Display size={24}>{String(snapshot.sessions.last28)}</Display>} />
       </Group>
 

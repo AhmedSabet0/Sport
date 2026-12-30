@@ -55,7 +55,7 @@ function AiSection({ db, ai, apiKey, onChanged }: { db: Db; ai: AiConfig; apiKey
     <View style={{ gap: 12 }}>
     <Card style={{ gap: 12 }}>
       <Title>OpenRouter key</Title>
-      <Small>The AI builds workouts, reads machine labels and reviews your progress. Get a key at openrouter.ai under Keys. It is kept in the phone’s secure storage, never in backups.</Small>
+      <Small>The AI builds workouts, reads machine labels and reviews your progress. Get a key at openrouter.ai under Keys. It is kept in the phone’s secure storage, never in backups. For a review, your training numbers are sent to the model you choose, with your pulse if a watch is connected.</Small>
       {apiKey ? (
         <Row style={{ justifyContent: 'space-between' }}>
           <Body>{maskKey(apiKey)}</Body>

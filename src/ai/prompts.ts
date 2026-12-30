@@ -204,6 +204,7 @@ The numbers were computed by the app from logged workouts. Trust them and do not
 - "wins": 1-4 concrete positives. "concerns": 0-4 concrete issues (stalled lifts, low adherence, muscles under 10 or over 25 weekly sets, body-weight trend working against the goal).
 - "recommendations": 2-5 actionable changes for next week, e.g. "Add one set to Lat Pulldown" or "Deload Bench Press to 55 kg".
 - Body weight: for fat_loss a loss of about 0.25-1% of body weight per week is on track; for hypertrophy a slow gain of about 0.1-0.25 kg per week is fine.
+- "pulse_from_watch", when present: a pulse that falls more in the first minute of rest than before means better fitness; clearly less means fatigue, so suggest lighter days or more sleep.
 - No medical advice. If the notes mention pain or injury, suggest seeing a qualified professional.
 - Write every text field in ${languageInstruction(language)}. Keep exercise names in English.
 Reply with JSON only, in exactly this shape:

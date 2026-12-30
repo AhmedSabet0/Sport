@@ -10,6 +10,7 @@ import {
   type MuscleSetRow,
   type Point,
 } from './analysis';
+import { median } from './heart';
 import { formatSet, type MetricKind } from './strength';
 import { MUSCLES, type Muscle, type Profile, type SetLike, type TrendStatus } from './types';
 
@@ -45,6 +46,33 @@ export interface ProgressSnapshot {
   weeklySets: Record<Muscle, number>;
   avgWeeklySets: Record<Muscle, number>;
   bodyWeight: BodyWeightTrend;
+  /** From the watch; null until there are enough sets with a pulse in both periods. */
+  recovery: RecoveryTrend | null;
+}
+
+export interface RecoveryTrend {
+  /** How far the pulse falls in the first minute of rest: last two weeks and the weeks before. */
+  dropNow: number;
+  dropBefore: number;
+  peakNow: number;
+  peakBefore: number;
+}
+
+const MIN_SETS = 10;
+
+/** A pulse that falls faster at the same effort is the clearest sign of better fitness. */
+export function recoveryTrend(sets: { at: number; peak: number; drop: number | null }[], now: number): RecoveryTrend | null {
+  const measured = sets.filter((s): s is { at: number; peak: number; drop: number } => s.drop !== null && s.at > now - 56 * DAY_MS);
+  const recent = measured.filter((s) => s.at > now - 14 * DAY_MS);
+  const before = measured.filter((s) => s.at <= now - 14 * DAY_MS);
+  if (recent.length < MIN_SETS || before.length < MIN_SETS) return null;
+  const mid = (values: number[]) => Math.round(median(values) as number);
+  return {
+    dropNow: mid(recent.map((s) => s.drop)),
+    dropBefore: mid(before.map((s) => s.drop)),
+    peakNow: mid(recent.map((s) => s.peak)),
+    peakBefore: mid(before.map((s) => s.peak)),
+  };
 }
 
 export function overallStatusFrom(counts: Record<TrendStatus, number>): TrendStatus {
@@ -63,6 +91,7 @@ export function buildSnapshot(input: {
   muscleRows: MuscleSetRow[];
   sessionTimes: number[];
   bodyPoints: Point[];
+  setHearts?: { at: number; peak: number; drop: number | null }[];
 }): ProgressSnapshot {
   const { now } = input;
   const exercises: ExerciseSummary[] = input.series
@@ -108,6 +137,7 @@ export function buildSnapshot(input: {
     weeklySets: setsByMuscle(input.muscleRows, now, 7),
     avgWeeklySets: avgWeeklySetsByMuscle(input.muscleRows, now, 4),
     bodyWeight: bodyWeightTrend(input.bodyPoints, now),
+    recovery: recoveryTrend(input.setHearts ?? [], now),
   };
 }
 
@@ -162,6 +192,12 @@ export function snapshotForAi(snapshot: ProgressSnapshot, profile: Profile, maxE
       direction: snapshot.bodyWeight.direction,
       entries: snapshot.bodyWeight.entries,
     },
+    pulse_from_watch: snapshot.recovery
+      ? {
+          beats_lost_in_first_minute_of_rest: { last_2_weeks: snapshot.recovery.dropNow, weeks_before: snapshot.recovery.dropBefore },
+          typical_peak_on_a_set: { last_2_weeks: snapshot.recovery.peakNow, weeks_before: snapshot.recovery.peakBefore },
+        }
+      : undefined,
   };
 }
 

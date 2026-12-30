@@ -464,6 +464,13 @@ export async function getSetHeartHistory(db: Db, options: { limit?: number; excl
   return rows.map((r) => ({ sessionId: r.session_id, start: r.hr_start, peak: r.hr_peak, drop: r.hr_drop }));
 }
 
+/** Pulse of every measured set since `sinceMs`, for the progress analysis. */
+export async function getSetHeartsSince(db: Db, sinceMs: number): Promise<{ at: number; peak: number; drop: number | null }[]> {
+  return db.getAllAsync('SELECT completed_at AS at, hr_peak AS peak, hr_drop AS "drop" FROM set_logs WHERE hr_peak IS NOT NULL AND completed_at >= ?', [
+    sinceMs,
+  ]);
+}
+
 /** Highest pulse that held for at least two readings in a row, so one bad reading cannot raise your maximum. */
 export async function getObservedMaxHr(db: Db): Promise<number | null> {
   const row = await db.getFirstAsync<{ best: number | null }>(
