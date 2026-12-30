@@ -180,7 +180,9 @@ export default function HomeScreen() {
                 : focus
                   ? suggestion?.restDays === null
                     ? 'Not trained in the last two weeks.'
-                    : suggestion?.restDays === 0 ? 'Everything was trained today.' : `Rested the longest: ${suggestion?.restDays} ${suggestion?.restDays === 1 ? 'day' : 'days'}.`
+                    : suggestion?.restDays === 0
+                      ? 'Everything was trained today.'
+                      : `${suggestion?.restDays} ${suggestion?.restDays === 1 ? 'day' : 'days'} of rest`
                   : 'Pick what to train and get a workout for your gym.'}
             </Text>
           </View>

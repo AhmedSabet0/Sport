@@ -32,6 +32,7 @@ import {
   addRest,
   applyAdvice,
   dismissAdvice,
+  doneText,
   endWorkout,
   loadHeartProfile,
   manualPulse,
@@ -191,7 +192,7 @@ function OpenExercise({
         </Row>
       ) : null}
 
-      {active && ctx ? <Text style={{ fontSize: 15, lineHeight: 21, color: colors.info }}>{ctx.suggestion.message}</Text> : null}
+      {active && ctx && ex.sets.length === 0 ? <Text style={{ fontSize: 15, lineHeight: 21, color: colors.info }}>{ctx.suggestion.message}</Text> : null}
       {last ? <Small>Last time: {last.sets.map(formatSet).join(', ')}</Small> : null}
       {ex.notes ? <Small>{ex.notes}</Small> : null}
 
@@ -202,7 +203,7 @@ function OpenExercise({
       })}
 
       <Row style={{ gap: 10 }}>
-        <NumberStepper label={lowered ? 'kg, lowered 10 %' : 'kg'} value={input.weight} step={2.5} decimals={2} max={1000} onChange={(weight) => onInput({ ...input, weight })} />
+        <NumberStepper label={lowered ? 'kg, lowered' : 'kg'} value={input.weight} step={2.5} decimals={2} max={1000} onChange={(weight) => onInput({ ...input, weight })} />
         <NumberStepper label="Reps" value={input.reps} step={1} min={1} max={100} onChange={(reps) => onInput({ ...input, reps })} />
       </Row>
       <Button title={`Log set ${ex.sets.length + 1}`} icon="checkmark" variant={active ? 'work' : 'secondary'} onPress={onLog} disabled={busy} />
@@ -243,7 +244,7 @@ function AdviceBanner({ advice }: { advice: GivenAdvice }) {
   const tone = good ? { fg: colors.good, bg: colors.goodDim } : advice.kind === 'stop' ? { fg: '#FFFFFF', bg: colors.work } : { fg: colors.warning, bg: colors.warningDim };
   const text = advice.kind === 'stop' ? '#FFFFFF' : colors.text;
   const acts = advice.addRest !== undefined || advice.weightFactor !== undefined;
-  const done = [advice.addRest ? `added ${advice.addRest} seconds of rest` : null, advice.weightFactor ? 'lowered the next weight by 10 %' : null].filter(Boolean).join(' and ');
+  const action = advice.applied ? doneText(advice) : advice.todo;
   return (
     <View accessibilityLiveRegion="polite" style={{ backgroundColor: tone.bg, borderRadius: radius.lg, padding: 14, gap: 8 }}>
       <Row style={{ alignItems: 'flex-start', gap: 12 }}>
@@ -252,7 +253,7 @@ function AdviceBanner({ advice }: { advice: GivenAdvice }) {
           <Text style={{ fontSize: 17, fontWeight: '700', color: text }}>{advice.title}</Text>
           <Text style={{ fontSize: 15, lineHeight: 21, color: text }}>
             {advice.body}
-            {advice.applied && done ? ` I ${done}.` : ''}
+            {action ? ` ${action}` : ''}
           </Text>
         </View>
         <IconButton icon="close" color={text} accessibilityLabel="Close advice" onPress={() => dismissAdvice()} />
@@ -383,7 +384,7 @@ export default function WorkoutScreen() {
     const base = own ?? defaultInput(ex, contexts[ex.id]);
     const lighter = live.lighter?.sessionExerciseId === ex.id && (!own || own.at < live.lighter.at) ? live.lighter : null;
     return lighter && base.weight > 0
-      ? { value: { weight: lighterWeight(base.weight, lighter.factor), reps: base.reps }, lowered: true }
+      ? { value: { weight: lighterWeight(base.weight, lighter.factor), reps: Math.max(base.reps, ex.targetRepMin ?? 0) }, lowered: true }
       : { value: base, lowered: false };
   };
 

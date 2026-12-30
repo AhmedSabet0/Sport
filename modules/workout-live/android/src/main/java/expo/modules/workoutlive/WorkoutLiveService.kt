@@ -74,7 +74,7 @@ class WorkoutLiveService : Service() {
 
   /** Replaces a finished countdown with the running workout clock, even if JavaScript is asleep. */
   private fun scheduleAfterCountdown(intent: Intent) {
-    afterCountdown?.let(handler::removeCallbacks)
+    afterCountdown?.let { handler.removeCallbacks(it) }
     afterCountdown = null
     if (!intent.getBooleanExtra("countDown", false) || intent.getStringExtra("thenTitle").isNullOrEmpty()) return
     val next = Intent(intent).apply {
@@ -121,10 +121,10 @@ class WorkoutLiveService : Service() {
       .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
       .setContentIntent(openIntent(intent.getStringExtra("url")))
     if (clockAt > 0) {
-      builder.setWhen(clockAt).setShowWhen(true).setUsesChronometer(true)
-      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-        builder.setChronometerCountDown(intent.getBooleanExtra("countDown", false))
-      }
+      builder.setWhen(clockAt)
+        .setShowWhen(true)
+        .setUsesChronometer(true)
+        .setChronometerCountDown(intent.getBooleanExtra("countDown", false))
     } else {
       builder.setShowWhen(false)
     }

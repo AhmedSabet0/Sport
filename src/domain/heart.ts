@@ -152,7 +152,10 @@ export type AdviceKind = 'stop' | 'rest_more' | 'ready' | 'lighten' | 'high_star
 export interface Advice {
   kind: AdviceKind;
   title: string;
+  /** What was noticed. */
   body: string;
+  /** What to do about it; left out when the coach already did it. */
+  todo?: string;
   /** Seconds to add to the rest timer. */
   addRest?: number;
   /** Multiply the next working weight by this. */
@@ -213,8 +216,9 @@ export function liveAdvice(s: LiveState): Advice | null {
     if (left <= 3_000 && left > -20_000 && bpm > ready + 5 && s.extraRest < MAX_EXTRA_REST) {
       return {
         kind: 'rest_more',
-        title: `Rest ${REST_STEP} seconds more`,
-        body: `Pulse ${bpm}. Wait until it is around ${ready} so the next set is a good one.`,
+        title: 'Not recovered yet',
+        body: profile.learned ? `Pulse ${bpm}. You usually start the next set at about ${ready}.` : `Pulse ${bpm}. Around ${ready} is a good moment for the next set.`,
+        todo: `Rest ${REST_STEP} seconds more.`,
         addRest: REST_STEP,
       };
     }
@@ -241,7 +245,8 @@ export function fatigue(sets: SetHeart[], profile: HeartProfile): Advice | null 
   return {
     kind: 'lighten',
     title: 'You are getting tired',
-    body: `Your pulse fell only ${last.drop} beats in a minute, usually it is about ${Math.round(profile.typicalDrop)}. Take about 10 % off the next sets.`,
+    body: `Your pulse fell only ${last.drop} beats in a minute, usually it is about ${Math.round(profile.typicalDrop)}.`,
+    todo: 'Take about 10% off the next set.',
     weightFactor: LIGHTEN_FACTOR,
     addRest: REST_STEP,
   };
@@ -255,7 +260,8 @@ export function repsAdvice(sets: { weight: number; reps: number }[], repMin: num
     return {
       kind: 'lighten',
       title: 'Too heavy right now',
-      body: `${last.reps} reps, the target starts at ${repMin}. Go about 10 % lighter on the next set.`,
+      body: `${last.reps} reps, the target starts at ${repMin}.`,
+      todo: 'Go about 10% lighter on the next set.',
       weightFactor: LIGHTEN_FACTOR,
     };
   }
@@ -264,7 +270,8 @@ export function repsAdvice(sets: { weight: number; reps: number }[], repMin: num
     return {
       kind: 'rest_more',
       title: 'Rest a little longer',
-      body: `You went from ${first.reps} to ${last.reps} reps at the same weight. 30 more seconds will help.`,
+      body: `You went from ${first.reps} to ${last.reps} reps at the same weight.`,
+      todo: `Rest ${REST_STEP} seconds more.`,
       addRest: REST_STEP,
     };
   }
@@ -279,7 +286,8 @@ export function startAdvice(bpm: number, usualStarts: number[]): Advice | null {
   return {
     kind: 'high_start',
     title: 'Take it easier today',
-    body: `Your pulse is ${bpm} before the first set, usually it is about ${Math.round(usual)}. Warm up longer and leave 2-3 reps in the tank.`,
+    body: `Your pulse is ${bpm} before the first set, usually it is about ${Math.round(usual)}.`,
+    todo: 'Warm up longer and stop each set 2-3 reps early.',
   };
 }
 

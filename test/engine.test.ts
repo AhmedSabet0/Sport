@@ -130,7 +130,8 @@ describe('the coach', () => {
     expect(liveStore.get().advice).toMatchObject({ kind: 'rest_more', applied: true });
     expect(liveStore.get().rest).toMatchObject({ end: planned + 30 * S, extra: 30 });
     expect(mockScheduled.get('rest')?.at).toBe(planned + 30 * S);
-    expect(mockScheduled.get('coach')?.title).toBe('Rest 30 seconds more');
+    expect(mockScheduled.get('coach')).toMatchObject({ title: 'Not recovered yet' });
+    expect(mockScheduled.get('coach')?.body).toContain('I added 30 seconds of rest.');
     await beat(200, 140, 138);
     expect(liveStore.get().rest?.extra).toBe(90);
   });

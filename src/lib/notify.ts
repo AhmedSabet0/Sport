@@ -103,6 +103,8 @@ export interface OutgoingNotification {
   body: string;
   /** Epoch ms; now when missing. */
   at?: number;
+  /** Has to arrive on the second: uses an alarm that battery savers do not delay. */
+  precise?: boolean;
   url?: string;
   sessionId?: number;
   category?: string;
@@ -127,7 +129,7 @@ export async function notify(n: OutgoingNotification): Promise<void> {
       trigger:
         n.at === undefined || n.at <= Date.now() + 500
           ? { channelId }
-          : { type: Notifications.SchedulableTriggerInputTypes.DATE, date: n.at, channelId },
+          : { type: Notifications.SchedulableTriggerInputTypes.DATE, date: n.at, channelId, delivery: n.precise ? 'alarmClock' : 'bestEffort' },
     });
   } catch {
     // Permission missing or the system refused: nothing to do.

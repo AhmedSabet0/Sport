@@ -76,8 +76,17 @@ function url(id: number): string {
   return `sport://workout/${id}`;
 }
 
+let refreshing: Promise<void> = Promise.resolve();
+
 /** Runs when the app starts, comes back to the front, and after anything that opens or ends a workout. */
-export async function refreshLive(database: Db, now = Date.now()): Promise<void> {
+export function refreshLive(database: Db, now = Date.now()): Promise<void> {
+  // One at a time: the timer, the app state and a button can all ask for it in the same moment.
+  const next = refreshing.catch(() => undefined).then(() => refresh(database, now));
+  refreshing = next;
+  return next;
+}
+
+async function refresh(database: Db, now: number): Promise<void> {
   db = database;
   prefs = await getNotificationPrefs(db);
   const closed = await closeForgottenSessions(db, now);
@@ -189,7 +198,7 @@ function showWorkout(): void {
 function setRest(end: number, total: number, extra: number): void {
   liveStore.set({ rest: { end, total, extra } });
   if (prefs?.rest !== false && workout) {
-    void notify({ id: 'rest', kind: 'rest', at: end, title: 'Rest is over', body: nextLabel || 'Time for the next set.', url: url(workout.id) });
+    void notify({ id: 'rest', kind: 'rest', at: end, precise: true, title: 'Rest is over', body: nextLabel || 'Time for the next set.', url: url(workout.id) });
   }
   showWorkout();
 }
@@ -326,8 +335,14 @@ function give(advice: Advice): void {
   liveStore.set({ advice: { ...advice, at: Date.now(), applied } });
   if (applied) apply(advice);
   if (AppState.currentState !== 'active' && prefs?.coach !== false && workout) {
-    void notify({ id: 'coach', kind: 'coach', title: advice.title, body: advice.body, url: url(workout.id) });
+    void notify({ id: 'coach', kind: 'coach', title: advice.title, body: [advice.body, applied ? doneText(advice) : advice.todo].filter(Boolean).join(' '), url: url(workout.id) });
   }
+}
+
+/** What the coach changed by itself, in words. */
+export function doneText(advice: Advice): string {
+  const done = [advice.addRest ? `added ${advice.addRest} seconds of rest` : null, advice.weightFactor ? 'lowered the next weight by 10%' : null].filter(Boolean).join(' and ');
+  return done ? `I ${done}.` : '';
 }
 
 function apply(advice: Advice): void {
