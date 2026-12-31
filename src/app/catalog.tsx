@@ -4,6 +4,7 @@ import { memo, useCallback, useMemo, useState } from 'react';
 import { Pressable, SectionList, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { answerCatalogItem, getCatalogState, type CatalogAnswer } from '../db/catalog';
+import { mainTarget } from '../domain/anatomy';
 import { CATALOG_IN_ORDER, CATALOG_SECTIONS, EQUIPMENT_CATALOG, type CatalogItem } from '../domain/catalog';
 import { labelize } from '../domain/types';
 import { useAction, useFocusQuery } from '../lib/hooks';
@@ -29,7 +30,8 @@ function Details({ item }: { item: CatalogItem }) {
             {item.exercises.slice(0, 6).map((e) => (
               <View key={e.name} style={{ width: '31%', gap: 4 }}>
                 <ExercisePicture name={e.name} muscle={e.primaryMuscle} style={{ borderRadius: radius.md }} />
-                <Text style={{ fontSize: 13, lineHeight: 16, color: colors.textDim }}>{e.name}</Text>
+                <Text style={{ fontSize: 13, lineHeight: 16 }}>{e.name}</Text>
+                <Text style={{ fontSize: 12, lineHeight: 15, color: colors.work }}>{mainTarget(e.name, e.primaryMuscle) ?? labelize(e.primaryMuscle)}</Text>
               </View>
             ))}
           </View>

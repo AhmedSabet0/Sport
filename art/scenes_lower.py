@@ -1409,7 +1409,7 @@ def _(s, t):
     sled_parts(s, y)
 
 
-@scene("Sled Pull", "hamstrings glutes back", "forearms", az=58, el=9)
+@scene("Sled Pull", "quads", "glutes calves lats forearms", az=58, el=9)
 def _(s, t):
     y = -1.75
     h, p = vec(0, 0.10, 0.80), L(16, 0, t)

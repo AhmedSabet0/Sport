@@ -1,6 +1,7 @@
 package expo.modules.workoutlive
 
 import android.Manifest
+import android.app.AlarmManager
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -40,12 +41,13 @@ class WorkoutLiveService : Service() {
   }
 
   override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-    if (intent == null) stopSelf() else show(intent)
+    if (intent == null || intent.action == EXPIRE) stopSelf() else show(intent)
     return START_NOT_STICKY
   }
 
   override fun onDestroy() {
     handler.removeCallbacksAndMessages(null)
+    getSystemService(AlarmManager::class.java).cancel(expireIntent())
     if (running === this) running = null
     super.onDestroy()
   }
@@ -65,6 +67,8 @@ class WorkoutLiveService : Service() {
         return
       }
       handler.postDelayed(expire, wait)
+      // The handler stands still while the phone sleeps; the alarm does not.
+      getSystemService(AlarmManager::class.java).setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, expiresAt, expireIntent())
     }
     scheduleAfterCountdown(intent)
     val notification = build(intent)
@@ -131,6 +135,9 @@ class WorkoutLiveService : Service() {
     return builder.build()
   }
 
+  private fun expireIntent(): PendingIntent =
+    PendingIntent.getService(this, 1, Intent(this, WorkoutLiveService::class.java).setAction(EXPIRE), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+
   private fun openIntent(url: String?): PendingIntent? {
     val open = if (url.isNullOrEmpty()) {
       packageManager.getLaunchIntentForPackage(packageName)
@@ -144,6 +151,7 @@ class WorkoutLiveService : Service() {
   companion object {
     private const val CHANNEL = "workout-live"
     private const val NOTIFICATION_ID = 4201
+    private const val EXPIRE = "expo.modules.workoutlive.EXPIRE"
     private val HEALTH = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) ServiceInfo.FOREGROUND_SERVICE_TYPE_HEALTH else 0
     private var running: WorkoutLiveService? = null
 

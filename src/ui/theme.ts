@@ -27,6 +27,9 @@ export const colors = {
   infoDim: '#E3ECFB',
 } as const;
 
+/** How hard a muscle part works; the same colours are in the muscle pictures. */
+export const levelColors = { 3: '#D12A2A', 2: '#F9862B', 1: '#F7CF36' } as const;
+
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24 } as const;
 export const radius = { sm: 8, md: 12, lg: 18, pill: 999 } as const;
 export const fonts = { body: 'Barlow', display: 'Barlow Condensed' } as const;

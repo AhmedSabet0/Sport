@@ -12,6 +12,7 @@ import {
   setExerciseArchived,
   updateEquipment,
 } from '../../db/equipment';
+import { mainTarget } from '../../domain/anatomy';
 import { EQUIPMENT_CATEGORIES, MUSCLES, labelize, type EquipmentCategory, type Muscle } from '../../domain/types';
 import { useAction, useDb, useFocusQuery } from '../../lib/hooks';
 import { deletePhoto } from '../../lib/images';
@@ -168,7 +169,7 @@ function EquipmentDetail({ id }: { id: number }) {
             first={i === 0}
             left={<ExercisePicture name={e.name} muscle={e.primaryMuscle} size={72} />}
             title={e.name}
-            detail={e.avoided ? 'Never suggested' : [e.primaryMuscle, ...e.secondaryMuscles].map((m) => labelize(m)).join(', ')}
+            detail={e.avoided ? 'Never suggested' : (mainTarget(e.name, e.primaryMuscle) ?? [e.primaryMuscle, ...e.secondaryMuscles].map((m) => labelize(m)).join(', '))}
             onPress={() => router.push(`/exercise/${e.id}`)}
             right={<IconButton icon="trash-outline" accessibilityLabel={`Remove ${e.name}`} onPress={() => removeExercise(e.id, e.name)} />}
           />

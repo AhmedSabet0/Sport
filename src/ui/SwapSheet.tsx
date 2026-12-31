@@ -3,6 +3,7 @@ import { Pressable, View } from 'react-native';
 import { findAlternatives, type SwapCandidate, type SwapMatch, type SwapSource } from '../domain/alternatives';
 import { labelize } from '../domain/types';
 import { Button, Chip, Row, Small } from './components';
+import { Target } from './HowTo';
 import { ExercisePicture } from './Pictures';
 import { Sheet } from './Sheet';
 import { Display, Text } from './Text';
@@ -68,6 +69,7 @@ function Content({
         <View style={{ flex: 1, gap: 2 }}>
           <Small>Instead of</Small>
           <Text style={{ fontSize: 17, fontWeight: '600' }}>{source.name}</Text>
+          <Target name={source.name} muscle={source.primaryMuscle} />
         </View>
       </Row>
       {source.id !== null ? (
@@ -106,6 +108,7 @@ function Content({
                 <View style={{ flex: 1, gap: 2 }}>
                   <Text style={{ fontSize: 17, fontWeight: '600', lineHeight: 21 }}>{exercise.name}</Text>
                   <Small>{exercise.equipmentName ?? 'No equipment'}</Small>
+                  <Target name={exercise.name} muscle={exercise.primaryMuscle} />
                   <Small color={colors.good}>{exercise.lastDoneAt ? `${reason}. You did it before.` : reason}</Small>
                 </View>
               </Pressable>

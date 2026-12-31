@@ -1,11 +1,14 @@
 """Catmull-Clark subdivision of the mannequin as one sparse matrix, so rest and posed meshes match."""
+import json
+import os
+
 import numpy as np
 from scipy import sparse
 
 import human as H
 
 
-def _clark(faces, nv):
+def _clark(faces, nv, keep_border=False):
     """faces: (n, 4) with triangles stored as [a, b, c, c]. Returns new quads and the vertex matrix."""
     F = np.asarray(faces)
     tri = F[:, 2] == F[:, 3]
@@ -47,6 +50,8 @@ def _clark(faces, nv):
     bsum = ve @ vb @ mid
     bcnt = np.maximum(np.asarray((ve @ vb).sum(1)).ravel(), 1)
     border_rule = 0.5 * I + 0.5 * sparse.diags(1 / bcnt) @ bsum
+    if keep_border:  # stays on the straight edges of the coarser mesh next to it
+        border_rule = I
     vert_pt = sparse.diags((~on_border).astype(float)) @ smooth + sparse.diags(on_border.astype(float)) @ border_rule
     M = sparse.vstack([vert_pt, edge_pt, face_pt]).tocsr()
     edge_of = np.full((nf, 4), -1)
@@ -60,17 +65,36 @@ def _clark(faces, nv):
     return np.concatenate(out), M
 
 
-def build(levels=2):
+def build(levels=2, fine=None):
+    """Subdivides everything `levels` times. `fine` = (|x| from, to, y from, to, z from, to) on the rest pose gets two levels more.
+    A seventh value of 1 keeps that to the left side of the body."""
     q, nv = H.QUADS, len(H.VERTS)
     M = sparse.identity(nv, format="csr")
     for _ in range(levels):
         q, m = _clark(q, nv)
         M = (m @ M).tocsr()
         nv = M.shape[0]
-    return q, M
+    if fine is None:
+        return q, M
+    P = M @ H.VERTS
+    if len(fine) < 7:
+        P[:, 0] = np.abs(P[:, 0])
+    lo, hi = np.array(fine[:6:2]), np.array(fine[1:6:2])
+    inside = ((P > lo) & (P < hi)).all(1)[q].all(1)
+    parts, mats, n = [], [], 0
+    for keep, again in ((~inside, False), (inside, True)):
+        used, inv = np.unique(q[keep], return_inverse=True)
+        qq, MM = inv.reshape(-1, 4), M[used]
+        for _ in range(2 * again):
+            qq, m = _clark(qq, MM.shape[0], keep_border=True)
+            MM = (m @ MM).tocsr()
+        parts.append(qq + n)
+        mats.append(MM)
+        n += MM.shape[0]
+    return np.concatenate(parts), sparse.vstack(mats).tocsr()
 
 
-HI_QUADS, SUB = build(2)
+HI_QUADS, SUB = build(int(os.environ.get("SUBDIV", 2)), json.loads(os.environ["FINE"]) if "FINE" in os.environ else None)
 HI_REST = SUB @ H.VERTS
 HI_WEIGHTS = SUB @ H.WEIGHTS
 HI_EYE = (SUB @ H.IS_EYE.astype(float)) > 0.5

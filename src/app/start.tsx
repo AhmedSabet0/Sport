@@ -12,7 +12,7 @@ import { getExerciseSeries, getMuscleSetRows } from '../db/stats';
 import type { SwapCandidate, SwapSource } from '../domain/alternatives';
 import { DAY_MS } from '../domain/analysis';
 import { formatSet } from '../domain/strength';
-import { labelize, type Muscle } from '../domain/types';
+import type { Muscle } from '../domain/types';
 import {
   ENERGY_LEVELS,
   FOCUSES,
@@ -32,7 +32,7 @@ import { askForNotifications } from '../lib/notify';
 import { getApiKey } from '../lib/secure';
 import { refreshLive } from '../live/engine';
 import { Button, Card, ChipGroup, ErrorBox, Field, IconButton, Loading, Row, Screen, SectionTitle, Small, Title } from '../ui/components';
-import { HowTo } from '../ui/HowTo';
+import { HowTo, Target, type HowToTab } from '../ui/HowTo';
 import { BodyFigure, ExercisePicture } from '../ui/Pictures';
 import { Sheet } from '../ui/Sheet';
 import { SwapSheet } from '../ui/SwapSheet';
@@ -83,7 +83,7 @@ export default function StartScreen() {
   const [energy, setEnergy] = useState<Energy>('normal');
   const [draft, setDraft] = useState<(WorkoutDraft & { source: string }) | null>(null);
   const [swapping, setSwapping] = useState<number | null>(null);
-  const [showing, setShowing] = useState<{ name: string; muscle: Muscle } | null>(null);
+  const [showing, setShowing] = useState<{ name: string; muscle: Muscle; tab?: HowToTab } | null>(null);
 
   if (error) return <Screen><ErrorBox message={error} onRetry={reload} /></Screen>;
   if (!data) return <Screen><Loading /></Screen>;
@@ -227,7 +227,8 @@ export default function StartScreen() {
                 <Display size={22}>
                   {e.sets} × {repText(e)}
                 </Display>
-                <Small>{e.exerciseId && lastDone.get(e.exerciseId) ? `Last time ${lastDone.get(e.exerciseId)?.sets}` : `${labelize(e.primaryMuscle)}, rest ${e.restSeconds} s`}</Small>
+                <Small>{e.exerciseId && lastDone.get(e.exerciseId) ? `Last time ${lastDone.get(e.exerciseId)?.sets}` : `Rest ${e.restSeconds} s`}</Small>
+                <Target name={e.name} muscle={e.primaryMuscle} onPress={() => setShowing({ name: e.name, muscle: e.primaryMuscle, tab: 'muscles' })} />
               </View>
             </Row>
             {e.notes ? <Small color={colors.info}>{e.notes}</Small> : null}
@@ -249,7 +250,7 @@ export default function StartScreen() {
           onClose={() => setSwapping(null)}
         />
         <Sheet visible={showing !== null} title={showing?.name ?? ''} onClose={() => setShowing(null)}>
-          {showing ? <HowTo name={showing.name} muscle={showing.muscle} /> : null}
+          {showing ? <HowTo key={showing.name} name={showing.name} muscle={showing.muscle} initial={showing.tab} /> : null}
         </Sheet>
       </Screen>
     );

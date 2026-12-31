@@ -1,3 +1,4 @@
+import { partsWorked, targetOverlap } from './anatomy';
 import { movementOf, movementsRelated } from './guide';
 import type { Muscle } from './types';
 
@@ -45,6 +46,7 @@ const REASONS: Record<SwapMatch, string> = {
 export function findAlternatives(source: SwapSource, candidates: SwapCandidate[], exclude: number[] = []): Alternative[] {
   const skip = new Set([...exclude, ...(source.id === null ? [] : [source.id])]);
   const movement = movementOf(source.name, source.primaryMuscle);
+  const worked = partsWorked(source.name, source.primaryMuscle);
   const result: Alternative[] = [];
   for (const c of candidates) {
     if (skip.has(c.id) || c.avoided || c.name.trim().toLowerCase() === source.name.trim().toLowerCase()) continue;
@@ -62,6 +64,9 @@ export function findAlternatives(source: SwapSource, candidates: SwapCandidate[]
     if (sameMuscle) score += 5;
     if (source.isCompound !== undefined && c.isCompound === source.isCompound) score += 8;
     score += 3 * c.secondaryMuscles.filter((m) => source.secondaryMuscles?.includes(m)).length;
+    // Same muscle is good, the same part of it is better: upper chest for upper chest.
+    const theirs = worked ? partsWorked(c.name, c.primaryMuscle) : null;
+    if (worked && theirs) score += Math.round(16 * targetOverlap(worked.levels, theirs.levels));
     if (c.lastDoneAt) score += 6;
     // A loaded exercise is a better stand-in for a loaded one than a bodyweight move.
     if (/bodyweight/i.test(c.equipmentName ?? '')) score -= 5;

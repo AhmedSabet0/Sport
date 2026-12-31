@@ -12,9 +12,10 @@ API key, so you can pick any model.
 | Feature | How |
 | --- | --- |
 | **Pictures** | Every one of the 165 exercises and every machine has its own 3D picture, made for this app in one style: a person on the machine, start and end position fading into each other, the working muscle in red and the part you hold in green. Three short steps explain each exercise. All of it works offline. |
+| **Muscles** | Every exercise shows which part of which muscle it works and how hard: a close-up of the muscle with each head or part in red (high), orange (medium) or yellow (low), its name beside it, and a list with all parts. For example the upper, middle and lower lats, the three heads of the triceps, or the two of the biceps. |
 | **Your gym** | Tick the machines you have, one by one or on a picture wall. Workouts are built only from those. A machine that is not in the list is added from a photo of it or of its label. |
 | **Workout of the day** | The home screen suggests the muscles that rested longest. Pick a focus, your time and how you feel; the AI (or an offline builder) makes the session. |
-| **Swap** | Don't like an exercise, or the machine is taken? *Swap* shows replacements from your own equipment, same movement first. Sets you already logged stay. "Never suggest it again" is remembered. |
+| **Swap** | Don't like an exercise, or the machine is taken? *Swap* shows replacements from your own equipment, same movement and same part of the muscle first. Sets you already logged stay. "Never suggest it again" is remembered. |
 | **Workout logger** | Big steppers for kg and reps, last time's sets, a progression tip, sets as plates that fill up, rest timer, records. |
 | **Forgotten workouts** | The clock pauses after 20 minutes without a set and asks if you are still training. After an hour the workout ends by itself, at your last set. |
 | **Watch and pulse** | Live heart rate from the watch. The app learns how high your pulse goes on a set and how fast it falls, then adds rest or lowers the next weight when a set is far from your normal. Works with watches of the JR Smart family (Joyroom) and every sensor with the standard Bluetooth heart-rate service. Without a watch the coach goes by your reps. |
@@ -80,6 +81,10 @@ position. `python art/render.py preview out.jpg "Leg Press"` makes a quick conta
 The **Exercise pictures** workflow renders everything on the branch `art-render` and commits it to `assets/exercises`;
 then run `node scripts/build-picture-index.mjs`. A new catalog exercise needs a scene with the same name and an entry in
 `src/domain/guide.ts` (the tests check both).
+
+The close-ups of the muscles in `assets/muscles` come from `art/anatomy.py` (outline, relief and fibres of every head)
+and `art/muscle_maps.py` (camera, one layer per head and level). Which parts an exercise works is the table in
+`src/domain/anatomy.ts`.
 
 An exercise that is not in the catalog shows the picture of the same movement for the same muscle if there is one,
 otherwise the body with that muscle in red. A machine added from a photo shows your photo.

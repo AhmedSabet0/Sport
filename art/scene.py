@@ -452,7 +452,7 @@ class Studio:
         o.location = tuple(loc)
         o.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
 
-    def finish(self, az=35, el=12, margin=1.07, lens=70, path="/tmp/out.png", floor=True, focus=None, extra=None):
+    def finish(self, az=35, el=12, margin=1.07, lens=70, path="/tmp/out.png", floor=True, focus=None, extra=None, power=(215, 45, 150)):
         """Frames everything from azimuth `az` (0 = in front of the person, + = towards their left)."""
         pts = np.concatenate([p.reshape(-1, 3) for p in self.points] + ([np.array(extra, float)] if extra is not None else []))
         lo, hi = pts.min(0), pts.max(0)
@@ -493,9 +493,9 @@ class Studio:
         key = mid + (d * 2.6 - right * 2.4 + H.Z * 2.9) * k
         fill = mid + (d * 2.4 + right * 3.0 + H.Z * 0.8) * k
         rim = mid + (-d * 2.6 + right * 1.6 + H.Z * 2.6) * k
-        self.light(key, mid, 215 * k * k, 1.9 * k, (1.0, 0.98, 0.95))
-        self.light(fill, mid, 45 * k * k, 3.0 * k, (0.92, 0.96, 1.0))
-        self.light(rim, mid, 150 * k * k, 1.6 * k, (0.95, 0.98, 1.0))
+        self.light(key, mid, power[0] * k * k, 1.9 * k, (1.0, 0.98, 0.95))
+        self.light(fill, mid, power[1] * k * k, 3.0 * k, (0.92, 0.96, 1.0))
+        self.light(rim, mid, power[2] * k * k, 1.6 * k, (0.95, 0.98, 1.0))
         self.scene.render.film_transparent = True
         if floor:
             self._floor(mid, d)

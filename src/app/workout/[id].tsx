@@ -43,7 +43,7 @@ import {
 } from '../../live/engine';
 import { liveStore, type GivenAdvice } from '../../live/store';
 import { Badge, Button, Card, EmptyState, ErrorBox, IconButton, Loading, Row, Screen, SetPlates, Small, Stat, Title } from '../../ui/components';
-import { HowTo } from '../../ui/HowTo';
+import { HowTo, Target, type HowToTab } from '../../ui/HowTo';
 import { LineChart } from '../../ui/LineChart';
 import { NumberStepper } from '../../ui/NumberStepper';
 import { ExercisePicture } from '../../ui/Pictures';
@@ -165,7 +165,7 @@ function OpenExercise({
   onLog: () => void;
   onDeleteSet: (setId: number) => void;
   onSwap: () => void;
-  onShow: () => void;
+  onShow: (tab: HowToTab) => void;
   onMenu: () => void;
 }) {
   const last = ctx?.history[0];
@@ -174,12 +174,13 @@ function OpenExercise({
   return (
     <Card style={{ gap: 12, padding: 14 }}>
       <Row style={{ gap: 14, alignItems: 'flex-start' }}>
-        <Pressable accessibilityRole="button" accessibilityLabel={`How to do ${ex.exerciseName}`} onPress={onShow}>
+        <Pressable accessibilityRole="button" accessibilityLabel={`How to do ${ex.exerciseName}`} onPress={() => onShow('how')}>
           <ExercisePicture name={ex.exerciseName} muscle={ex.primaryMuscle} size={124} moving={active} />
         </Pressable>
         <View style={{ flex: 1, gap: 4 }}>
           <Text style={{ fontSize: 19, fontWeight: '700', lineHeight: 23 }}>{ex.exerciseName}</Text>
           {ex.equipmentName ? <Small>{ex.equipmentName}</Small> : null}
+          <Target name={ex.exerciseName} muscle={ex.primaryMuscle} onPress={() => onShow('muscles')} />
           {target ? <Display size={24}>{target}</Display> : null}
         </View>
         <IconButton icon="ellipsis-vertical" accessibilityLabel={`More for ${ex.exerciseName}`} onPress={onMenu} />
@@ -188,7 +189,7 @@ function OpenExercise({
       {active ? (
         <Row>
           <Button title="Swap" icon="swap-horizontal" compact variant="secondary" onPress={onSwap} />
-          <Button title="How to" icon="help-circle-outline" compact variant="secondary" onPress={onShow} />
+          <Button title="How to" icon="help-circle-outline" compact variant="secondary" onPress={() => onShow('how')} />
         </Row>
       ) : null}
 
@@ -344,7 +345,7 @@ export default function WorkoutScreen() {
   const [now, setNow] = useState(() => Date.now());
   const [openDraft, setOpen] = useState<number | null>(null);
   const [swapping, setSwapping] = useState<number | null>(null);
-  const [showing, setShowing] = useState<number | null>(null);
+  const [showing, setShowing] = useState<{ id: number; tab: HowToTab } | null>(null);
   const [pulseOpen, setPulseOpen] = useState(false);
 
   const isActive = !!data && data.session.finishedAt === null;
@@ -497,7 +498,7 @@ export default function WorkoutScreen() {
     });
 
   const addExercise = () => router.push({ pathname: '/exercise-picker', params: { sessionId: String(session.id) } });
-  const shown = exercises.find((e) => e.id === showing) ?? null;
+  const shown = exercises.find((e) => e.id === showing?.id) ?? null;
   const swapped = exercises.find((e) => e.id === swapping) ?? null;
   const restNext = live.rest && firstUnfinished ? `Next: ${firstUnfinished.exerciseName}` : 'Last set done';
   const canReopen = !isActive && session.finishedAt !== null && now - session.finishedAt < REOPEN_WITHIN_MS && live.sessionId === null;
@@ -611,7 +612,7 @@ export default function WorkoutScreen() {
             onLog={() => void log(ex)}
             onDeleteSet={(setId) => void removeSet(setId)}
             onSwap={() => setSwapping(ex.id)}
-            onShow={() => setShowing(ex.id)}
+            onShow={(tab) => setShowing({ id: ex.id, tab })}
             onMenu={() => menu(ex)}
           />
         );
@@ -627,7 +628,7 @@ export default function WorkoutScreen() {
         onClose={() => setSwapping(null)}
       />
       <Sheet visible={shown !== null} title={shown?.exerciseName ?? ''} onClose={() => setShowing(null)}>
-        {shown ? <HowTo name={shown.exerciseName} muscle={shown.primaryMuscle} secondary={shown.secondaryMuscles} /> : null}
+        {shown ? <HowTo key={shown.id} initial={showing?.tab} name={shown.exerciseName} muscle={shown.primaryMuscle} secondary={shown.secondaryMuscles} /> : null}
       </Sheet>
       <ManualPulseSheet
         visible={pulseOpen}

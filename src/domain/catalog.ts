@@ -1006,7 +1006,7 @@ export const EQUIPMENT_CATALOG: CatalogItem[] = [
     hint: 'A metal sled with tall handles and posts for plates, pushed along turf.',
     exercises: [
       { name: 'Sled Push', primaryMuscle: 'quads', secondaryMuscles: ['glutes'], isCompound: C },
-      { name: 'Sled Pull', primaryMuscle: 'hamstrings', secondaryMuscles: ['back'] },
+      { name: 'Sled Pull', primaryMuscle: 'quads', secondaryMuscles: ['glutes', 'back'] },
     ],
   },
   {

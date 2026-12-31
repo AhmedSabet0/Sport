@@ -7,6 +7,7 @@ import { addExerciseToSession } from '../db/sessions';
 import { MUSCLES, labelize, type Muscle } from '../domain/types';
 import { useAction, useFocusQuery } from '../lib/hooks';
 import { Button, Card, Chip, ChipGroup, ErrorBox, Field, Loading, Screen, Small, Title } from '../ui/components';
+import { Target } from '../ui/HowTo';
 import { ExercisePicture } from '../ui/Pictures';
 import { Text } from '../ui/Text';
 import { colors, radius } from '../ui/theme';
@@ -87,6 +88,7 @@ export default function ExercisePickerScreen() {
             <View style={{ flex: 1, gap: 2 }}>
               <Text style={{ fontSize: 17, fontWeight: '600', lineHeight: 21 }}>{e.name}</Text>
               <Small>{e.equipmentName ?? 'No equipment'}</Small>
+              <Target name={e.name} muscle={e.primaryMuscle} />
             </View>
           </Pressable>
         )}
