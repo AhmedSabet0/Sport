@@ -1,0 +1,9 @@
+skipped: Quick build
+after start: Chest workout | Workout in progress
+resting: Rest | Set 2 of 3, Dumbbell Bench Press
+foreground service: yes
+alarms: 12
+rest over: Rest is over | Set 2 of 3, Dumbbell Bench Press
+three hours later: ? | ? || Rest is over | Set 2 of 3, Dumbbell Bench Press || Still training? | No set for 20 minutes in “Chest workout”. The clock is paused. || “Chest workout” is saved | You did not press Finish, so it ends at your last set, 13:48: 1m, 1 sets.
+after ending: 
+alive: 2257

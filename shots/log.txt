@@ -1,0 +1,142 @@
+12-31 13:45:43.169 I/ReactNativeJS( 2257): Running "main"
+12-31 13:45:49.649 W/ForegroundServiceTypeLoggerModule(  562): Foreground service start for UID: 10156 does not have any types
+12-31 13:45:50.423 W/ForegroundServiceTypeLoggerModule(  562): FGS stop call for: 10156 has no types!
+12-31 13:45:56.622 D/AndroidRuntime( 3127): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 13:45:56.639 I/AndroidRuntime( 3127): Using default boot image
+12-31 13:45:56.639 I/AndroidRuntime( 3127): Leaving lock profiling enabled
+12-31 13:45:56.649 I/ActivityManager(  562): Background started FGS: Allowed [callingPackage: com.google.android.apps.wellbeing; callingUid: 10142; uidState: RCVR; uidBFSL: n/a; intent: Intent { cmp=com.google.android.apps.wellbeing/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<b7f1f3b android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-31 13:45:56.752 W/ForegroundServiceTypeLoggerModule(  562): Foreground service start for UID: 10142 does not have any types
+12-31 13:45:56.928 W/ForegroundServiceTypeLoggerModule(  562): FGS stop call for: 10142 has no types!
+12-31 13:45:56.975 D/AndroidRuntime( 3127): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 13:45:58.636 D/AndroidRuntime( 3127): Shutting down VM
+12-31 13:46:04.109 D/AndroidRuntime( 3458): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 13:46:04.135 I/AndroidRuntime( 3458): Using default boot image
+12-31 13:46:04.135 I/AndroidRuntime( 3458): Leaving lock profiling enabled
+12-31 13:46:04.474 D/AndroidRuntime( 3458): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 13:46:05.584 D/AndroidRuntime( 3458): Shutting down VM
+12-31 13:46:06.009 I/ActivityManager(  562): Background started FGS: Allowed [callingPackage: com.google.android.apps.messaging; callingUid: 10136; uidState: TRNB; uidBFSL: n/a; intent: Intent { cmp=com.google.android.apps.messaging/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_FGS_PERMISSION; tempAllowListReason:<null>; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-31 13:46:06.036 W/ActivityManager(  562): Foreground service started from background can not have location/camera/microphone access: service com.google.android.apps.messaging/com.google.apps.tiktok.concurrent.InternalForegroundService
+12-31 13:46:06.042 W/ForegroundServiceTypeLoggerModule(  562): Foreground service start for UID: 10136 does not have any types
+12-31 13:46:07.305 W/ForegroundServiceTypeLoggerModule(  562): FGS stop call for: 10136 has no types!
+12-31 13:46:09.355 I/AiAiCaptions( 1425): Enable com.google.android.apps.miphone.aiai.captions.CaptionsForegroundService
+12-31 13:46:10.642 D/AndroidRuntime( 3623): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 13:46:10.654 I/AndroidRuntime( 3623): Using default boot image
+12-31 13:46:10.654 I/AndroidRuntime( 3623): Leaving lock profiling enabled
+12-31 13:46:10.904 D/AndroidRuntime( 3623): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 13:46:12.032 D/AndroidRuntime( 3623): Shutting down VM
+12-31 13:46:14.078 D/AndroidRuntime( 3719): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 13:46:14.094 I/AndroidRuntime( 3719): Using default boot image
+12-31 13:46:14.094 I/AndroidRuntime( 3719): Leaving lock profiling enabled
+12-31 13:46:14.382 D/AndroidRuntime( 3719): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 13:46:15.491 D/AndroidRuntime( 3719): Shutting down VM
+12-31 13:46:17.538 D/AndroidRuntime( 3795): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 13:46:17.543 I/AndroidRuntime( 3795): Using default boot image
+12-31 13:46:17.545 I/AndroidRuntime( 3795): Leaving lock profiling enabled
+12-31 13:46:17.833 D/AndroidRuntime( 3795): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 13:46:18.712 W/ForegroundServiceTypeLoggerModule(  562): Foreground service start for UID: 10156 does not have any types
+12-31 13:46:19.049 D/AndroidRuntime( 3795): Shutting down VM
+12-31 13:46:19.259 W/ForegroundServiceTypeLoggerModule(  562): FGS stop call for: 10156 has no types!
+12-31 13:46:20.220 W/ForegroundServiceTypeLoggerModule(  562): Foreground service start for UID: 10156 does not have any types
+12-31 13:46:21.143 D/AndroidRuntime( 3896): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 13:46:21.154 I/AndroidRuntime( 3896): Using default boot image
+12-31 13:46:21.154 I/AndroidRuntime( 3896): Leaving lock profiling enabled
+12-31 13:46:21.431 D/AndroidRuntime( 3896): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 13:46:22.969 D/AndroidRuntime( 3896): Shutting down VM
+12-31 13:46:23.856 W/ForegroundServiceTypeLoggerModule(  562): FGS stop call for: 10156 has no types!
+12-31 13:46:25.000 D/AndroidRuntime( 3971): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 13:46:25.007 I/AndroidRuntime( 3971): Using default boot image
+12-31 13:46:25.014 I/AndroidRuntime( 3971): Leaving lock profiling enabled
+12-31 13:46:25.108 D/AndroidRuntime( 3971): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 13:46:26.275 D/AndroidRuntime( 3971): Shutting down VM
+12-31 13:46:28.081 I/AiAiCaptions( 1425): Would enable com.google.android.apps.miphone.aiai.captions.CaptionsForegroundService but already enabled
+12-31 13:46:28.287 D/AndroidRuntime( 4032): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 13:46:28.294 I/AndroidRuntime( 4032): Using default boot image
+12-31 13:46:28.294 I/AndroidRuntime( 4032): Leaving lock profiling enabled
+12-31 13:46:28.483 D/AndroidRuntime( 4032): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 13:46:29.722 D/AndroidRuntime( 4032): Shutting down VM
+12-31 13:46:32.373 D/AndroidRuntime( 4108): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 13:46:32.377 I/AndroidRuntime( 4108): Using default boot image
+12-31 13:46:32.377 I/AndroidRuntime( 4108): Leaving lock profiling enabled
+12-31 13:46:32.807 D/AndroidRuntime( 4108): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 13:46:34.062 D/AndroidRuntime( 4108): Shutting down VM
+12-31 13:46:37.682 D/AndroidRuntime( 4170): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 13:46:37.691 I/AndroidRuntime( 4170): Using default boot image
+12-31 13:46:37.691 I/AndroidRuntime( 4170): Leaving lock profiling enabled
+12-31 13:46:37.862 D/AndroidRuntime( 4170): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 13:46:38.964 D/AndroidRuntime( 4170): Shutting down VM
+12-31 13:46:41.466 D/AndroidRuntime( 4216): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 13:46:41.469 I/AndroidRuntime( 4216): Using default boot image
+12-31 13:46:41.470 I/AndroidRuntime( 4216): Leaving lock profiling enabled
+12-31 13:46:41.582 D/AndroidRuntime( 4216): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 13:46:42.683 D/AndroidRuntime( 4216): Shutting down VM
+12-31 13:46:55.792 D/AndroidRuntime( 4366): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 13:46:55.797 I/AndroidRuntime( 4366): Using default boot image
+12-31 13:46:55.797 I/AndroidRuntime( 4366): Leaving lock profiling enabled
+12-31 13:46:55.990 D/AndroidRuntime( 4366): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 13:46:57.092 D/AndroidRuntime( 4366): Shutting down VM
+12-31 13:46:59.018 D/AndroidRuntime( 4396): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 13:46:59.021 I/AndroidRuntime( 4396): Using default boot image
+12-31 13:46:59.021 I/AndroidRuntime( 4396): Leaving lock profiling enabled
+12-31 13:46:59.093 D/AndroidRuntime( 4396): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 13:47:00.140 D/AndroidRuntime( 4396): Shutting down VM
+12-31 13:47:02.046 D/AndroidRuntime( 4414): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 13:47:02.048 I/AndroidRuntime( 4414): Using default boot image
+12-31 13:47:02.048 I/AndroidRuntime( 4414): Leaving lock profiling enabled
+12-31 13:47:02.123 D/AndroidRuntime( 4414): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 13:47:03.191 D/AndroidRuntime( 4414): Shutting down VM
+12-31 13:47:08.387 D/AndroidRuntime( 4445): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 13:47:08.391 I/AndroidRuntime( 4445): Using default boot image
+12-31 13:47:08.391 I/AndroidRuntime( 4445): Leaving lock profiling enabled
+12-31 13:47:08.475 D/AndroidRuntime( 4445): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 13:47:09.517 D/AndroidRuntime( 4445): Shutting down VM
+12-31 13:47:15.243 D/AndroidRuntime( 4498): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 13:47:15.245 I/AndroidRuntime( 4498): Using default boot image
+12-31 13:47:15.246 I/AndroidRuntime( 4498): Leaving lock profiling enabled
+12-31 13:47:15.326 D/AndroidRuntime( 4498): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 13:47:16.367 D/AndroidRuntime( 4498): Shutting down VM
+12-31 13:47:21.122 D/AndroidRuntime( 4527): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 13:47:21.126 I/AndroidRuntime( 4527): Using default boot image
+12-31 13:47:21.126 I/AndroidRuntime( 4527): Leaving lock profiling enabled
+12-31 13:47:21.209 D/AndroidRuntime( 4527): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 13:47:22.231 D/AndroidRuntime( 4527): Shutting down VM
+12-31 13:47:29.259 D/AndroidRuntime( 4562): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 13:47:29.263 I/AndroidRuntime( 4562): Using default boot image
+12-31 13:47:29.263 I/AndroidRuntime( 4562): Leaving lock profiling enabled
+12-31 13:47:29.344 D/AndroidRuntime( 4562): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 13:47:30.410 D/AndroidRuntime( 4562): Shutting down VM
+12-31 13:47:37.150 D/AndroidRuntime( 4600): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 13:47:37.153 I/AndroidRuntime( 4600): Using default boot image
+12-31 13:47:37.153 I/AndroidRuntime( 4600): Leaving lock profiling enabled
+12-31 13:47:37.236 D/AndroidRuntime( 4600): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 13:47:38.282 D/AndroidRuntime( 4600): Shutting down VM
+12-31 13:47:39.336 I/ActivityManager(  562): Background started FGS: Allowed [callingPackage: com.ahmedsabet.sport; callingUid: 10209; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=com.ahmedsabet.sport/expo.modules.workoutlive.WorkoutLiveService (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-31 13:47:39.336 W/ForegroundServiceTypeLoggerModule(  562): Foreground service start for UID: 10209 does not have any types
+12-31 13:47:46.455 D/AndroidRuntime( 4633): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 13:47:46.458 I/AndroidRuntime( 4633): Using default boot image
+12-31 13:47:46.458 I/AndroidRuntime( 4633): Leaving lock profiling enabled
+12-31 13:47:46.540 D/AndroidRuntime( 4633): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 13:47:47.577 D/AndroidRuntime( 4633): Shutting down VM
+12-31 13:47:53.950 D/AndroidRuntime( 4684): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 13:47:53.953 I/AndroidRuntime( 4684): Using default boot image
+12-31 13:47:53.953 I/AndroidRuntime( 4684): Leaving lock profiling enabled
+12-31 13:47:54.031 D/AndroidRuntime( 4684): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 13:47:55.083 D/AndroidRuntime( 4684): Shutting down VM
+12-31 16:50:09.098 W/ForegroundServiceTypeLoggerModule(  562): FGS stop call for: 10209 has no types!
+12-31 16:50:09.256 I/ActivityManager(  562): Background started FGS: Allowed [callingPackage: com.google.android.apps.wellbeing; callingUid: 10142; uidState: RCVR; uidBFSL: n/a; intent: Intent { cmp=com.google.android.apps.wellbeing/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<b6ecb1e android.intent.action.TIME_SET/u-1,reasonCode:TIME_CHANGED,duration:20000,callingUid:1000>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-31 16:50:09.275 W/ForegroundServiceTypeLoggerModule(  562): Foreground service start for UID: 10142 does not have any types
+12-31 16:50:09.555 W/ForegroundServiceTypeLoggerModule(  562): FGS stop call for: 10142 has no types!
+12-31 16:50:20.247 I/ActivityManager(  562): Background started FGS: Allowed [callingPackage: com.ahmedsabet.sport; callingUid: 10209; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=com.ahmedsabet.sport/expo.modules.workoutlive.WorkoutLiveService (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-31 16:50:20.247 W/ForegroundServiceTypeLoggerModule(  562): Foreground service start for UID: 10209 does not have any types
+12-31 16:50:20.581 W/ForegroundServiceTypeLoggerModule(  562): FGS stop call for: 10209 has no types!
+12-31 16:50:56.444 D/AndroidRuntime( 5161): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 16:50:56.448 I/AndroidRuntime( 5161): Using default boot image
+12-31 16:50:56.448 I/AndroidRuntime( 5161): Leaving lock profiling enabled
+12-31 16:50:56.527 D/AndroidRuntime( 5161): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 16:50:57.569 D/AndroidRuntime( 5161): Shutting down VM
+12-31 16:50:58.436 D/RNBleManager( 2257): start
+12-31 16:50:58.441 D/RNBleManager( 2257): BleManager initialized
+12-31 16:50:58.442 D/RNBleManager( 2257): checkState
+12-31 16:50:58.443 D/RNBleManager( 2257): state:on
+12-31 16:50:58.444 D/RNBleManager( 2257): Get bonded peripherals
+12-31 16:50:58.448 D/RNBleManager( 2257): Get connected peripherals
+12-31 16:50:58.450 D/RNBleManager( 2257): scan
