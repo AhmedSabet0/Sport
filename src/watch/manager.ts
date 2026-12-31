@@ -94,6 +94,19 @@ let wanted: SavedWatch | null = null;
 let client: ApricotClient | null = null;
 let attempt = 0;
 let listening = false;
+let askedAt = 0;
+let caretaker: ReturnType<typeof setInterval> | null = null;
+
+const CHECK_MS = 5_000;
+const STALE_MS = 60_000;
+/** Without a pulse, ask the watch again after this long. */
+const ASK_AGAIN_MS = 20_000;
+
+/** Looks after the connection for as long as it is wanted, also outside a workout. */
+function takeCare(on: boolean): void {
+  if (caretaker) clearInterval(caretaker);
+  caretaker = on ? setInterval(() => keepAlive(), CHECK_MS) : null;
+}
 
 function listen(): void {
   if (listening) return;
@@ -154,6 +167,7 @@ export function connect(device: SavedWatch): Promise<void> {
   if (wanted && wanted.id !== device.id) void ble.disconnectDevice(wanted.id).catch(() => undefined);
   wanted = device;
   watchStore.set({ device, phase: 'connecting', bpm: null, bpmAt: null, battery: null, message: null });
+  takeCare(true);
   return open(false);
 }
 
@@ -194,6 +208,7 @@ async function open(whenAvailable: boolean): Promise<void> {
       await ble.startNotifications(device.id, APRICOT_SERVICE, APRICOT_READ);
       await ble.startNotifications(device.id, APRICOT_SERVICE, APRICOT_WRITE);
       if (!current()) return;
+      askedAt = Date.now();
       next.start(Math.min(247, mtu));
     }
     if (standard) await ble.startNotifications(device.id, standard.service, standard.characteristic);
@@ -210,19 +225,23 @@ async function open(whenAvailable: boolean): Promise<void> {
   }
 }
 
-/** Called now and then while connected: repeats the request if no pulse came for a while. */
+/** Moves on when the watch did not answer, and asks for the pulse again when none came for a while. */
 export function keepAlive(now = Date.now()): void {
   const { phase, bpmAt } = watchStore.get();
   if (phase !== 'live' && phase !== 'waiting') return;
   client?.tick();
-  if (phase === 'live' && bpmAt !== null && now - bpmAt > 60_000) watchStore.set({ phase: 'waiting', bpm: null });
-  if (bpmAt === null || now - bpmAt > 45_000) client?.refresh();
+  if (phase === 'live' && bpmAt !== null && now - bpmAt > STALE_MS) watchStore.set({ phase: 'waiting', bpm: null });
+  if (now - Math.max(bpmAt ?? 0, askedAt) > ASK_AGAIN_MS) {
+    askedAt = now;
+    client?.refresh();
+  }
 }
 
 export async function disconnect(): Promise<void> {
   const device = wanted;
   wanted = null;
   attempt++;
+  takeCare(false);
   const old = client;
   client = null;
   watchStore.set({ phase: 'off', bpm: null, bpmAt: null, message: null });
